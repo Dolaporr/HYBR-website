@@ -24,6 +24,7 @@
 
 .wwa-page .wwa-photo {
   background-position: 50% 40%;
+  border-radius: inherit;
   background-repeat: no-repeat;
   background-size: cover;
   display: block;
@@ -39,6 +40,11 @@
   line-height: 20px;
   margin: 0;
   text-transform: uppercase;
+}
+
+/* content drawer photo layer carries the drawer's corners itself (Safari) */
+.wwa-page .who-content-drop .who-content-drop-media {
+  border-radius: inherit;
 }
 
 .wwa-page .wwa-break-mobile,
@@ -176,23 +182,31 @@
 .wwa-page .wwa-event-pin {
   align-items: center;
   background: #ffffff;
-  border: 3px solid #000000;
   border-radius: 50%;
+  /* Figma Ellipse: 64 px, 3 px black stroke centred on the edge (1.5 px out, 1.5 px in) */
+  box-shadow: 0 0 0 1.5px #000000, inset 0 0 0 1.5px #000000;
   box-sizing: border-box;
   display: flex;
-  height: 67px;
+  height: 64px;
   justify-content: center;
-  left: -1.5px;
+  left: 0;
   position: absolute;
-  top: calc(var(--m-pin) - 33.5px);
-  width: 67px;
+  top: calc(var(--m-pin) - 32px);
+  width: 64px;
   z-index: 2;
 }
 
-.wwa-page .wwa-event-pin img {
+.wwa-page .wwa-event-icon {
   display: block;
   height: 40px;
+  position: relative;
   width: 40px;
+}
+
+.wwa-page .wwa-event-icon img {
+  display: block;
+  max-width: none;
+  position: absolute;
 }
 
 /* mobile connector: Figma Vector 107-116, 80 px from the line centre, 4 px, dotted as on the other frames */
@@ -273,6 +287,11 @@
   position: relative;
 }
 
+.wwa-page .wwa-early-card .wwa-photo {
+  /* 390 frame: the 579 px wide photo sits at x -84 in the 342 card */
+  background-position: 35% 50%;
+}
+
 .wwa-page .wwa-early-copy {
   bottom: 32px;
   left: 40px;
@@ -314,7 +333,7 @@
 
 .wwa-page .wwa-pill {
   background: #000000;
-  border-radius: 0 1000px 1000px 1000px;
+  border-radius: 0 59px 59px 59px;
   height: 118px;
   margin-bottom: 64px;
   overflow: hidden;
@@ -409,6 +428,12 @@
 
   .wwa-page .wwa-break-mobile {
     display: none;
+  }
+
+  /* content drawer, 337 x 197: Figma corners 1000 / 0 / 800 / 1000, written as real values for Safari. The phone
+     drawer (300 x 280 in the shared styles, 342 x 132 in Figma) is left to the shared drawer owner. */
+  .wwa-page .who-content-drop {
+    border-radius: 98.5px 0 98.5px 98.5px !important;
   }
 
   .wwa-page .wwa-break-tablet {
@@ -553,8 +578,8 @@
   }
 
   .wwa-page .wwa-event-pin {
-    left: calc(245px - 33.5px);
-    top: calc(392px - 33.5px);
+    left: calc(245px - 32px);
+    top: calc(392px - 32px);
   }
 
   /* Vector 107-116: dotted, 4 px, 3 / 3 dashes, white 80 %, 80 long from the line to 16 px off the card */
@@ -630,6 +655,10 @@
     margin-top: 224px;
   }
 
+  .wwa-page .wwa-early-card .wwa-photo {
+    background-position: 50% 40%;
+  }
+
   .wwa-page .wwa-early-copy {
     bottom: 48px;
     left: 48px;
@@ -652,6 +681,7 @@
   }
 
   .wwa-page .wwa-pill {
+    border-radius: 0 124px 124px 124px;
     height: 248px;
     margin-bottom: 80px;
   }
@@ -690,7 +720,7 @@
   }
 
   .wwa-page .wwa-team-media .wwa-photo {
-    border-radius: 0;
+    border-radius: inherit;
     height: auto;
     position: absolute;
   }
@@ -742,17 +772,35 @@
     width: var(--copy-w);
   }
 
+  /* Figma "Image Card": a 976 x 336 pill (all four corners 168) that runs past the screen edge; it grows on wide
+     screens so its far end always stays off-screen (no side gap at 1920 / 2560) */
   .wwa-page .wwa-pill {
-    border-radius: 1000px 0 0 1000px;
+    --pill-start: calc(var(--g) + var(--copy-w) + var(--copy-gap));
+    border-radius: 168px;
     height: 336px;
     margin: 0;
     position: absolute;
+    width: max(976px, calc(100cqw - var(--pill-start) + 200px));
   }
 
   .wwa-page .wwa-pill--right {
-    left: calc(var(--g) + var(--copy-w) + var(--copy-gap));
-    right: 0;
+    left: var(--pill-start);
     top: 48px;
+  }
+
+  /* the photo covers only the on-screen part of the pill */
+  .wwa-page .wwa-pill .wwa-photo {
+    width: calc(100cqw - var(--pill-start));
+  }
+
+  .wwa-page .wwa-pill--right .wwa-photo {
+    border-radius: 168px 0 0 168px;
+    right: auto;
+  }
+
+  .wwa-page .wwa-pill--left .wwa-photo {
+    border-radius: 0 168px 168px 0;
+    left: auto;
   }
 
   /* careers: copy right-aligned, pill image from the left screen edge */
@@ -771,9 +819,7 @@
   }
 
   .wwa-page .wwa-pill--left {
-    border-radius: 0 1000px 1000px 0;
-    left: 0;
-    right: calc(var(--g) + var(--copy-w) + var(--copy-gap));
+    left: calc(100cqw - var(--pill-start) - max(976px, calc(100cqw - var(--pill-start) + 200px)));
     top: -3px;
   }
 

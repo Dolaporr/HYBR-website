@@ -7,6 +7,7 @@ export type HistoryItem = {
   year: string;
   text: string;
   icon: string;
+  iconBox: [number, number, number, number];
   /** Mobile (390 frame): space above the card and the pin centre measured from the card top. */
   mobileGap: number;
   mobilePin: number;
@@ -99,8 +100,20 @@ export function HistoryTimeline({ items }: { items: HistoryItem[] }) {
               }
             >
               <span aria-hidden="true" className="wwa-event-pin">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img alt="" loading="lazy" src={item.icon} />
+                <span className="wwa-event-icon">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt=""
+                    loading="lazy"
+                    src={item.icon}
+                    style={{
+                      height: item.iconBox[3],
+                      left: item.iconBox[0],
+                      top: item.iconBox[1],
+                      width: item.iconBox[2],
+                    }}
+                  />
+                </span>
               </span>
               <span aria-hidden="true" className="wwa-event-link" />
               <div className="wwa-event-card">
