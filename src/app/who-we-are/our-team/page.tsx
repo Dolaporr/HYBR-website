@@ -282,10 +282,10 @@ function TeamCard({ member }: { member: TeamMember }) {
             rel="noopener noreferrer"
             target="_blank"
           >
+            {/* Phosphor "LinkedinLogo" (regular), the glyph in the frames */}
             <svg aria-hidden="true" fill="none" viewBox="0 0 32 32">
-              <rect height="20" rx="3" stroke="currentColor" strokeWidth="2.2" width="20" x="6" y="6" />
-              <path d="M11 14V22" stroke="currentColor" strokeWidth="2.4" />
-              <path d="M16 22V17.5C16 15.84 17.34 14.5 19 14.5C20.66 14.5 22 15.84 22 17.5V22" stroke="currentColor" strokeWidth="2.4" />
+              <rect height="24" rx="1" stroke="currentColor" strokeWidth="2" width="24" x="4" y="4" />
+              <path d="M15 14V22M11 14V22M15 17.5a3.5 3.5 0 0 1 7 0V22" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
               <circle cx="11" cy="10.5" fill="currentColor" r="1.5" />
             </svg>
           </a>
