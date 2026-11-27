@@ -92,7 +92,7 @@
   height: 61px;
   justify-content: center;
   line-height: 29px;
-  padding: 0 32px;
+  padding: 0 30px; /* 32 in the frame, measured inside its 2 px stroke */
   text-decoration: none;
   white-space: nowrap;
   width: max-content;
@@ -141,7 +141,7 @@
   --drop-peek: 66px;
   --content-drop-closed-right: calc(var(--drop-peek) - var(--drop-w));
   background: #000000;
-  border-radius: 1000px 0 0 1000px;
+  border-radius: 104px 0 128.25px 104px; /* frame 1:7399 outline (fillGeometry) */
   box-sizing: border-box;
   color: #ffffff;
   height: var(--drop-h);
@@ -155,6 +155,7 @@
 }
 
 .dropMedia {
+  border-radius: inherit;
   background-position: center;
   background-size: cover;
   inset: 0;
@@ -210,10 +211,10 @@
 }
 
 .workingImage {
-  aspect-ratio: 342 / 118;
   background-position: center;
   background-size: cover;
-  border-radius: 1000px 0 1000px 1000px;
+  border-radius: 59px 0 118px 59px; /* frame 1:7416 outline (fillGeometry): TR square, so BR reaches the full height */
+  height: 118px;
   width: 100%;
 }
 
@@ -327,14 +328,11 @@
 
 .play {
   /* Figma "Polygon 1": a 32 x 32 white play triangle, 27 / 29 from the card corner */
-  border-bottom: 16px solid transparent;
-  border-left: 27.7px solid #ffffff;
-  border-top: 16px solid transparent;
-  height: 0;
+  height: 32px;
   left: 27px;
   position: absolute;
   top: 29px;
-  width: 0;
+  width: 32px;
   z-index: 1;
 }
 
@@ -349,6 +347,7 @@
 }
 
 .carousel {
+  border-radius: 16px;
   margin-top: 40px;
   position: relative;
 }
@@ -367,11 +366,15 @@
   position: relative;
 }
 
+/* the photo is larger than the card and cropped by it, as Figma's "Frame 431 5" (frame 1:7467: 1547 x 870 at -603 / -118) */
 .tBg {
   background-position: center;
   background-size: cover;
-  inset: 0;
+  height: 870px;
+  left: -603px;
   position: absolute;
+  right: -602px;
+  top: -118px;
 }
 
 .tBg::after {
@@ -391,6 +394,7 @@
 }
 
 .avatar {
+  border-radius: 50%;
   flex: none;
   height: 188px;
   position: relative;
@@ -541,10 +545,10 @@
 }
 
 .fellowshipImage {
-  aspect-ratio: 342 / 118;
   background-position: center;
   background-size: cover;
-  border-radius: 1000px 0 1000px 1000px;
+  border-radius: 59px 0 118px 59px; /* frame 1:7530 outline (fillGeometry) */
+  height: 118px;
   width: 100%;
 }
 
@@ -561,6 +565,7 @@
 /* ---------- internship band (full bleed) ---------- */
 
 .internship {
+  border: 3px solid #000000; /* frame 1:7532 */
   background-color: #000000;
   background-position: center;
   background-size: cover;
@@ -569,7 +574,7 @@
   margin-top: var(--section-gap);
   min-height: 636px;
   overflow: hidden;
-  padding: 165px 40px 139px;
+  padding: 165px 40px 133px; /* + the 3 px stroke = the frame's 636 */
   position: relative;
 }
 
@@ -591,14 +596,14 @@
 }
 
 .partner {
-  left: 40px;
+  left: 37px; /* 40 in the frame, measured from the outer edge of the 3 px stroke */
   max-width: 272px;
-  top: 53px;
+  top: 50px;
 }
 
 .alpha {
-  bottom: 51px;
-  right: 40px;
+  bottom: 48px;
+  right: 37px;
   text-align: right;
 }
 
@@ -634,6 +639,13 @@
   grid-template-rows: 264px auto;
   overflow: hidden;
   position: relative;
+}
+
+/* Figma "Rectangle 81": the blue form panel (below the photo on phones and tablets, beside it from 1024) */
+.newsletterBlue {
+  background: #196ab4;
+  grid-column: 1;
+  grid-row: 2;
 }
 
 .newsletterImage {
@@ -781,7 +793,7 @@
     --drop-w: 337px;
     --drop-h: 197px;
     --drop-peek: 69px;
-    border-radius: 1000px 0 800px 1000px;
+    border-radius: 98.5px 0 149.8px 98.5px; /* frames 1:9175 / 1:10703 outline (fillGeometry) */
     top: 216px;
   }
 
@@ -796,8 +808,7 @@
   }
 
   .workingImage {
-    aspect-ratio: auto;
-    border-radius: 0 1000px 1000px 1000px;
+    border-radius: 0 124px 124px 248px; /* frame 1:10714 outline (fillGeometry): TL square, so BL reaches the full height */
     height: 248px;
   }
 
@@ -832,6 +843,13 @@
   .tCard {
     justify-content: flex-start;
     min-height: 418px;
+  }
+
+  .tBg {
+    height: 723px;
+    left: -327px;
+    right: -327px;
+    top: -106px;
   }
 
   .tInner {
@@ -891,8 +909,7 @@
   }
 
   .fellowshipImage {
-    aspect-ratio: auto;
-    border-radius: 1000px 0 1000px 1000px;
+    border-radius: 124px 0 248px 124px; /* frame 1:10712 outline (fillGeometry) */
     height: 248px;
   }
 
@@ -902,6 +919,7 @@
   }
 
   .internship {
+    border: 0;
     min-height: 469px;
     padding: 127px 80px 88px;
   }
@@ -922,6 +940,7 @@
   }
 
   .newsletterBand {
+    border-radius: 24px;
     margin-inline: auto;
     width: calc(100% - 2 * var(--gutter));
   }
@@ -929,6 +948,10 @@
   .newsletter {
     border-radius: 24px;
     grid-template-rows: 372px auto;
+  }
+
+  .newsletterImage {
+    border-radius: 24px 24px 0 0;
   }
 
   .newsletterCopy {
@@ -985,7 +1008,7 @@
   .workingImage {
     --pill-end: 375px;
     --pill-hidden: 481px;
-    border-radius: 1000px;
+    border-radius: 168px;
     height: 336px;
     left: calc((100% - 100vw) / 2 - var(--pill-hidden));
     position: absolute;
@@ -1058,6 +1081,11 @@
     min-height: 344px;
   }
 
+  .tBg {
+    left: -123px;
+    right: -123px;
+  }
+
   .tCopy > p {
     font-size: 24px;
     line-height: 29px;
@@ -1098,7 +1126,7 @@
   .fellowshipImage {
     --pill-start: 665px;
     --pill-hidden: 481px;
-    border-radius: 1000px;
+    border-radius: 168px;
     height: 336px;
     left: var(--pill-start);
     position: absolute;
@@ -1142,23 +1170,20 @@
   }
 
   .newsletterImage {
+    border-radius: 24px;
     grid-column: 1 / -1;
     grid-row: 1;
   }
 
-  .newsletterImage::before {
-    background: #196ab4;
-    bottom: 0;
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: min(532px, 50%);
+  .newsletterBlue {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
     z-index: 1;
   }
 
   .newsletter {
-    grid-template-columns: 1fr min(532px, 50%);
+    grid-template-columns: 1fr min(532px, 52%);
   }
 
   .newsletterCopy {
@@ -1214,6 +1239,7 @@
     --drop-w: 401px;
     --drop-h: 257px;
     --drop-peek: 93px;
+    border-radius: 128.5px 0 178.2px 128.5px; /* frame 1:3575 outline (fillGeometry) */
     top: 223px;
   }
 
@@ -1303,6 +1329,11 @@
     max-width: 860px;
   }
 
+  .tBg {
+    left: -43px;
+    right: -43px;
+  }
+
   .dots {
     margin-top: 39px;
   }
@@ -1329,6 +1360,7 @@
   .fellowshipImage {
     --pill-start: 653px;
     --pill-hidden: 309px;
+    border-radius: 268px;
     height: 536px;
     top: calc(50% - 268px);
   }
@@ -1364,10 +1396,6 @@
 
   .newsletter {
     grid-template-columns: 1fr min(612px, 51%);
-  }
-
-  .newsletterImage::before {
-    width: min(612px, 51%);
   }
 
   .newsletterCopy {

@@ -198,7 +198,9 @@ export default function CareersPage() {
             className={styles.culture}
             style={{ backgroundImage: `url(${figmaAssets.figmaBusinessPartners})` }}
           >
-            <span className={styles.play} />
+            <svg className={styles.play} viewBox="0 0 32 32">
+              <path d="M0 0L32 16L0 32Z" fill="#ffffff" />
+            </svg>
             <img alt="" src={figmaAssets.logoWhite} />
           </div>
         </div>
@@ -320,6 +322,7 @@ export default function CareersPage() {
             className={styles.newsletterImage}
             style={{ backgroundImage: `url(${figmaAssets.careersNewsletter})` }}
           />
+          <span aria-hidden="true" className={styles.newsletterBlue} />
           <div className={styles.newsletterCopy}>
             <h2 className={styles.h2} id="careers-newsletter-title">
               We&rsquo;d Love to Get <span>to Know You.</span>
