@@ -1,0 +1,703 @@
+/* Homepage, second Figma pass (27 Nov): values read item by item from the frames
+   1:11298 (1440), 1:15653 (1280), 1:16485 (800) and 1:11082 (390). Every rule is scoped to .homepage-live.
+   Many earlier homepage rules in globals.css use !important, so these do too where they must win. */
+
+/* ---------- all widths ---------- */
+
+/* the video rests on its poster (which carries the frame's play triangle); controls appear once started */
+.homepage-live.homepage-live .home-video-card--idle {
+  cursor: pointer;
+}
+
+/* ---------- 1440 and up (1:11298) ---------- */
+@media (min-width: 1360px) {
+  /* the hero is 804 tall in the frame (it was stretched to the viewport height) */
+  .homepage-live.homepage-live .homepage-hero {
+    height: 804px !important;
+    min-height: 804px !important;
+  }
+}
+
+/* ---------- laptop band 1024-1359 (1:15653 at 1280) ---------- */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  /* Risk band (Frame 806): 1270 tall; title block 774 wide at +299; You Risk list 588 wide at +702;
+     the 708 x 336 pill photo starts 77 px right of the list and runs off the right edge */
+  .homepage-live.homepage-live .home-risk-section {
+    height: auto !important;
+    min-height: 1270px !important;
+    overflow: hidden;
+    padding: 299px 0 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid {
+    column-gap: 77px !important;
+    grid-template-columns: 588px minmax(0, 1fr) !important;
+    row-gap: 272px !important;
+    width: var(--home-fluid-frame) !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:first-child {
+    max-width: 774px !important;
+    width: 774px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:first-child h2,
+  .homepage-live.homepage-live .home-risk-grid > div:nth-child(2) h3 {
+    font-size: 32px !important;
+    line-height: 38px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:first-child p {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:nth-child(2) {
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:nth-child(2) ul {
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:nth-child(2) li {
+    align-items: center !important;
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 16px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > div:nth-child(2) li:first-child {
+    margin-top: 0 !important;
+  }
+
+  /* 24 px rows: the marker keeps its 32 px box sideways but takes one line of height */
+  .homepage-live.homepage-live .home-risk-grid .risk-marker {
+    height: 24px !important;
+    overflow: visible;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid .risk-marker svg {
+    margin-top: -4px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
+    align-self: start !important;
+    border-radius: 168px !important;
+    height: 336px !important;
+    justify-self: start !important;
+    margin-top: -61px !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    max-width: none !important;
+    width: 708px !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  /* section labels 16/20 SemiBold, section titles 32/38 Medium at 1280 */
+  .homepage-live.homepage-live .home-section-label {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+
+  .homepage-live.homepage-live .home-band h2.font-display,
+  .homepage-live.homepage-live .home-band .home-section-title,
+  .homepage-live.homepage-live .home-who-heading {
+    font-size: 32px !important;
+    line-height: 38px !important;
+  }
+
+  /* outline buttons: 56 tall, 20 px Medium, 32 px sides (Explore Our Services keeps 61 / 24 px) */
+  .homepage-live.homepage-live .hybr-button--outline {
+    font-size: 20px !important;
+    height: 56px !important;
+    line-height: 24px !important;
+    min-height: 56px !important;
+    padding: 0 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-services-cta .hybr-button--outline {
+    font-size: 24px !important;
+    height: 61px !important;
+    line-height: 29px !important;
+    min-height: 61px !important;
+  }
+
+  /* Who We Are panel (Frame 752, 1040 x 630): copy at +59, image 944 x 245 at +325, button 179 x 56 */
+  .homepage-live.homepage-live .home-panel {
+    height: 630px !important;
+    min-height: 0 !important;
+    padding: 59px 48px 0 !important;
+    position: relative;
+  }
+
+  .homepage-live.homepage-live .home-panel > .grid {
+    column-gap: 24px !important;
+    grid-template-columns: 459px 461px !important;
+    margin: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-who-heading {
+    margin-top: 4px !important;
+  }
+
+  .homepage-live.homepage-live .home-panel > .grid > div:first-child > p:last-child {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 16px !important;
+  }
+
+  .homepage-live.homepage-live .home-panel > .grid > div:nth-child(2) {
+    margin-top: 24px !important;
+  }
+
+  .homepage-live.homepage-live .home-panel > .grid > div:nth-child(2) h3 {
+    font-size: 24px !important;
+    line-height: 28px !important;
+  }
+
+  .homepage-live.homepage-live .home-benefit-list {
+    margin-top: 16px !important;
+  }
+
+  .homepage-live.homepage-live .home-benefit-list > li {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-panel > .relative.mt-8 {
+    border-radius: 24px;
+    height: 245px !important;
+    left: 48px;
+    margin: 0 !important;
+    position: absolute !important;
+    right: 48px;
+    top: 325px;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-who-button {
+    font-size: 20px !important;
+    height: 56px !important;
+    line-height: 24px !important;
+    min-height: 56px !important;
+    padding: 0 32px !important;
+  }
+
+  /* What We Do: copy block starts 24 below the Discover card's top; pills 16 px Medium as the frame */
+  .homepage-live.homepage-live .home-services-head {
+    align-self: start !important;
+    margin-top: 24px;
+  }
+
+  .homepage-live.homepage-live .home-services-head h2 {
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-services-cta {
+    margin-top: 32px !important;
+  }
+
+  /* Impact: label, title, then three stats spread edge to edge (countries first in this frame) */
+  .homepage-live.homepage-live .home-impact-grid {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-top: 48px !important;
+  }
+
+  .homepage-live.homepage-live .home-impact-stat {
+    flex: 0 0 auto;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-impact-stat:nth-child(2) {
+    order: -1;
+  }
+
+  .homepage-live.homepage-live .home-impact-value {
+    font-size: 96px !important;
+    line-height: 117px !important;
+  }
+
+  .homepage-live.homepage-live .home-impact-label {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 0 !important;
+  }
+}
+
+/* service pills: 36 tall, 16 px Medium black, sentence case (all widths but phones, which use 33 / 14) */
+.homepage-live.homepage-live .home-service-pill {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  min-height: 36px !important;
+  text-transform: none !important;
+}
+
+/* Our Work at 1280: copy, button and the 508 x 308 case card in the left column, the 508 x 658 tall card on
+   the right; 32 px card padding, 29 px logo, 158 x 40 Read More pills, 16 / 32 / 16 px card type */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .homepage-live.homepage-live .home-work-wrap {
+    column-gap: 24px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 508px) minmax(0, 508px) !important;
+    grid-template-rows: auto auto 1fr !important;
+    height: auto !important;
+    justify-content: space-between !important;
+    row-gap: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-work-copy {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-work-copy h2,
+  .homepage-live.homepage-live .home-work-copy p {
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-work-copy h2 {
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-work-copy p:last-child {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-work-cta {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 32px !important;
+    position: static !important;
+  }
+
+  .homepage-live.homepage-live .home-case-feature {
+    align-self: end;
+    grid-column: 1;
+    grid-row: 3;
+    height: 308px !important;
+    margin-top: 86px !important;
+    position: relative !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-case-tall {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    height: 658px !important;
+    margin: 0 !important;
+    position: relative !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-case-content,
+  .homepage-live.homepage-live .home-case-tall-content {
+    left: 32px !important;
+    right: 32px !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-case-content {
+    bottom: 32px !important;
+    height: auto !important;
+    position: absolute !important;
+    top: 40px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-tall-content {
+    bottom: 48px !important;
+    top: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-case-kicker {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-content h3,
+  .homepage-live.homepage-live .home-case-tall-content h3 {
+    font-size: 32px !important;
+    line-height: 39px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-content h3 + p,
+  .homepage-live.homepage-live .home-case-tall-content h3 + p {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    margin-top: 4px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-logo {
+    height: 29px !important;
+    width: 29px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-logo--feature {
+    left: auto !important;
+    right: 34px !important;
+    top: 37px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-logo--tall {
+    left: 33px !important;
+    top: 37px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-feature-cta,
+  .homepage-live.homepage-live .home-case-tall-cta {
+    font-size: 20px !important;
+    height: 40px !important;
+    line-height: 24px !important;
+    min-height: 40px !important;
+    padding: 0 24px !important;
+    width: 158px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-tall-cta {
+    position: absolute !important;
+    right: 32px !important;
+    top: 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-case-footer {
+    bottom: 0 !important;
+    margin: 0 !important;
+    left: 0;
+    position: absolute !important;
+    right: 0;
+  }
+}
+
+/* Testimonials at 1280 (Frame 807, 1040 x 344): intro 774 wide, card 48 below it, ring 188 at +96 / +78,
+   quote column 40 px after the ring, 20 px quote; this frame shows no dots; button 48 below the card */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .homepage-live.homepage-live .home-testimonials-copy {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 8px !important;
+    max-width: 774px !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonial-shell {
+    margin-top: 48px !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonial-stage {
+    margin-inline: auto !important;
+    max-width: none !important;
+    width: var(--home-fluid-frame) !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonial-card {
+    align-items: center !important;
+    column-gap: 40px !important;
+    grid-template-columns: 188px minmax(0, 533px) !important;
+    height: 344px !important;
+    padding: 0 0 0 96px !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonial-avatar {
+    height: 188px !important;
+    width: 188px !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonial-quote {
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    max-width: 533px !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonial-dots {
+    display: none !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonials-wrap > div:last-child {
+    margin-top: 48px !important;
+  }
+}
+
+/* Insights at 1280: copy top left (72 below the tall card's top), the 508 x 344 masterclass card under it,
+   the 508 x 658 news card on the right with a 158 x 40 Read More pill 32 px in from its corner */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .homepage-live.homepage-live .home-insights-wrap {
+    column-gap: 24px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 508px) minmax(0, 508px) !important;
+    grid-template-rows: auto 1fr !important;
+    justify-content: space-between !important;
+    row-gap: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-stack {
+    display: contents !important;
+  }
+
+  .homepage-live.homepage-live .home-news-card {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    height: 658px !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-copy {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 72px 0 0 !important;
+    order: 0 !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-copy h2 {
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-copy > div {
+    margin-top: 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-card {
+    align-self: end;
+    grid-column: 1;
+    grid-row: 2;
+    height: 344px !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-news-card .home-card-action a {
+    font-size: 20px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 24px !important;
+    width: 158px !important;
+  }
+
+  .homepage-live.homepage-live .home-news-card .home-card-action {
+    position: absolute !important;
+    right: 32px !important;
+    top: 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-play {
+    height: 28px !important;
+    right: 40px !important;
+    top: 48px !important;
+    width: 24px !important;
+  }
+}
+
+/* You Gain (1:27506): the 508 x 256 photo has a square top-left corner and 128 px on the other three;
+   real radii, no mask. Title level with the photo's top, 20 / 24 list. */
+.homepage-live.homepage-live .home-gain-section .home-droplet-left {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .homepage-live.homepage-live .home-gain-image {
+    border-radius: 0 128px 128px 128px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-copy {
+    align-self: start !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-list {
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-list > li,
+  .homepage-live.homepage-live .home-gain-close {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 0 !important;
+  }
+
+  /* Ready to Build: 24 px line, buttons 32 below and 32 apart */
+  .homepage-live.homepage-live .home-cta-copy {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-cta-wrap > .flex {
+    column-gap: 32px !important;
+    margin-top: 32px !important;
+  }
+
+  /* Contact (Frame 555, 1040 x 596): 56 tall pill fields 32 apart, 152 tall message box (32 px corners),
+     submit 40 below; the site's extra Company field is kept, so the stack is centred in the 596 */
+  .homepage-live.homepage-live .home-contact-shell {
+    height: 596px !important;
+    min-height: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+    justify-content: center !important;
+    padding: 0 51px !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-form > * {
+    margin: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-form input.field {
+    border-radius: 28px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-form textarea.field {
+    border-radius: 32px !important;
+    height: 152px !important;
+    min-height: 152px !important;
+    padding: 16px 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-form .home-submit-button {
+    border-radius: 28px !important;
+    height: 56px !important;
+    margin-top: 8px !important;
+    min-height: 56px !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-form .home-form-status:empty {
+    display: none;
+  }
+
+  .homepage-live.homepage-live .home-contact-shell > div:first-child p {
+    font-size: 20px !important;
+    line-height: 24px !important;
+  }
+}
+
+/* Risk and Gain photos: real corner radii from the frames instead of the droplet mask (a mask cannot be
+   checked and scales with the box). Risk: square top-right; Gain: square top-left. */
+.homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+@media (min-width: 1360px) {
+  .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
+    border-radius: 168px 0 168px 168px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-image {
+    border-radius: 0 168px 168px 168px !important;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
+    border-radius: 124px 0 124px 124px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-image {
+    border-radius: 0 124px 124px 124px !important;
+  }
+}
+
+@media (max-width: 559px) {
+  .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
+    border-radius: 59px 0 59px 59px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-image {
+    border-radius: 0 59px 59px 59px !important;
+  }
+}
+
+/* ---------- vertical rhythm at 1280: 224 px between blocks, as the frame (1:15653) ---------- */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  /* video card at the frame's own size (1040 x 535 at 1280); the video covers it, so no black bars */
+  .homepage-live.homepage-live .home-video-section {
+    padding: 224px 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-video-card {
+    aspect-ratio: auto !important;
+    height: calc(var(--home-fluid-frame) * 535 / 1040) !important;
+    object-fit: cover !important;
+    width: var(--home-fluid-frame) !important;
+  }
+
+  .homepage-live.homepage-live .home-who-band {
+    padding-bottom: 0 !important;
+    padding-top: 224px !important;
+  }
+
+  .homepage-live.homepage-live .home-what-band,
+  .homepage-live.homepage-live .home-impact-section,
+  .homepage-live.homepage-live .home-work-section,
+  .homepage-live.homepage-live .home-testimonials-section,
+  .homepage-live.homepage-live .home-insights-section {
+    padding-bottom: 0 !important;
+    padding-top: 224px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-section {
+    padding-bottom: 0 !important;
+    padding-top: 273px !important;
+  }
+
+  .homepage-live.homepage-live .home-cta-section {
+    padding-bottom: 0 !important;
+    padding-top: 255px !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-section {
+    padding-bottom: 486px !important;
+    padding-top: 224px !important;
+  }
+
+  .homepage-live.homepage-live .home-impact-wrap h2 {
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-impact-wrap > div:last-child {
+    margin-top: 48px !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonials-title,
+  .homepage-live.homepage-live .home-cta-wrap h2 {
+    margin-top: 0 !important;
+  }
+}
+
+/* photo layers carry their card's corners themselves (Safari does not always clip to a rounded parent) */
+.homepage-live.homepage-live .home-webinar-bg,
+.homepage-live.homepage-live .home-news-bg {
+  border-radius: inherit;
+}
+
+/* wrappers that are exactly the size of the pill or card they hold get the same corners, so nothing square
+   sits under a rounded shape */
+.homepage-live.homepage-live .home-work-cta,
+.homepage-live.homepage-live .home-who-actions,
+.homepage-live.homepage-live .home-card-action {
+  border-radius: 999px;
+}
+
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live .home-testimonial-stage {
+    border-radius: 172px 344px 0 172px;
+  }
+}
