@@ -16,6 +16,12 @@
     height: 804px !important;
     min-height: 804px !important;
   }
+
+  /* What We Do: 48 px between the bottom of the service cards and the Explore Our Services button
+     (cards bottom = y 4430+237 = 4667; button top = y 4715; gap = 48 px in the 1440 frame) */
+  .homepage-live.homepage-live .home-services-cta {
+    margin-top: 48px !important;
+  }
 }
 
 /* ---------- laptop band 1024-1359 (1:15653 at 1280) ---------- */
@@ -87,6 +93,7 @@
     border-radius: 168px !important;
     height: 336px !important;
     justify-self: start !important;
+    margin-left: 0 !important;
     margin-top: -61px !important;
     mask-image: none !important;
     -webkit-mask-image: none !important;
@@ -180,6 +187,7 @@
   }
 
   .homepage-live.homepage-live .home-who-button {
+    width: auto !important;
     font-size: 20px !important;
     height: 56px !important;
     line-height: 24px !important;
@@ -294,6 +302,7 @@
     grid-column: 2;
     grid-row: 1 / 4;
     height: 658px !important;
+    min-height: 658px !important;
     margin: 0 !important;
     position: relative !important;
     width: auto !important;
@@ -508,7 +517,7 @@
 
 @media (min-width: 1024px) and (max-width: 1359px) {
   .homepage-live.homepage-live .home-gain-image {
-    border-radius: 0 128px 128px 128px !important;
+    border-radius: 0 128px 128px 254px !important;
   }
 
   .homepage-live.homepage-live .home-gain-copy {
@@ -589,7 +598,9 @@
 }
 
 /* Risk and Gain photos: real corner radii from the frames instead of the droplet mask (a mask cannot be
-   checked and scales with the box). Risk: square top-right; Gain: square top-left. */
+   checked and scales with the box). Risk: square top-right; Gain: square top-left. Values follow Figma's rule for oversized corners (each
+   side scales its own two corners, a corner takes the smaller result), e.g. 342 x 118 at 0/1000/1000/1000 is drawn
+   0/59/59/118. */
 .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
   mask-image: none !important;
   -webkit-mask-image: none !important;
@@ -597,31 +608,31 @@
 
 @media (min-width: 1360px) {
   .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
-    border-radius: 168px 0 168px 168px !important;
+    border-radius: 168px 0 333.5px 168px !important;
   }
 
   .homepage-live.homepage-live .home-gain-image {
-    border-radius: 0 168px 168px 168px !important;
+    border-radius: 0 168px 168px 333.5px !important;
   }
 }
 
 @media (min-width: 560px) and (max-width: 1023px) {
   .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
-    border-radius: 124px 0 124px 124px !important;
+    border-radius: 124px 0 248px 124px !important;
   }
 
   .homepage-live.homepage-live .home-gain-image {
-    border-radius: 0 124px 124px 124px !important;
+    border-radius: 0 124px 124px 248px !important;
   }
 }
 
 @media (max-width: 559px) {
   .homepage-live.homepage-live .home-risk-grid > .home-droplet-right {
-    border-radius: 59px 0 59px 59px !important;
+    border-radius: 59px 0 118px 59px !important;
   }
 
   .homepage-live.homepage-live .home-gain-image {
-    border-radius: 0 59px 59px 59px !important;
+    border-radius: 0 59px 59px 118px !important;
   }
 }
 
