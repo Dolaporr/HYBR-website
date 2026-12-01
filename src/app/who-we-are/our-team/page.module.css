@@ -74,7 +74,7 @@
   height: 56px;
   justify-content: center;
   line-height: 24px;
-  padding: 0 32px;
+  padding: 0 30px; /* 32 in the frame, measured inside its 2 px stroke */
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
@@ -121,7 +121,7 @@
   --content-drop-closed-right: calc(var(--drop-peek) - var(--drop-w));
   background: #000000;
   border: 0;
-  border-radius: 1000px 0 600px 1000px;
+  border-radius: 66px 0 128.25px 66px; /* frame 1:7627 outline (fillGeometry) */
   box-shadow: none;
   color: #ffffff;
   height: var(--drop-h);
@@ -138,6 +138,7 @@
 }
 
 .page .dropMedia {
+  border-radius: inherit;
   background-position: center;
   background-size: cover;
   inset: 0;
@@ -203,7 +204,63 @@
 .page .tierDrop.tierDrop {
   --drop-h: 96px;
   --drop-peek: 72px;
+  border-radius: 48px 0 96px 48px; /* frame 1:7664 outline (fillGeometry) */
   top: 64px; /* frame: 1771, the tier title at 1907 */
+}
+
+.page .tierDrop.tierDrop {
+  display: none;
+}
+
+/* Figma "Image Card" 1:7664: 342 x 96 black tab, TIERS rotated at the left, links in two rows */
+.tierBar {
+  align-items: center;
+  background: #000000;
+  border-radius: 48px 0 96px 48px; /* frame 1:7664 outline (fillGeometry) */
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  height: 96px;
+  left: var(--gutter);
+  position: absolute;
+  right: var(--gutter);
+  top: 64px;
+  z-index: 3;
+}
+
+.tierBar > p {
+  font-family: var(--font-raleway), var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  left: 31.5px;
+  line-height: 19px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.tierBar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-left: 71px;
+  width: 200px;
+}
+
+.tierBar a {
+  color: #ffffff;
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.tierBar a.tierActive {
+  font-weight: 700;
+  opacity: 1;
 }
 
 /* ---------- our network ---------- */
@@ -342,6 +399,7 @@
 }
 
 .photo {
+  border-radius: inherit;
   background-position: center top;
   background-size: cover;
   inset: 0;
@@ -353,6 +411,7 @@
 }
 
 .photo::after {
+  border-radius: inherit;
   background: rgba(0, 0, 0, 0.2);
   content: "";
   inset: 0;
@@ -417,6 +476,18 @@
   width: 24px;
 }
 
+@media (min-width: 1024px) {
+  .nameRow {
+    gap: 16px;
+  }
+
+  .linkedin {
+    flex-basis: 32px;
+    height: 32px;
+    width: 32px;
+  }
+}
+
 .linkedin svg {
   height: 100%;
   width: 100%;
@@ -444,7 +515,7 @@
   align-items: center;
   background: transparent;
   border: 0;
-  color: #000000;
+  color: #343330;
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 32px;
@@ -519,7 +590,7 @@
     --drop-w: 337px;
     --drop-h: 197px;
     --drop-peek: 69px;
-    border-radius: 1000px 0 800px 1000px;
+    border-radius: 98.5px 0 149.8px 98.5px; /* frames 1:5785 / 1:9394 / 1:10921 outline (fillGeometry) */
   }
 
   .page .contentDrop.contentDrop {
@@ -538,10 +609,15 @@
     width: 125px;
   }
 
+  .tierBar {
+    display: none;
+  }
+
   .page .tierDrop.tierDrop {
+    display: block;
     --drop-w: 291px;
     --drop-peek: 68px;
-    border-radius: 1000px 0 1000px 1000px;
+    border-radius: 98.5px 0 145.5px 98.5px; /* frame 1:5747 outline (fillGeometry) */
     top: calc(var(--roster-gap) - 40px);
   }
 

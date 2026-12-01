@@ -1,0 +1,508 @@
+{
+"frame": "1:7611",
+"width": 390,
+"height": 8724,
+"count": 25,
+"rows": [
+{
+"id": "1:7611#0",
+"name": "Ellipse 41",
+"kind": "circle",
+"x": -552.0,
+"y": -286.0,
+"w": 1494.0,
+"h": 1494.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#1",
+"name": "Ellipse 40",
+"kind": "circle",
+"x": -285.0,
+"y": -27.0,
+"w": 961.0,
+"h": 961.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#000000",
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#2",
+"name": "Content Drop -",
+"kind": "image",
+"x": 324.0,
+"y": 177.0,
+"w": 342.0,
+"h": 132.0,
+"radii": [
+1000.0,
+0.0,
+600.0,
+1000.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#3",
+"name": "Ellipse 39",
+"kind": "circle",
+"x": -16.0,
+"y": 249.0,
+"w": 422.0,
+"h": 423.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#4",
+"name": "Colour Test An",
+"kind": "box",
+"x": 24.0,
+"y": 454.0,
+"w": 342.0,
+"h": 971.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#5",
+"name": "Image Card",
+"kind": "box",
+"x": 24.0,
+"y": 1771.0,
+"w": 342.0,
+"h": 96.0,
+"radii": [
+1000.0,
+0.0,
+600.0,
+1000.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#6",
+"name": "Employee info ",
+"kind": "image",
+"x": 24.0,
+"y": 2137.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#7",
+"name": "Vector",
+"kind": "vector",
+"x": 50.3,
+"y": 2171.3,
+"w": 51.1,
+"h": 51.1,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 4.5,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#8",
+"name": "Vector",
+"kind": "vector",
+"x": 57.6,
+"y": 2185.8,
+"w": 36.7,
+"h": 36.7,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 4.5,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#9",
+"name": "Vector",
+"kind": "vector",
+"x": 65.6,
+"y": 2202.0,
+"w": 20.6,
+"h": 20.6,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 4.5,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#10",
+"name": "Vector",
+"kind": "vector",
+"x": 306.3,
+"y": 2370.3,
+"w": 19.5,
+"h": 19.5,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#11",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 2602.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#12",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 3067.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#13",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 3532.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#14",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 3997.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#15",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 4462.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#16",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 4927.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#17",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 5392.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#18",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 5857.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#19",
+"name": "Employee info ",
+"kind": "box",
+"x": 24.0,
+"y": 6322.0,
+"w": 342.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#20",
+"name": "Section Naviga",
+"kind": "box",
+"x": 77.5,
+"y": 6811.0,
+"w": 235.0,
+"h": 64.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#21",
+"name": "Vector",
+"kind": "vector",
+"x": 118.5,
+"y": 6832.0,
+"w": 12.0,
+"h": 22.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#343330",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#22",
+"name": "Vector",
+"kind": "vector",
+"x": 259.5,
+"y": 6832.0,
+"w": 12.0,
+"h": 22.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#343330",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#23",
+"name": "Button Test 3",
+"kind": "box",
+"x": 24.0,
+"y": 7361.0,
+"w": 138.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#648c2d",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:7611#24",
+"name": "Button Test 2",
+"kind": "box",
+"x": 24.0,
+"y": 7449.0,
+"w": 194.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#648c2d",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+}
+]
+}
