@@ -1,0 +1,908 @@
+{
+"frame": "1:10699",
+"width": 800,
+"height": 9098,
+"count": 45,
+"rows": [
+{
+"id": "1:10699#0",
+"name": "Content Drop -",
+"kind": "box",
+"x": 731.0,
+"y": 216.0,
+"w": 337.0,
+"h": 197.0,
+"radii": [
+1000.0,
+0.0,
+800.0,
+1000.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#1",
+"name": "Content Drop -",
+"kind": "image",
+"x": 731.0,
+"y": 216.0,
+"w": 337.0,
+"h": 197.0,
+"radii": [
+1000.0,
+0.0,
+800.0,
+1000.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#2",
+"name": "Image Card",
+"kind": "box",
+"x": 80.0,
+"y": 592.0,
+"w": 640.0,
+"h": 248.0,
+"radii": [
+0.0,
+1000.0,
+1000.0,
+1000.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#3",
+"name": "Image Card",
+"kind": "image",
+"x": 80.0,
+"y": 592.0,
+"w": 640.0,
+"h": 248.0,
+"radii": [
+0.0,
+1000.0,
+1000.0,
+1000.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#4",
+"name": "Button Test 2",
+"kind": "box",
+"x": 80.0,
+"y": 1070.0,
+"w": 202.0,
+"h": 61.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#648c2d",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#5",
+"name": "Circular Econo",
+"kind": "box",
+"x": 80.0,
+"y": 1461.0,
+"w": 640.0,
+"h": 176.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#6",
+"name": "Vector",
+"kind": "vector",
+"x": 115.0,
+"y": 1511.0,
+"w": 26.0,
+"h": 25.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#cbe4a7",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#7",
+"name": "Inclusion Card",
+"kind": "box",
+"x": 80.0,
+"y": 1669.0,
+"w": 640.0,
+"h": 176.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#8",
+"name": "Vector",
+"kind": "vector",
+"x": 115.0,
+"y": 1720.0,
+"w": 26.0,
+"h": 25.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#cbe4a7",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#9",
+"name": "Sustainable Li",
+"kind": "box",
+"x": 80.0,
+"y": 1877.0,
+"w": 640.0,
+"h": 176.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#10",
+"name": "Vector",
+"kind": "vector",
+"x": 114.0,
+"y": 1931.0,
+"w": 28.0,
+"h": 18.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#cbe4a7",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#11",
+"name": "Circular Econo",
+"kind": "box",
+"x": 80.0,
+"y": 2085.0,
+"w": 640.0,
+"h": 196.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#12",
+"name": "Vector",
+"kind": "vector",
+"x": 116.0,
+"y": 2137.0,
+"w": 24.0,
+"h": 26.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#cbe4a7",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#13",
+"name": "Sustainable Li",
+"kind": "box",
+"x": 80.0,
+"y": 2331.0,
+"w": 640.0,
+"h": 237.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#14",
+"name": "Sustainable Li",
+"kind": "image",
+"x": 80.0,
+"y": 2331.0,
+"w": 640.0,
+"h": 237.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#15",
+"name": "Polygon 1",
+"kind": "vector",
+"x": 107.0,
+"y": 2360.0,
+"w": 32.0,
+"h": 32.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#16",
+"name": "Frame 596",
+"kind": "box",
+"x": 88.0,
+"y": 2954.0,
+"w": 632.0,
+"h": 418.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": null,
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#17",
+"name": "Frame 596",
+"kind": "image",
+"x": 88.0,
+"y": 2954.0,
+"w": 632.0,
+"h": 418.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "IMAGE",
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#18",
+"name": "Ellipse 29",
+"kind": "circle",
+"x": 144.0,
+"y": 3069.0,
+"w": 188.0,
+"h": 188.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#8dc540",
+"strokeWeight": 3.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#19",
+"name": "Frame 665",
+"kind": "box",
+"x": 168.0,
+"y": 3116.0,
+"w": 141.0,
+"h": 141.0,
+"radii": [
+1000.0,
+1000.0,
+1000.0,
+1000.0
+],
+"fill": null,
+"stroke": "#8dc540",
+"strokeWeight": 3.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#20",
+"name": "Frame 665",
+"kind": "image",
+"x": 168.0,
+"y": 3116.0,
+"w": 141.0,
+"h": 141.0,
+"radii": [
+1000.0,
+1000.0,
+1000.0,
+1000.0
+],
+"fill": "IMAGE",
+"stroke": "#8dc540",
+"strokeWeight": 3.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#21",
+"name": "Vector",
+"kind": "vector",
+"x": 26.0,
+"y": 3141.0,
+"w": 24.0,
+"h": 44.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#22",
+"name": "Vector",
+"kind": "vector",
+"x": 758.0,
+"y": 3141.0,
+"w": 24.0,
+"h": 44.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#23",
+"name": "Ellipse 97",
+"kind": "circle",
+"x": 354.0,
+"y": 3420.0,
+"w": 24.0,
+"h": 24.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#bbbdbf",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#24",
+"name": "Ellipse 98",
+"kind": "circle",
+"x": 388.3,
+"y": 3420.0,
+"w": 24.0,
+"h": 24.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#b3d87f",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#25",
+"name": "Ellipse 99",
+"kind": "circle",
+"x": 422.6,
+"y": 3420.0,
+"w": 24.0,
+"h": 24.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#bbbdbf",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#26",
+"name": "Vector",
+"kind": "vector",
+"x": 611.5,
+"y": 3945.5,
+"w": 67.5,
+"h": 67.5,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#27",
+"name": "Vector",
+"kind": "vector",
+"x": 287.0,
+"y": 3948.0,
+"w": 60.0,
+"h": 65.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#28",
+"name": "Vector",
+"kind": "vector",
+"x": 118.5,
+"y": 3950.5,
+"w": 65.0,
+"h": 65.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#29",
+"name": "Vector",
+"kind": "vector",
+"x": 450.5,
+"y": 3955.5,
+"w": 70.0,
+"h": 60.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#30",
+"name": "Vector",
+"kind": "vector",
+"x": 360.0,
+"y": 4145.5,
+"w": 75.0,
+"h": 60.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#31",
+"name": "Vector",
+"kind": "vector",
+"x": 533.5,
+"y": 4145.5,
+"w": 65.0,
+"h": 65.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#32",
+"name": "Vector",
+"kind": "vector",
+"x": 194.0,
+"y": 4148.0,
+"w": 75.0,
+"h": 57.5,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#8dc540",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#33",
+"name": "Image Card",
+"kind": "box",
+"x": 80.0,
+"y": 4525.0,
+"w": 640.0,
+"h": 248.0,
+"radii": [
+1000.0,
+0.0,
+1000.0,
+1000.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#34",
+"name": "Image Card",
+"kind": "image",
+"x": 80.0,
+"y": 4525.0,
+"w": 640.0,
+"h": 248.0,
+"radii": [
+1000.0,
+0.0,
+1000.0,
+1000.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#35",
+"name": "Button Test 2",
+"kind": "box",
+"x": 80.0,
+"y": 5085.0,
+"w": 179.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#648c2d",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#36",
+"name": "Image Card",
+"kind": "box",
+"x": 0.0,
+"y": 5365.0,
+"w": 800.0,
+"h": 469.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#37",
+"name": "Image Card",
+"kind": "image",
+"x": 0.0,
+"y": 5365.0,
+"w": 800.0,
+"h": 469.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#38",
+"name": "Button Test 2",
+"kind": "box",
+"x": 312.5,
+"y": 5690.0,
+"w": 179.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#39",
+"name": "Frame 555",
+"kind": "box",
+"x": 80.0,
+"y": 6058.0,
+"w": 640.0,
+"h": 968.0,
+"radii": [
+24.0,
+24.0,
+24.0,
+24.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#40",
+"name": "Rectangle 81",
+"kind": "box",
+"x": 80.0,
+"y": 6430.0,
+"w": 640.0,
+"h": 596.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#196ab4",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#41",
+"name": "Sharp Button T",
+"kind": "box",
+"x": 185.0,
+"y": 6561.0,
+"w": 430.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#42",
+"name": "Sharp Button T",
+"kind": "box",
+"x": 185.0,
+"y": 6654.0,
+"w": 430.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#43",
+"name": "Sharp Button T",
+"kind": "box",
+"x": 185.0,
+"y": 6747.0,
+"w": 430.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10699#44",
+"name": "Sharp Button T",
+"kind": "box",
+"x": 185.0,
+"y": 6840.0,
+"w": 430.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": "#ffffff",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+}
+]
+}

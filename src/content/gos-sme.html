@@ -575,7 +575,7 @@
     // The form is saved as Netlify form "hybr-gos-framework" (Netlify > Forms), like the
     // site's other lead forms; the framework / guide email is sent by HYBR until a guide
     // link or automation is added.
-    const CONFIG = {bookingUrl: '', formName: 'hybr-gos-framework', formEndpoint: '/__forms.html'};
+    const CONFIG = {bookingUrl: '', formName: 'hybr-gos-framework', formEndpoint: 'https://hybrgroup.app.n8n.cloud/webhook/hybr-gos-form'};
     const modal=document.getElementById('booking-modal');
     const dialog=modal.querySelector('.modal');
     let previousFocus=null;
@@ -609,13 +609,13 @@
         error.style.display='block';const invalid=form.querySelector(':invalid');if(invalid){invalid.focus();invalid.reportValidity()};return;
       }
       const submit=form.querySelector('.form-submit');
-      const data=new URLSearchParams(new FormData(form));
-      data.set('form-name',CONFIG.formName);
-      data.set('lead_type','Growth Opportunity Sprint framework request');
-      data.set('subject','New Growth Opportunity Sprint lead');
-      data.set('page','/GOS_sme');
+      const fd=new FormData(form);
+      const payload={};fd.forEach((v,k)=>{payload[k]=v});
+      payload.lead_type='Growth Opportunity Sprint framework request';
+      payload.subject='New Growth Opportunity Sprint lead';
+      payload.page='/GOS_sme';
       submit.disabled=true;
-      fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()})
+      fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(r=>{if(!r.ok)throw new Error('status '+r.status)})
         .then(()=>{
           formView.style.display='none';thankYou.classList.add('active');thankYou.focus();

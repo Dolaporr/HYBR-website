@@ -1,0 +1,508 @@
+{
+"frame": "1:10917",
+"width": 800,
+"height": 6237,
+"count": 25,
+"rows": [
+{
+"id": "1:10917#0",
+"name": "Ellipse 41",
+"kind": "circle",
+"x": -347.0,
+"y": -119.0,
+"w": 1494.0,
+"h": 1494.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#1",
+"name": "Ellipse 40",
+"kind": "circle",
+"x": -80.0,
+"y": 140.0,
+"w": 961.0,
+"h": 961.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#000000",
+"stroke": "#ffffff",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#2",
+"name": "Content Drop -",
+"kind": "image",
+"x": 731.0,
+"y": 216.0,
+"w": 337.0,
+"h": 197.0,
+"radii": [
+1000.0,
+0.0,
+800.0,
+1000.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#3",
+"name": "Ellipse 39",
+"kind": "circle",
+"x": 189.0,
+"y": 416.0,
+"w": 422.0,
+"h": 423.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#4",
+"name": "Colour Test An",
+"kind": "box",
+"x": 80.0,
+"y": 628.0,
+"w": 640.0,
+"h": 987.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#5",
+"name": "Image Card",
+"kind": "box",
+"x": 732.0,
+"y": 2165.0,
+"w": 291.0,
+"h": 197.0,
+"radii": [
+1000.0,
+0.0,
+1000.0,
+1000.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#6",
+"name": "Tablet, Vertic",
+"kind": "image",
+"x": 80.0,
+"y": 2443.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "IMAGE",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#7",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 412.0,
+"y": 2443.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#8",
+"name": "Vector",
+"kind": "vector",
+"x": 106.3,
+"y": 2477.3,
+"w": 51.1,
+"h": 51.1,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 4.5,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#9",
+"name": "Vector",
+"kind": "vector",
+"x": 113.6,
+"y": 2491.8,
+"w": 36.7,
+"h": 36.7,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 4.5,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#10",
+"name": "Vector",
+"kind": "vector",
+"x": 121.6,
+"y": 2508.0,
+"w": 20.6,
+"h": 20.6,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": null,
+"stroke": "#ffffff",
+"strokeWeight": 4.5,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#11",
+"name": "Vector",
+"kind": "vector",
+"x": 320.3,
+"y": 2665.3,
+"w": 19.5,
+"h": 19.5,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#ffffff",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#12",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 80.0,
+"y": 2900.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#13",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 412.0,
+"y": 2900.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#14",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 80.0,
+"y": 3357.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#15",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 412.0,
+"y": 3357.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#16",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 80.0,
+"y": 3814.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#17",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 412.0,
+"y": 3814.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#18",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 80.0,
+"y": 4271.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#19",
+"name": "Tablet, Vertic",
+"kind": "box",
+"x": 412.0,
+"y": 4271.0,
+"w": 308.0,
+"h": 425.0,
+"radii": [
+16.0,
+16.0,
+16.0,
+16.0
+],
+"fill": "#000000",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#20",
+"name": "Section Naviga",
+"kind": "box",
+"x": 282.5,
+"y": 4760.0,
+"w": 235.0,
+"h": 64.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#000000",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#21",
+"name": "Vector",
+"kind": "vector",
+"x": 323.5,
+"y": 4781.0,
+"w": 12.0,
+"h": 22.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#343330",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#22",
+"name": "Vector",
+"kind": "vector",
+"x": 464.5,
+"y": 4781.0,
+"w": 12.0,
+"h": 22.0,
+"radii": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"fill": "#343330",
+"stroke": null,
+"strokeWeight": 0.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#23",
+"name": "Button Test 3",
+"kind": "box",
+"x": 218.0,
+"y": 5236.0,
+"w": 138.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#648c2d",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+},
+{
+"id": "1:10917#24",
+"name": "Button Test 2",
+"kind": "box",
+"x": 388.0,
+"y": 5236.0,
+"w": 194.0,
+"h": 56.0,
+"radii": [
+100.0,
+100.0,
+100.0,
+100.0
+],
+"fill": null,
+"stroke": "#648c2d",
+"strokeWeight": 2.0,
+"opacity": 1.0,
+"rotation": 0
+}
+]
+}

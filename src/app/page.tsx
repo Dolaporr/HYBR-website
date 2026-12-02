@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
-import { figmaAssets, footerGroups, navigation } from "@/content/site";
+import { figmaAssets } from "@/content/site";
+import { Footer, Header } from "@/app/_components/marketing";
 import { HeroWordRotator } from "@/components/HeroWordRotator";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import { MaterialIcon } from "@/components/MaterialIcon";
+import { HomeVideo } from "@/components/HomeVideo";
+import "./home-figma.css";
 import { HomeLeadForm } from "@/components/LeadCaptureForms";
 import { innovationSweetSpotArticle, spctaNewsFeature } from "@/content/insights";
 
@@ -28,8 +31,6 @@ const assets = {
   plasticWaste: "/home/edit-flags/plastic-waste.jpg",
   ourWorkFeature: "/home/our-work-feature-source.png",
   ourWorkTall: "/home/our-work-tall-source.png",
-  footerLogo: figmaAssets.logoWhite,
-  footerPattern: figmaAssets.footerPattern,
 };
 
 const trustedPartners: ReadonlyArray<{
@@ -57,13 +58,6 @@ const homeWebinar = {
 };
 
 const rotatingWords = ["ideas", "products", "services", "markets", "teams"];
-
-const socialUrls = {
-  instagram: "https://www.instagram.com/hybrgrouphq/",
-  linkedin: "https://www.linkedin.com/company/15213999/admin/dashboard/",
-  facebook: "https://www.facebook.com/HYBRgroup/",
-  tiktok: "https://www.tiktok.com/@hybrgroup",
-} as const;
 
 const risks = [
   "Wasting time and budget on ideas customers don’t want",
@@ -146,6 +140,23 @@ function Button({
   );
 }
 
+/** Service card glyphs exported from the Figma cards (Phosphor Bag, Palette and TrendUp in a 64 x 64 box). */
+const serviceGlyphs: Record<string, { d: string; x: number; y: number }> = {
+  Discover: { d: "M48 12H38C38 8.8174 36.7357 5.76515 34.4853 3.51472C32.2348 1.26428 29.1826 0 26 0C22.8174 0 19.7652 1.26428 17.5147 3.51472C15.2643 5.76515 14 8.8174 14 12H4C2.93913 12 1.92172 12.4214 1.17157 13.1716C0.421427 13.9217 0 14.9391 0 16V46C0 47.0609 0.421427 48.0783 1.17157 48.8284C1.92172 49.5786 2.93913 50 4 50H48C49.0609 50 50.0783 49.5786 50.8284 48.8284C51.5786 48.0783 52 47.0609 52 46V16C52 14.9391 51.5786 13.9217 50.8284 13.1716C50.0783 12.4214 49.0609 12 48 12ZM26 4C28.1217 4 30.1566 4.84285 31.6569 6.34314C33.1571 7.84344 34 9.87827 34 12H18C18 9.87827 18.8429 7.84344 20.3431 6.34314C21.8434 4.84285 23.8783 4 26 4ZM48 46H4V16H14V20C14 20.5304 14.2107 21.0391 14.5858 21.4142C14.9609 21.7893 15.4696 22 16 22C16.5304 22 17.0391 21.7893 17.4142 21.4142C17.7893 21.0391 18 20.5304 18 20V16H34V20C34 20.5304 34.2107 21.0391 34.5858 21.4142C34.9609 21.7893 35.4696 22 36 22C36.5304 22 37.0391 21.7893 37.4142 21.4142C37.7893 21.0391 38 20.5304 38 20V16H48V46Z", x: 6, y: 4 },
+  Develop: { d: "M44.1925 7.47251C39.3517 2.67898 32.8126 -0.00697018 26 1.35849e-05H25.7325C18.8833 0.0704847 12.3386 2.84084 7.52041 7.70917C2.70216 12.5775 -0.000362493 19.1505 3.64688e-08 26C3.64688e-08 36.75 6.645 45.765 17.34 49.5425C18.5463 49.9678 19.8369 50.0977 21.1038 49.9212C22.3706 49.7447 23.5766 49.2671 24.6207 48.5283C25.6649 47.7895 26.5166 46.8112 27.1046 45.6753C27.6926 44.5394 27.9996 43.2791 28 42C28 40.9391 28.4214 39.9217 29.1716 39.1716C29.9217 38.4214 30.9391 38 32 38H43.5525C45.3672 38.0088 47.1303 37.3967 48.5492 36.2652C49.968 35.1338 50.9572 33.5511 51.3525 31.78C51.7995 29.8118 52.0168 27.7983 52 25.78C51.9745 22.3637 51.2713 18.9863 49.9311 15.8438C48.5909 12.7012 46.6404 9.85579 44.1925 7.47251ZM47.4425 30.9C47.2439 31.7824 46.7501 32.5705 46.0427 33.1342C45.3354 33.6979 44.4569 34.0033 43.5525 34H32C29.8783 34 27.8434 34.8429 26.3431 36.3432C24.8429 37.8435 24 39.8783 24 42C23.9991 42.6389 23.8451 43.2683 23.551 43.8355C23.2569 44.4027 22.8312 44.8912 22.3096 45.2601C21.7879 45.629 21.1855 45.8676 20.5527 45.9559C19.9199 46.0441 19.2752 45.9796 18.6725 45.7675C9.6225 42.575 4 35 4 26C3.99969 20.2045 6.28629 14.6429 10.363 10.5235C14.4397 6.40423 19.9772 4.05994 25.7725 4.00001H25.9975C31.793 4.02252 37.3474 6.32196 41.4629 10.4024C45.5785 14.4829 47.9254 20.0175 47.9975 25.8125C48.0124 27.5237 47.8295 29.2308 47.4525 30.9H47.4425ZM29 13C29 13.5934 28.8241 14.1734 28.4944 14.6667C28.1648 15.1601 27.6962 15.5446 27.148 15.7717C26.5999 15.9987 25.9967 16.0581 25.4147 15.9424C24.8328 15.8266 24.2982 15.5409 23.8787 15.1213C23.4591 14.7018 23.1734 14.1672 23.0576 13.5853C22.9419 13.0033 23.0013 12.4001 23.2284 11.852C23.4554 11.3038 23.8399 10.8352 24.3333 10.5056C24.8266 10.176 25.4067 10 26 10C26.7956 10 27.5587 10.3161 28.1213 10.8787C28.6839 11.4413 29 12.2044 29 13ZM18 19C18 19.5934 17.8241 20.1734 17.4944 20.6667C17.1648 21.1601 16.6962 21.5446 16.1481 21.7717C15.5999 21.9987 14.9967 22.0581 14.4147 21.9424C13.8328 21.8266 13.2982 21.5409 12.8787 21.1213C12.4591 20.7018 12.1734 20.1672 12.0576 19.5853C11.9419 19.0033 12.0013 18.4001 12.2284 17.852C12.4554 17.3038 12.8399 16.8352 13.3333 16.5056C13.8266 16.176 14.4067 16 15 16C15.7956 16 16.5587 16.3161 17.1213 16.8787C17.6839 17.4413 18 18.2044 18 19ZM18 33C18 33.5934 17.8241 34.1734 17.4944 34.6667C17.1648 35.1601 16.6962 35.5446 16.1481 35.7717C15.5999 35.9987 14.9967 36.0581 14.4147 35.9424C13.8328 35.8266 13.2982 35.5409 12.8787 35.1213C12.4591 34.7018 12.1734 34.1672 12.0576 33.5853C11.9419 33.0033 12.0013 32.4001 12.2284 31.852C12.4554 31.3038 12.8399 30.8353 13.3333 30.5056C13.8266 30.176 14.4067 30 15 30C15.7956 30 16.5587 30.3161 17.1213 30.8787C17.6839 31.4413 18 32.2044 18 33ZM40 19C40 19.5934 39.8241 20.1734 39.4944 20.6667C39.1648 21.1601 38.6962 21.5446 38.148 21.7717C37.5999 21.9987 36.9967 22.0581 36.4147 21.9424C35.8328 21.8266 35.2982 21.5409 34.8787 21.1213C34.4591 20.7018 34.1734 20.1672 34.0576 19.5853C33.9419 19.0033 34.0013 18.4001 34.2284 17.852C34.4554 17.3038 34.8399 16.8352 35.3333 16.5056C35.8266 16.176 36.4067 16 37 16C37.7957 16 38.5587 16.3161 39.1213 16.8787C39.6839 17.4413 40 18.2044 40 19Z", x: 6, y: 6 },
+  Deploy: { d: "M56.0011 2V18C56.0011 18.5304 55.7904 19.0391 55.4153 19.4142C55.0403 19.7893 54.5315 20 54.0011 20C53.4707 20 52.962 19.7893 52.5869 19.4142C52.2118 19.0391 52.0011 18.5304 52.0011 18V6.8275L31.4161 27.415C31.2304 27.601 31.0098 27.7485 30.767 27.8491C30.5242 27.9498 30.2639 28.0016 30.0011 28.0016C29.7383 28.0016 29.478 27.9498 29.2352 27.8491C28.9924 27.7485 28.7719 27.601 28.5861 27.415L20.0011 18.8275L3.41611 35.415C3.04083 35.7903 2.53184 36.0011 2.00111 36.0011C1.47038 36.0011 0.961394 35.7903 0.586112 35.415C0.210831 35.0397 0 34.5307 0 34C0 33.4693 0.210831 32.9603 0.586112 32.585L18.5861 14.585C18.7719 14.399 18.9924 14.2515 19.2352 14.1509C19.478 14.0502 19.7383 13.9984 20.0011 13.9984C20.2639 13.9984 20.5242 14.0502 20.767 14.1509C21.0098 14.2515 21.2304 14.399 21.4161 14.585L30.0011 23.1725L49.1736 4H38.0011C37.4707 4 36.962 3.78929 36.5869 3.41421C36.2118 3.03914 36.0011 2.53043 36.0011 2C36.0011 1.46957 36.2118 0.96086 36.5869 0.585787C36.962 0.210714 37.4707 0 38.0011 0H54.0011C54.5315 0 55.0403 0.210714 55.4153 0.585787C55.7904 0.96086 56.0011 1.46957 56.0011 2Z", x: 4, y: 12 },
+};
+
+function ServiceGlyph({ title }: { title: string }) {
+  const glyph = serviceGlyphs[title];
+  if (!glyph) return null;
+  return (
+    <svg aria-hidden="true" className="home-service-glyph-svg" fill="none" viewBox="0 0 64 64">
+      <path d={glyph.d} fill="currentColor" transform={`translate(${glyph.x} ${glyph.y})`} />
+    </svg>
+  );
+}
+
 function SectionLabel({
   children,
   className = "",
@@ -213,125 +224,10 @@ function InfoBadge() {
   );
 }
 
-function SocialIcon({
-  kind,
-}: {
-  kind: "instagram" | "x" | "linkedin" | "youtube" | "facebook" | "medium" | "tiktok";
-}) {
-  if (kind === "instagram") {
-    return (
-      <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-        <rect x="6" y="6" width="20" height="20" rx="6" stroke="currentColor" strokeWidth="1.7" />
-        <circle cx="16" cy="16" r="5" stroke="currentColor" strokeWidth="1.7" />
-        <circle cx="22.4" cy="9.6" r="1.6" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  if (kind === "x") {
-    return (
-      <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-        <path
-          d="M18.86 14.25 26.24 5.75h-1.75l-6.41 7.38-5.12-7.38H7.06l7.74 11.15-7.74 8.92h1.75l6.77-7.8 5.41 7.8h5.89l-8.02-11.57Zm-2.4 2.76-.78-1.11-6.24-8.86h2.68l5.03 7.14.78 1.11 6.55 9.29H21.8l-5.34-7.57Z"
-          fill="currentColor"
-        />
-      </svg>
-    );
-  }
-
-  if (kind === "linkedin") {
-    return (
-      <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-        <rect x="6" y="6" width="20" height="20" rx="3" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M11 14V22" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M16 22V17.5C16 15.8431 17.3431 14.5 19 14.5C20.6569 14.5 22 15.8431 22 17.5V22" stroke="currentColor" strokeWidth="1.7" />
-        <circle cx="11" cy="10.5" r="1.5" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  if (kind === "youtube") {
-    return (
-      <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-        <rect x="4.5" y="8" width="23" height="16" rx="5" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M14 12.8L20.4 16L14 19.2V12.8Z" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  if (kind === "facebook") {
-    return (
-      <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-        <circle cx="16" cy="16" r="10" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M17.5 26V16.8H20.4L20.9 13.4H17.5V11.2C17.5 10.2 17.8 9.5 19.2 9.5H21V6.5C20.1 6.4 19.4 6.4 18.6 6.4C16.1 6.4 14.4 7.9 14.4 10.7V13.4H11.6V16.8H14.4V26" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  if (kind === "tiktok") {
-    return (
-      <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-        <path d="M18.5 6C19 9.1 20.8 11 24 11.4V14.7C21.9 14.7 20.1 14.1 18.5 12.9V20.2C18.5 23.8 16.2 26 12.9 26C9.9 26 7.7 24 7.7 21.1C7.7 18.1 10.1 16 13.5 16C14.1 16 14.6 16.1 15.1 16.2V19.6C14.6 19.4 14.1 19.3 13.5 19.3C12.1 19.3 11.1 20 11.1 21.1C11.1 22.2 11.9 22.9 13.1 22.9C14.4 22.9 15.2 22.1 15.2 20.5V6H18.5Z" fill="currentColor" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg aria-hidden="true" className="size-8" fill="none" viewBox="0 0 32 32">
-      <circle cx="10" cy="16" r="4" fill="currentColor" />
-      <ellipse cx="18.5" cy="16" rx="3.5" ry="8" fill="currentColor" opacity="0.85" />
-      <ellipse cx="24.5" cy="16" rx="2.5" ry="6" fill="currentColor" opacity="0.72" />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <main className="homepage-live min-h-screen overflow-hidden bg-white text-black">
-      <header className="home-header absolute left-0 right-0 top-0 z-20">
-        <div className="mx-auto flex min-h-28 max-w-[1200px] items-center justify-between gap-5 px-6 py-6 md:h-[152px] md:py-0 lg:px-0">
-          <a
-            className="homepage-logo block overflow-hidden"
-            href="#"
-          >
-            <img alt="HYBR" className="h-full w-full object-contain" src={assets.logo} />
-          </a>
-          <nav className="homepage-nav">
-            {navigation.map((item) => (
-              <a className="whitespace-nowrap text-center md:text-right" key={item.label} href={item.href}>
-                {item.label}
-              </a>
-            ))}
-            <a className="homepage-talk-button" href="/contact">
-              Let&apos;s Talk
-            </a>
-          </nav>
-          <details className="homepage-mobile-menu">
-            <summary aria-label="Toggle navigation" className="homepage-menu-button">
-              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-                <path
-                  d="M3 6H21M3 12H21M3 18H21"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2.4"
-                />
-              </svg>
-            </summary>
-            <div className="homepage-mobile-panel">
-              <nav aria-label="Mobile navigation" className="homepage-mobile-nav">
-                {navigation.map((item) => (
-                  <a href={item.href} key={`home-mobile-${item.key}`}>
-                    {item.label}
-                  </a>
-                ))}
-                <a className="homepage-mobile-talk-button" href="/contact">
-                  Let&apos;s Talk
-                </a>
-              </nav>
-            </div>
-          </details>
-        </div>
-      </header>
+      <Header tone="dark" />
 
       <section
         className="homepage-hero home-hero-entrance relative min-h-[720px] px-6 pt-48 text-white md:min-h-[804px] md:pt-[205px]"
@@ -406,15 +302,7 @@ export default function Home() {
 
       <div className="home-transition-wrap">
         <section className="home-video-section home-reveal relative px-6 py-16 md:py-24" data-reveal="scale">
-          <video
-            className="home-video-card"
-            controls
-            playsInline
-            poster={assets.videoPoster}
-            preload="metadata"
-          >
-            <source src={assets.mockVideo} type="video/mp4" />
-          </video>
+          <HomeVideo poster={assets.videoPoster} src={assets.mockVideo} />
         </section>
 
         <img alt="" aria-hidden="true" className="home-green-inline" src="/green inline horizontal tab.svg" />
@@ -523,10 +411,12 @@ export default function Home() {
 
         <section id="what-we-do" className="home-band home-what-band home-reveal relative px-6 py-32" data-reveal="right">
           <div className="home-services-wrap mx-auto">
-            <SectionLabel>What We Do</SectionLabel>
-            <h2 className="home-section-title mt-2 max-w-[640px] font-display font-medium leading-tight">
-              We Help You Build Innovation That Works - and Works Fast
-            </h2>
+            <div className="home-services-head">
+              <SectionLabel>What We Do</SectionLabel>
+              <h2 className="home-section-title mt-2 max-w-[640px] font-display font-medium leading-tight">
+                We Help You Build Innovation That Works - and Works Fast
+              </h2>
+            </div>
             <div className="home-services-grid mt-8 grid gap-5 md:grid-cols-3">
               {services.map((service) => (
                 <article
@@ -547,7 +437,7 @@ export default function Home() {
                   <div className="home-service-face home-service-front">
                     <InfoBadge />
                     <span className="home-service-glyph">
-                      <MaterialIcon name={service.icon} />
+                      <ServiceGlyph title={service.title} />
                     </span>
                     <div className="home-service-body">
                       <h3 className="font-display text-[32px] font-medium leading-none">
@@ -567,7 +457,7 @@ export default function Home() {
                     </span>
                     <div className="home-service-back-head">
                       <span className="home-service-back-glyph" aria-hidden="true">
-                        <MaterialIcon name={service.icon} />
+                        <ServiceGlyph title={service.title} />
                       </span>
                       <h3 className="font-display font-medium">{service.title}</h3>
                     </div>
@@ -854,58 +744,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="home-footer bg-black px-6 py-14 text-white md:py-20">
-        <div className="home-footer-inner mx-auto max-w-[1200px]">
-          <div className="home-footer-main relative grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-            <img
-              alt=""
-              className="home-footer-pattern pointer-events-none absolute -bottom-44 -right-64 hidden h-[390px] w-[390px] opacity-50 lg:block"
-              src={assets.footerPattern}
-            />
-            {footerGroups.map((group) => (
-              <div className="home-footer-group" key={group.title}>
-                <h3 className="font-bold uppercase">
-                  <a href={group.href}>{group.title}</a>
-                </h3>
-                <ul className="mt-4 space-y-3 text-sm">
-                  {group.links.map((link) => (
-                    <li key={`${group.title}-${link.label}-${link.href}`}>
-                      <a href={link.href}>{link.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="home-footer-follow">
-              <h3 className="font-bold uppercase">Follow us</h3>
-              <div className="home-footer-socials mt-4 flex flex-wrap gap-4 text-white">
-                {(["instagram", "linkedin", "x", "youtube", "facebook", "medium", "tiktok"] as const).map((kind) => (
-                  <a
-                    aria-label={`Visit HYBR on ${kind}`}
-                    href={socialUrls[kind as keyof typeof socialUrls] ?? "#"}
-                    key={kind}
-                    rel="noreferrer"
-                    target={kind in socialUrls ? "_blank" : undefined}
-                  >
-                    <SocialIcon kind={kind} />
-                  </a>
-                ))}
-              </div>
-              <div className="mt-8">
-                <Button variant="white">Let&apos;s Talk</Button>
-              </div>
-            </div>
-          </div>
-          <div className="home-footer-bottom mt-14 flex flex-col gap-6 text-sm uppercase md:mt-20 md:flex-row md:items-center md:justify-between">
-            <div className="home-footer-legal flex flex-wrap gap-5 md:gap-8">
-              <span>Privacy Policy</span>
-              <span>Terms & Conditions</span>
-            </div>
-            <img alt="HYBR" className="home-footer-logo h-10 w-[128px] object-contain" src={assets.footerLogo} />
-            <span>&copy; 2026 HYBR GROUP</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }
