@@ -564,15 +564,16 @@
     <h3 id="booking-title" style="margin-top:16px">The 15-minute call</h3>
     <p>Fifteen minutes, three questions. If the Sprint isn't a fit, we'll tell you on the call.</p>
     <ol><li>What's the growth number, and by when?</li><li>What have you already tried to prove it?</li><li>Who else has to approve the investment?</li></ol>
-    <div class="notice">To book your call, email <a href="mailto:hello@hybrgroup.net?subject=Growth%20Opportunity%20Sprint%20call">hello@hybrgroup.net</a> and we'll send you a time.</div>
-    <div class="modal-bottom"><button class="btn" id="modal-done" type="button">Return to the page <span aria-hidden="true">↗</span></button></div>
+    <div class="notice" id="booking-fallback" hidden>To book your call, email <a href="mailto:hello@hybrgroup.net?subject=Growth%20Opportunity%20Sprint%20call">hello@hybrgroup.net</a> and we'll send you a time.</div>
+    <div class="modal-bottom"><a class="btn btn-green" id="modal-book" href="#" target="_blank" rel="noopener noreferrer">Book the 15-minute call <span aria-hidden="true">↗</span></a></div>
   </div></div>
 
   <script>
   (function(){
     'use strict';
-    // bookingUrl: paste the booking calendar link here when it exists; until then the
-    // "Book the 15-minute call" buttons open the panel that asks people to email HYBR.
+    // Every "Book the 15-minute call" button opens the panel with the three questions; its
+    // button opens bookingUrl (Google Calendar) in a new tab. Empty bookingUrl: the panel
+    // asks people to email HYBR instead (Charles, 7 Dec 2026).
     // The form is saved as Netlify form "hybr-gos-framework" (Netlify > Forms), like the
     // site's other lead forms; the framework / guide email is sent by HYBR until a guide
     // link or automation is added.
@@ -582,12 +583,13 @@
     let previousFocus=null;
     function closeBooking(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');if(previousFocus)previousFocus.focus()}
     function openBooking(event){
-      if(CONFIG.bookingUrl){window.open(CONFIG.bookingUrl,'_blank','noopener,noreferrer');return}
       previousFocus=event.currentTarget;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');document.getElementById('modal-close').focus();
     }
     document.querySelectorAll('.book-trigger').forEach(x=>x.addEventListener('click',openBooking));
     document.getElementById('modal-close').addEventListener('click',closeBooking);
-    document.getElementById('modal-done').addEventListener('click',closeBooking);
+    const bookLink=document.getElementById('modal-book');
+    if(CONFIG.bookingUrl){bookLink.href=CONFIG.bookingUrl;bookLink.addEventListener('click',closeBooking)}
+    else{bookLink.style.display='none';document.getElementById('booking-fallback').hidden=false}
     modal.addEventListener('click',e=>{if(e.target===modal)closeBooking()});
     document.addEventListener('keydown',e=>{
       if(!modal.classList.contains('open'))return;
