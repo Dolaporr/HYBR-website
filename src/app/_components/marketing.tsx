@@ -170,7 +170,7 @@ export function Footer() {
         </div>
         <div className="sf-bottom">
           <div className="sf-legal">
-            <span>Privacy Policy</span>
+            <a href="/privacy-policy">Privacy Policy</a>
             <span>Terms &amp; Conditions</span>
           </div>
           <img alt={siteContent.brand} className="sf-logo" src={figmaAssets.logoWhite} />
