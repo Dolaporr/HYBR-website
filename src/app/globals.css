@@ -447,6 +447,11 @@ footer.site-footer a.sf-talk:focus-visible {
   position: relative;
 }
 
+.sf-legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .sf-legal {
   display: flex;
   gap: 25px;
