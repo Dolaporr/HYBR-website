@@ -765,3 +765,99 @@
     width: 1191px !important;
   }
 }
+
+/* ---------- service cards: cross-fade instead of a flip (8 Dec QA, all widths) ----------
+   Tapping a card fades the front out and the back in, in place; the (i) top right gives way to the
+   back icon (circled chevron, white) in the same spot. */
+.homepage-live.homepage-live .home-service-card {
+  transform-style: flat !important;
+}
+
+.homepage-live.homepage-live .home-service-face {
+  backface-visibility: visible !important;
+  transform: none !important;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.6s !important;
+}
+
+.homepage-live.homepage-live .home-service-front {
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+.homepage-live.homepage-live .home-service-back {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+.homepage-live.homepage-live .home-service-card.is-flipped .home-service-front {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+.homepage-live.homepage-live .home-service-card.is-flipped .home-service-back {
+  opacity: 1 !important;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s !important;
+  visibility: visible;
+}
+
+.homepage-live.homepage-live .home-service-card.is-flipped .home-service-front {
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.6s !important;
+}
+
+.homepage-live.homepage-live .home-service-back > * {
+  transform: translateY(6px);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.homepage-live.homepage-live .home-service-card.is-flipped .home-service-back > * {
+  transform: none;
+}
+
+.homepage-live.homepage-live .home-service-back > .home-service-back-icon {
+  color: #ffffff !important;
+  position: absolute !important;
+  right: 24px !important;
+  top: 24px !important;
+  transform: none !important;
+}
+
+.homepage-live.homepage-live .home-service-back-chevron {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-live.homepage-live .home-service-face,
+  .homepage-live.homepage-live .home-service-back > * {
+    transition: none !important;
+  }
+}
+
+/* phones and tablets: the back keeps the card photo (mobile frame 1:11082), the front's tint stays */
+@media (max-width: 1023px) {
+  .homepage-live.homepage-live .home-service-back {
+    background: transparent !important;
+  }
+}
+
+/* ---------- Who We Are "With HYBR, you get" list (8 Dec QA) ----------
+   Frames: a green tick inline with the text, wrapped lines start under the tick, no gap between items. */
+.homepage-live.homepage-live .home-benefit-list > li {
+  display: block !important;
+  margin-block: 0 !important;
+}
+
+.homepage-live.homepage-live .home-benefit-list > li > span:first-child {
+  font-weight: 700;
+  margin-right: 0.3em;
+}
+
+@media (max-width: 1023px) {
+  .homepage-live.homepage-live .home-benefit-list {
+    margin-top: 16px !important;
+  }
+
+  .homepage-live.homepage-live .home-benefit-list > li {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+}
