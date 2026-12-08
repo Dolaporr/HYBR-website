@@ -1234,3 +1234,15 @@
     max-width: none;
   }
 }
+
+/* 8 Dec QA, phones: a long news / article title (e.g. "A Bottle, A Broken Supply Chain, and the Venture
+   Built to Fix It", 6 lines) pushed its summary under the Read More button. Titles stop at 4 lines;
+   the summary keeps its 3-line limit, so the copy always ends above the button. */
+@media (max-width: 559px) {
+  .ih-page .ih-story-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    display: -webkit-box;
+    overflow: hidden;
+  }
+}
