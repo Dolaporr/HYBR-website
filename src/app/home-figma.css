@@ -861,3 +861,12 @@
     line-height: 20px !important;
   }
 }
+
+/* 1360-1439: the cards are 237 tall (frame), and with the 1.62 aspect ratio that forced them to 384 wide,
+   wider than their grid tracks, so they touched / overlapped (8 Dec QA). Width now follows the track. */
+@media (min-width: 1360px) {
+  .homepage-live.homepage-live .home-service-card {
+    aspect-ratio: auto !important;
+    width: 100% !important;
+  }
+}
