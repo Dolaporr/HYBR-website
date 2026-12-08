@@ -453,7 +453,7 @@ export default function Home() {
                       cards is the one link. */}
                   <div className="home-service-face home-service-back" aria-hidden="true">
                     <span className="home-service-back-icon" aria-hidden="true">
-                      <MaterialIcon name="arrow_circle_left" />
+                      <MaterialIcon className="home-service-back-chevron" name="expand_circle_right" />
                     </span>
                     <div className="home-service-back-head">
                       <span className="home-service-back-glyph" aria-hidden="true">
