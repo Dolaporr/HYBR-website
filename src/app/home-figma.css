@@ -712,3 +712,56 @@
     border-radius: 172px 344px 0 172px;
   }
 }
+
+/* ---------- 1440: vertical rhythm and the blue line art (8 Dec QA) ----------
+   Positions read from the 1440 frame (1:11298): testimonial dots y 7222 -> Book A Strategy Call 7288;
+   Insights cards top 7552 (600 tall); You Gain image top 8432; Ready heading 9072; contact card top 9506;
+   footer top 10618. Blue line art (1:11299, exported as /home/inline-connector.svg, 1191 x 2201) sits at
+   x 252, y 3281, i.e. 75 px above the Who We Are panel, behind the panels and cards. */
+@media (min-width: 1360px) {
+  .homepage-live.homepage-live .home-testimonials-section .home-testimonial-dots + div {
+    margin-top: 24px !important;
+  }
+
+  .homepage-live.homepage-live .home-testimonials-section {
+    padding-bottom: 103px !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-section {
+    padding-bottom: 281px !important;
+  }
+
+  .homepage-live.homepage-live .home-gain-section {
+    padding-bottom: 304px !important;
+  }
+
+  .homepage-live.homepage-live .home-cta-section {
+    padding-bottom: 252px !important;
+  }
+
+  .homepage-live.homepage-live .home-contact-section {
+    padding-bottom: 501px !important;
+  }
+
+  /* line art: visible above the white page, below the Who We Are panel and the service cards */
+  .homepage-live.homepage-live .home-connector-zone {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  .homepage-live.homepage-live .home-connector-zone > .home-band {
+    background: transparent !important;
+  }
+
+  .homepage-live.homepage-live .home-inline-connector {
+    display: block !important;
+    height: 2201px !important;
+    /* runs off the right edge in the frame (x 252 + 1191 = 1443): kept flush right on wider screens */
+    left: auto !important;
+    right: -3px !important;
+    opacity: 1 !important;
+    top: 209px !important;
+    transform: none !important;
+    width: 1191px !important;
+  }
+}
