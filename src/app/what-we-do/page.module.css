@@ -2522,3 +2522,17 @@
 .whatScope :global(.what-impact-button:focus-visible) {
   transform: translateX(-50%) !important;
 }
+
+/* ---- 8 Dec QA, phones (frame 1:6096) ----
+   Our Impact heading is left-aligned in the 390 frame (x 24, width 342); the stats stay centred.
+   Product form: the frame has no company field; ours does, and at 18 px "Insert Your Company" did not fit
+   the 214 px field, so both fields use 16 px. */
+@media (max-width: 559px) {
+  .whatScope :global(.what-impact-heading) {
+    text-align: left;
+  }
+
+  .whatScope :global(.what-product-actions input) {
+    font-size: 16px;
+  }
+}

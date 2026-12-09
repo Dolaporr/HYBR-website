@@ -110,7 +110,8 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
-  max-width: 342px;
+  /* 300 on phones: at 342 the first line ran under the CONTENT circle (9 Dec QA) */
+  max-width: 300px;
 }
 
 /* the shared drawer script and globals.css move these with --content-drop-closed-right */
