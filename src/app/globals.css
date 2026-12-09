@@ -22786,6 +22786,8 @@ video.home-video-card {
   .wl-page .wl-read::after,
   .hic-button::after {
     transition: none;
+  }
+}
 
 /* 9 Dec QA, phones: the Products form fields touched the end of the description; 16 px between them.
    (No Figma frame for this page.) */
