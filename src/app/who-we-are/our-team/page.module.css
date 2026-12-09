@@ -866,3 +866,49 @@
     line-height: 29px;
   }
 }
+
+/* 9 Dec QA: Figma "Button Test 1" hover, as on the other pages: green fill, darker green border,
+   white text, a 24 px arrow slides in and the pill grows by 34 px. */
+.button {
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.button::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / 24px 18px no-repeat;
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  flex: none;
+  height: 18px;
+  margin-left: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / 24px 18px no-repeat;
+  opacity: 0;
+  transition:
+    width 0.25s ease,
+    margin-left 0.25s ease,
+    opacity 0.2s ease;
+  width: 0;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #8dc540 !important;
+  border-color: #4e6c23 !important;
+  color: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::after {
+    transition: none;
+  }
+}

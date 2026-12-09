@@ -22803,3 +22803,64 @@ video.home-video-card {
     margin-top: 16px;
   }
 }
+
+/* ---------- About Us and Careers buttons: Figma hover (9 Dec QA) ----------
+   Both pages use only the Figma component "Button Test 1": on hover green fill #8dc540, border #4e6c23,
+   white text, and a 24 px arrow slides in 10 px after the label (pill grows by 34 px), as on What We Do
+   and Insights. Our Team's buttons get the same in its page.module.css. */
+.about-button,
+.careers-button {
+  --hybr-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E");
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.about-button::after,
+.careers-button::after {
+  -webkit-mask: var(--hybr-arrow) center / 24px 18px no-repeat;
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  flex: none;
+  height: 18px;
+  margin-left: 0;
+  mask: var(--hybr-arrow) center / 24px 18px no-repeat;
+  opacity: 0;
+  transition:
+    width 0.25s ease,
+    margin-left 0.25s ease,
+    opacity 0.2s ease;
+  width: 0;
+}
+
+.about-button:hover::after,
+.about-button:focus-visible::after,
+.careers-button:hover::after,
+.careers-button:focus-visible::after {
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+.about-button:hover,
+.about-button:focus-visible,
+.careers-button:hover,
+.careers-button:focus-visible {
+  background: #8dc540 !important;
+  border-color: #4e6c23 !important;
+  color: #ffffff !important;
+}
+
+/* the centred Missions button keeps its centring with keyboard focus too */
+.about-missions-section > .about-button:focus-visible {
+  transform: translateX(-50%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-button::after,
+  .careers-button::after {
+    transition: none;
+  }
+}
