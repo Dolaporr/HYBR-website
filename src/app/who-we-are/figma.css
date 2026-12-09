@@ -965,7 +965,7 @@
 }
 
 /* 9 Dec QA: Figma hover ("Button Test 1", Who We Are 1:5284): the arrow slides in after the label (24 x 18, 10 px
-   gap), the pill grows by 34 px, fill #8dc540, stroke #4e6c23, white label. */
+   gap), the pill grows by 34 px, fill #8dc540, no stroke (Ntukwasi, 9 Dec: plain green fill), white label. */
 .wwa-page .wwa-button {
   align-items: center;
 }
@@ -989,7 +989,7 @@
 
 .wwa-page .wwa-button:is(:hover, :focus-visible) {
   background: #8dc540;
-  border-color: #4e6c23;
+  border-color: #8dc540;
   color: #ffffff;
 }
 
@@ -1002,5 +1002,12 @@
 @media (prefers-reduced-motion: reduce) {
   .wwa-page .wwa-button::after {
     transition: none;
+  }
+}
+
+/* Ntukwasi, 9 Dec: slimmer picture strip under "Our Team", 245 -> 200 px. */
+@media (min-width: 560px) {
+  .wwa-page .wwa-team-media {
+    height: 200px;
   }
 }
