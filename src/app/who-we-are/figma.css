@@ -954,3 +954,12 @@
     display: none;
   }
 }
+
+/* Orbits (8 Dec QA): Figma's 1021 px boxes belong to circles rotated 13.7 degrees; the circles drawn
+   inside them are 844.85 px across (r 422.4, Group 109 exported as SVG), with the same centres.
+   So: same centres, smaller circles, i.e. 88.1 px in from each box edge. */
+.wwa-page .wwa-orbit {
+  height: calc(844.85px + var(--w)) !important;
+  translate: 88.1px 88.1px;
+  width: calc(844.85px + var(--w)) !important;
+}
