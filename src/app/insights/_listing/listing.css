@@ -520,7 +520,7 @@
   background: #000000;
   border-radius: 1000px;
   height: 336px;
-  left: calc((100% - 100vw) / 2 - 309px);
+  left: calc((100% - calc(100 * var(--vw))) / 2 - 309px);
   overflow: hidden;
   position: absolute;
   right: max(calc(100% - 547px), 653px);
@@ -733,7 +733,7 @@
   }
 
   .il-what-image {
-    left: calc((100% - 100vw) / 2 - 481px);
+    left: calc((100% - calc(100 * var(--vw))) / 2 - 481px);
     right: max(calc(100% - 375px), 665px);
   }
 

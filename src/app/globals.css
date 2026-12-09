@@ -1,3 +1,10 @@
+/* 1vw for layout. Screens 1360-1439 wide (e.g. 1366 laptops) show the 1440 design scaled to fit
+   (the script in layout.tsx sets html zoom); there --vw is 14.4px, 1/100 of 1440, so every width rule
+   that uses it behaves as on a 1440 screen (9 Dec QA). */
+:root {
+  --vw: 1vw;
+}
+
 @import "tailwindcss";
 
 :root {
@@ -1962,7 +1969,7 @@ footer.site-footer a.sf-talk:focus-visible {
     max-width: 342px !important;
     overflow: hidden;
     padding: 24px !important;
-    width: calc(100vw - 48px) !important;
+    width: calc(calc(100 * var(--vw)) - 48px) !important;
   }
 
   .about-page .figma-content-drop nav {
@@ -2204,11 +2211,11 @@ footer.site-footer a.sf-talk:focus-visible {
 }
 
 .trusted-marquee {
-  margin-left: calc((min(100vw, var(--figma-desktop)) - min(1200px, min(100vw, var(--figma-desktop)) - 48px)) / -2);
-  margin-right: calc((min(100vw, var(--figma-desktop)) - min(1200px, min(100vw, var(--figma-desktop)) - 48px)) / -2);
+  margin-left: calc((min(calc(100 * var(--vw)), var(--figma-desktop)) - min(1200px, min(calc(100 * var(--vw)), var(--figma-desktop)) - 48px)) / -2);
+  margin-right: calc((min(calc(100 * var(--vw)), var(--figma-desktop)) - min(1200px, min(calc(100 * var(--vw)), var(--figma-desktop)) - 48px)) / -2);
   overflow: hidden;
   padding: 0;
-  width: min(100vw, var(--figma-desktop));
+  width: min(calc(100 * var(--vw)), var(--figma-desktop));
 }
 
 .trusted-by-label {
@@ -2484,7 +2491,7 @@ footer.site-footer a.sf-talk:focus-visible {
 
 .home-impact-value {
   color: #196ab4;
-  font-size: clamp(4.5rem, 7vw, 6rem);
+  font-size: clamp(4.5rem, calc(7 * var(--vw)), 6rem);
   font-weight: 700;
   line-height: 0.96;
 }
@@ -2629,8 +2636,8 @@ footer.site-footer a.sf-talk:focus-visible {
 
 .home-company-wordmark--coca-cola {
   align-items: center;
-  height: clamp(30px, 3.5vw, 48px);
-  width: clamp(118px, 13vw, 184px);
+  height: clamp(30px, calc(3.5 * var(--vw)), 48px);
+  width: clamp(118px, calc(13 * var(--vw)), 184px);
 }
 
 .home-coca-cola-logo-img {
@@ -2858,12 +2865,12 @@ footer.site-footer a.sf-talk:focus-visible {
 }
 
 .homepage-live {
-  --home-pointer-x: 50vw;
+  --home-pointer-x: calc(50 * var(--vw));
   --home-pointer-y: 50vh;
 }
 
 body {
-  --site-pointer-x: 50vw;
+  --site-pointer-x: calc(50 * var(--vw));
   --site-pointer-y: 50vh;
 }
 
@@ -3367,7 +3374,7 @@ video.home-video-card {
 
 @media (min-width: 768px) {
   .homepage-hero > div > .trusted-by-block {
-    left: calc((min(100vw, var(--figma-desktop)) - min(1200px, min(100vw, var(--figma-desktop)) - 48px)) / 2);
+    left: calc((min(calc(100 * var(--vw)), var(--figma-desktop)) - min(1200px, min(calc(100 * var(--vw)), var(--figma-desktop)) - 48px)) / 2);
     margin-top: 0 !important;
     position: absolute !important;
     top: 596px !important;
@@ -4035,9 +4042,9 @@ video.home-video-card {
 @media (min-width: 1360px) {
   :root {
     --home-desktop-frame: 1200px;
-    --home-desktop-inset: calc((min(100vw, var(--figma-desktop)) - var(--home-desktop-frame)) / 2);
-    --home-desktop-origin: max(0px, calc((100vw - var(--figma-desktop)) / 2));
-    --home-desktop-left: max(120px, calc((100vw - var(--figma-desktop)) / 2 + 120px));
+    --home-desktop-inset: calc((min(calc(100 * var(--vw)), var(--figma-desktop)) - var(--home-desktop-frame)) / 2);
+    --home-desktop-origin: max(0px, calc((calc(100 * var(--vw)) - var(--figma-desktop)) / 2));
+    --home-desktop-left: max(120px, calc((calc(100 * var(--vw)) - var(--figma-desktop)) / 2 + 120px));
   }
 
 
@@ -4815,7 +4822,7 @@ video.home-video-card {
   }
 
   h2 {
-    font-size: clamp(2rem, 11vw, 3.5rem);
+    font-size: clamp(2rem, calc(11 * var(--vw)), 3.5rem);
     line-height: 1.05;
   }
 
@@ -7037,7 +7044,7 @@ video.home-video-card {
 @media (max-width: 559px) {
   .insights-stage {
     height: 5013px;
-    max-width: 100vw;
+    max-width: calc(100 * var(--vw));
     overflow-x: hidden;
     width: 100%;
   }
@@ -7045,7 +7052,7 @@ video.home-video-card {
   .insights-hero-copy {
     left: 24px;
     top: 187px;
-    width: min(278px, calc(100vw - 112px));
+    width: min(278px, calc(calc(100 * var(--vw)) - 112px));
   }
 
   .insights-hero-copy h1 {
@@ -7095,7 +7102,7 @@ video.home-video-card {
     gap: 16px;
     left: 24px;
     top: 348px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-search-pill,
@@ -7148,14 +7155,14 @@ video.home-video-card {
     height: 386px;
     left: 24px;
     top: 473px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-spotlight-article,
   .insights-spotlight-news {
     height: 280px;
     top: 883px;
-    width: calc(50vw - 32px);
+    width: calc(calc(50 * var(--vw)) - 32px);
   }
 
   .insights-spotlight-article {
@@ -7163,14 +7170,14 @@ video.home-video-card {
   }
 
   .insights-spotlight-news {
-    left: calc(50vw + 8px);
+    left: calc(calc(50 * var(--vw)) + 8px);
   }
 
   .insights-webinars-copy {
     left: 24px;
     text-align: left;
     top: 1319px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-section-copy {
@@ -7194,7 +7201,7 @@ video.home-video-card {
   .insights-webinar-b {
     height: 386px;
     left: 24px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-webinar-a {
@@ -7212,7 +7219,7 @@ video.home-video-card {
   .insights-articles-copy {
     left: 24px;
     top: 2605px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-articles-button {
@@ -7226,7 +7233,7 @@ video.home-video-card {
     display: block;
     height: 280px;
     top: 2847px;
-    width: calc(50vw - 32px);
+    width: calc(calc(50 * var(--vw)) - 32px);
   }
 
   .insights-article-small-a {
@@ -7234,7 +7241,7 @@ video.home-video-card {
   }
 
   .insights-article-small-b {
-    left: calc(50vw + 8px);
+    left: calc(calc(50 * var(--vw)) + 8px);
   }
 
   .insights-article-tall {
@@ -7244,14 +7251,14 @@ video.home-video-card {
   .insights-news-copy {
     left: 24px;
     top: 3350px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-news-a,
   .insights-news-b {
     height: 280px;
     top: 3604px;
-    width: calc(50vw - 32px);
+    width: calc(calc(50 * var(--vw)) - 32px);
   }
 
   .insights-news-a {
@@ -7259,7 +7266,7 @@ video.home-video-card {
   }
 
   .insights-news-b {
-    left: calc(50vw + 8px);
+    left: calc(calc(50 * var(--vw)) + 8px);
   }
 
   .insights-news-button {
@@ -7353,7 +7360,7 @@ video.home-video-card {
     height: 751px;
     left: 0;
     top: 4096px;
-    width: 100vw;
+    width: calc(100 * var(--vw));
   }
 
   .insights-newsletter > img {
@@ -7373,7 +7380,7 @@ video.home-video-card {
   .insights-newsletter-copy {
     left: 24px;
     top: 56px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-newsletter-copy h2 {
@@ -7388,7 +7395,7 @@ video.home-video-card {
     gap: 42px;
     left: 24px;
     top: 340px;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .insights-newsletter-form input,
@@ -7533,7 +7540,7 @@ video.home-video-card {
     margin-left: 24px;
     margin-right: 24px;
     max-width: none;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .webinar-detail-frame {
@@ -7555,7 +7562,7 @@ video.home-video-card {
     border-radius: 0;
     height: 224px;
     margin-left: -24px;
-    width: 100vw;
+    width: calc(100 * var(--vw));
   }
 
   .webinar-play {
@@ -7719,7 +7726,7 @@ video.home-video-card {
     height: 216px;
     overflow: hidden;
     position: relative;
-    width: calc(100vw - 48px);
+    width: calc(calc(100 * var(--vw)) - 48px);
   }
 
   .webinar-video--compact {
@@ -8545,7 +8552,7 @@ video.home-video-card {
 
   .webinars-content-drop {
     height: 132px;
-    left: calc(100vw - 82px);
+    left: calc(calc(100 * var(--vw)) - 82px);
     right: auto;
     top: -10px;
     width: 342px;
@@ -9764,7 +9771,7 @@ video.home-video-card {
 
   .articles-content-drop {
     height: 132px;
-    left: calc(100vw - 82px);
+    left: calc(calc(100 * var(--vw)) - 82px);
     right: auto;
     top: -10px;
     width: 342px;
@@ -11083,7 +11090,7 @@ video.home-video-card {
 
   .news-content-drop {
     height: 132px;
-    left: calc(100vw - 82px);
+    left: calc(calc(100 * var(--vw)) - 82px);
     right: auto;
     top: -10px;
     width: 342px;
@@ -15439,11 +15446,11 @@ video.home-video-card {
   .homepage-live .home-panel {
     border-radius: 24px;
     height: 630px;
-    max-width: min(1040px, calc(100vw - 48px));
+    max-width: min(1040px, calc(calc(100 * var(--vw)) - 48px));
     overflow: hidden;
     padding: 0;
     position: relative;
-    width: min(1040px, calc(100vw - 48px));
+    width: min(1040px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .homepage-live .home-panel > div:first-child {
@@ -15551,7 +15558,7 @@ video.home-video-card {
     height: auto;
     margin-inline: auto;
     max-width: 1200px;
-    width: min(1200px, calc(100vw - 48px));
+    width: min(1200px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .homepage-live .home-what-band,
@@ -15583,7 +15590,7 @@ video.home-video-card {
   .homepage-live .home-work-wrap {
     margin-inline: auto;
     max-width: 1200px;
-    width: min(1200px, calc(100vw - 48px));
+    width: min(1200px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .homepage-live .home-impact-grid {
@@ -15763,8 +15770,8 @@ video.home-video-card {
 @media (min-width: 1024px) {
   .homepage-live {
     /* frames: 1200 content at 1440 and 1040 at 1280, i.e. 120 px side margins (80 below 1152) */
-    --home-fluid-frame: min(1200px, calc(100vw - 240px));
-    --home-page-origin: calc((100vw - min(1440px, 100vw)) / 2);
+    --home-fluid-frame: min(1200px, calc(calc(100 * var(--vw)) - 240px));
+    --home-page-origin: calc((calc(100 * var(--vw)) - min(1440px, calc(100 * var(--vw)))) / 2);
   }
 
   .homepage-live .home-transition-wrap,
@@ -15773,7 +15780,7 @@ video.home-video-card {
   }
 
   .homepage-live .home-video-section {
-    padding: clamp(180px, 14.9vw, 215px) 24px clamp(220px, 19vw, 275px) !important;
+    padding: clamp(180px, calc(14.9 * var(--vw)), 215px) 24px clamp(220px, calc(19 * var(--vw)), 275px) !important;
   }
 
   .homepage-live .home-video-card {
@@ -15798,13 +15805,13 @@ video.home-video-card {
 
   .homepage-live .home-risk-section {
     height: auto !important;
-    min-height: clamp(980px, 82vw, 1188px);
-    padding: clamp(190px, 17vw, 251px) 24px clamp(170px, 16vw, 220px) !important;
+    min-height: clamp(980px, calc(82 * var(--vw)), 1188px);
+    padding: clamp(190px, calc(17 * var(--vw)), 251px) 24px clamp(170px, calc(16 * var(--vw)), 220px) !important;
   }
 
   .homepage-live .home-risk-grid {
     display: grid !important;
-    gap: clamp(170px, 15vw, 212px) 24px;
+    gap: clamp(170px, calc(15 * var(--vw)), 212px) 24px;
     grid-template-columns: minmax(0, 1fr) minmax(480px, 667px);
     height: auto !important;
     margin-inline: auto !important;
@@ -15847,7 +15854,7 @@ video.home-video-card {
   }
 
   .homepage-live .home-what-band {
-    padding: clamp(112px, 9vw, 128px) 24px clamp(160px, 12vw, 179px) !important;
+    padding: clamp(112px, calc(9 * var(--vw)), 128px) 24px clamp(160px, calc(12 * var(--vw)), 179px) !important;
   }
 
   .homepage-live .home-services-wrap,
@@ -15867,7 +15874,7 @@ video.home-video-card {
 
   .homepage-live .home-services-grid {
     display: grid !important;
-    gap: clamp(20px, 2vw, 24px) !important;
+    gap: clamp(20px, calc(2 * var(--vw)), 24px) !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     margin-top: 40px !important;
   }
@@ -15881,7 +15888,7 @@ video.home-video-card {
   }
 
   .homepage-live .home-service-pill {
-    font-size: clamp(12px, 1vw, 13px) !important;
+    font-size: clamp(12px, calc(1 * var(--vw)), 13px) !important;
     height: 36px !important;
     max-width: calc(100% - 24px) !important;
     min-height: 36px !important;
@@ -15890,12 +15897,12 @@ video.home-video-card {
   }
 
   .homepage-live .home-impact-section {
-    padding: clamp(80px, 6.7vw, 96px) 24px clamp(150px, 12.2vw, 175px) !important;
+    padding: clamp(80px, calc(6.7 * var(--vw)), 96px) 24px clamp(150px, calc(12.2 * var(--vw)), 175px) !important;
   }
 
   .homepage-live .home-impact-grid {
     display: grid !important;
-    gap: clamp(24px, 4vw, 72px) !important;
+    gap: clamp(24px, calc(4 * var(--vw)), 72px) !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     justify-content: stretch !important;
     overflow: visible;
@@ -15914,7 +15921,7 @@ video.home-video-card {
   }
 
   .homepage-live .home-impact-value {
-    font-size: clamp(76px, 6.6vw, 96px) !important;
+    font-size: clamp(76px, calc(6.6 * var(--vw)), 96px) !important;
     line-height: 1.05 !important;
     overflow: visible;
   }
@@ -15929,7 +15936,7 @@ video.home-video-card {
   }
 
   .homepage-live .home-work-wrap {
-    column-gap: clamp(20px, 2vw, 24px) !important;
+    column-gap: clamp(20px, calc(2 * var(--vw)), 24px) !important;
     grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr) !important;
     grid-template-rows: 306px 372px !important;
     row-gap: 34px !important;
@@ -15976,7 +15983,7 @@ video.home-video-card {
 
 @media (min-width: 1024px) and (max-width: 1151px) {
   .homepage-live {
-    --home-fluid-frame: calc(100vw - 160px);
+    --home-fluid-frame: calc(calc(100 * var(--vw)) - 160px);
   }
 }
 
@@ -15991,7 +15998,7 @@ video.home-video-card {
 
 @media (max-width: 559px) {
   .homepage-live {
-    --home-mobile-frame: min(342px, calc(100vw - 48px));
+    --home-mobile-frame: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .homepage-live .home-hero-title,
@@ -16052,7 +16059,7 @@ video.home-video-card {
 
   .homepage-live .home-risk-grid {
     max-width: none !important;
-    width: 100vw !important;
+    width: calc(100 * var(--vw)) !important;
   }
 
   .homepage-live .home-testimonials-section {
@@ -17798,7 +17805,7 @@ video.home-video-card {
   .about-founder-section {
     height: 386px;
     margin-inline: auto;
-    width: min(342px, calc(100vw - 48px));
+    width: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .about-founder-card > img {
@@ -17843,7 +17850,7 @@ video.home-video-card {
   .about-history-card {
     border-radius: 24px;
     height: 1296px;
-    width: min(342px, calc(100vw - 48px));
+    width: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .about-history-card > .about-label {
@@ -17908,7 +17915,7 @@ video.home-video-card {
     height: 386px;
     margin-inline: auto;
     margin-top: 64px;
-    width: min(342px, calc(100vw - 48px));
+    width: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .about-early-card > img {
@@ -17982,7 +17989,7 @@ video.home-video-card {
     height: 884px;
     margin-top: 156px;
     min-height: 0;
-    width: min(342px, calc(100vw - 48px));
+    width: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .about-section-heading--left,
@@ -18069,7 +18076,7 @@ video.home-video-card {
   .about-values-section {
     height: 1816px;
     margin-top: 14px;
-    width: min(342px, calc(100vw - 48px));
+    width: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .about-section-heading--center {
@@ -18133,7 +18140,7 @@ video.home-video-card {
     margin-top: 156px;
     padding-bottom: 0;
     text-align: left;
-    width: min(342px, calc(100vw - 48px));
+    width: min(342px, calc(calc(100 * var(--vw)) - 48px));
   }
 
   .about-cta-copy h2 {
@@ -18688,7 +18695,7 @@ video.home-video-card {
   .homepage-live .home-green-inline {
     display: block !important;
     height: 929px !important;
-    left: var(--home-desktop-origin, max(0px, calc((100vw - 1440px) / 2))) !important;
+    left: var(--home-desktop-origin, max(0px, calc((calc(100 * var(--vw)) - 1440px) / 2))) !important;
     top: 510px !important;
     width: 613px !important;
   }
@@ -18700,7 +18707,7 @@ video.home-video-card {
     overflow: hidden !important;
     padding: 0 !important;
     position: relative !important;
-    width: min(1200px, calc(100vw - 48px)) !important;
+    width: min(1200px, calc(calc(100 * var(--vw)) - 48px)) !important;
   }
 
   .homepage-live .home-panel > div:first-child {
@@ -18983,7 +18990,7 @@ video.home-video-card {
     .articles-content-drop,
     .news-content-drop
   ).site-content-drop {
-    --content-drop-shell-offset: max(120px, calc((100vw - 1200px) / 2));
+    --content-drop-shell-offset: max(120px, calc((calc(100 * var(--vw)) - 1200px) / 2));
     --content-drop-closed-right: calc(-257px - var(--content-drop-shell-offset));
     --content-drop-open-right: calc(0px - var(--content-drop-shell-offset));
   }
@@ -19083,7 +19090,7 @@ video.home-video-card {
     .articles-content-drop,
     .news-content-drop
   ).site-content-drop {
-    --content-drop-shell-offset: max(0px, calc(100vw - 381px));
+    --content-drop-shell-offset: max(0px, calc(calc(100 * var(--vw)) - 381px));
   }
 
   :is(
@@ -19331,7 +19338,7 @@ video.home-video-card {
 
 
   .homepage-live {
-    --home-tablet-portrait-frame: min(640px, calc(100vw - 160px));
+    --home-tablet-portrait-frame: min(640px, calc(calc(100 * var(--vw)) - 160px));
     overflow-x: clip !important;
   }
 
@@ -19662,7 +19669,7 @@ video.home-video-card {
   }
 
   .homepage-live .home-webinar-title {
-    font-size: clamp(22px, 2.1vw, 30px) !important;
+    font-size: clamp(22px, calc(2.1 * var(--vw)), 30px) !important;
     line-height: 1.04 !important;
     margin: auto 0 0 !important;
     max-width: min(410px, calc(100% - 112px)) !important;
@@ -19673,7 +19680,7 @@ video.home-video-card {
 
   .homepage-live .home-webinar-speakers,
   .homepage-live .home-webinar-date {
-    font-size: clamp(12px, 1.05vw, 16px) !important;
+    font-size: clamp(12px, calc(1.05 * var(--vw)), 16px) !important;
     line-height: 1.18 !important;
     max-width: min(520px, calc(100% - 112px)) !important;
     position: static !important;
@@ -19788,11 +19795,11 @@ video.home-video-card {
 
   .homepage-live .home-contact-shell {
     border-radius: 0 !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
+    margin-left: calc(50% - calc(50 * var(--vw))) !important;
+    margin-right: calc(50% - calc(50 * var(--vw))) !important;
     max-width: none !important;
     min-height: auto !important;
-    width: 100vw !important;
+    width: calc(100 * var(--vw)) !important;
   }
 
   .homepage-live .home-contact-shell > div:first-child,
@@ -20345,18 +20352,18 @@ video.home-video-card {
 
   .homepage-live .homepage-hero {
     height: max(804px, 100svh) !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
+    margin-left: calc(50% - calc(50 * var(--vw))) !important;
+    margin-right: calc(50% - calc(50 * var(--vw))) !important;
     max-width: none !important;
     min-height: max(804px, 100svh) !important;
-    width: 100vw !important;
+    width: calc(100 * var(--vw)) !important;
   }
 
   .who-page .who-frame {
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
+    margin-left: calc(50% - calc(50 * var(--vw))) !important;
+    margin-right: calc(50% - calc(50 * var(--vw))) !important;
     max-width: none !important;
-    width: 100vw !important;
+    width: calc(100 * var(--vw)) !important;
   }
 
   .who-page .who-history {
@@ -20402,7 +20409,7 @@ video.home-video-card {
   .insights-hub-page .insights-news-b {
     height: 280px !important;
     left: 24px !important;
-    width: calc(100vw - 48px) !important;
+    width: calc(calc(100 * var(--vw)) - 48px) !important;
   }
 
   .insights-hub-page .insights-spotlight-article {
@@ -21147,7 +21154,7 @@ video.home-video-card {
 
 .spcta-editorial-hero-copy h1 {
   font-family: var(--font-raleway), var(--font-montserrat), Arial, Helvetica, sans-serif;
-  font-size: clamp(48px, 5vw, 76px);
+  font-size: clamp(48px, calc(5 * var(--vw)), 76px);
   font-weight: 500;
   line-height: 1.02;
   margin: 16px 0 0;
@@ -21261,7 +21268,7 @@ video.home-video-card {
 .spcta-editorial-facts h2,
 .spcta-editorial-audiences h2 {
   font-family: var(--font-raleway), var(--font-montserrat), Arial, Helvetica, sans-serif;
-  font-size: clamp(36px, 3.2vw, 52px);
+  font-size: clamp(36px, calc(3.2 * var(--vw)), 52px);
   font-weight: 500;
   line-height: 1.08;
   margin: 0;
@@ -21292,7 +21299,7 @@ video.home-video-card {
 
 .spcta-editorial-quote p {
   font-family: var(--font-raleway), var(--font-montserrat), Arial, Helvetica, sans-serif;
-  font-size: clamp(30px, 3vw, 46px);
+  font-size: clamp(30px, calc(3 * var(--vw)), 46px);
   font-weight: 500;
   line-height: 1.1;
   margin: 0;
@@ -22469,7 +22476,7 @@ video.home-video-card {
    connector moves up by the difference to keep its place against the video and off the "Guesswork" title. */
 @media (min-width: 560px) and (max-width: 1023px) {
   .homepage-live .home-green-inline {
-    top: calc(510px - 535px + (100vw - 160px) * 0.5625);
+    top: calc(510px - 535px + (calc(100 * var(--vw)) - 160px) * 0.5625);
   }
 }
 
@@ -22494,7 +22501,7 @@ video.home-video-card {
     column-gap: 40px !important;
     grid-template-columns: minmax(0, 508px) minmax(0, 588px) !important;
     justify-content: space-between;
-    margin-left: calc((100vw - var(--home-fluid-frame)) / 2 - 120px) !important; /* the band has 24 px padding */
+    margin-left: calc((calc(100 * var(--vw)) - var(--home-fluid-frame)) / 2 - 120px) !important; /* the band has 24 px padding */
     margin-right: 0 !important;
     max-width: none !important;
     width: calc(var(--home-fluid-frame) + 96px) !important;
@@ -22570,7 +22577,7 @@ video.home-video-card {
 }
 
 /* 10. 13-15" laptops (1024-1359 px): these bands kept 120 px side padding while their content is
-   min(1200px, 100vw - 48px) wide, so the Who We Are panel and the testimonials ran off the right edge
+   min(1200px, calc(100 * var(--vw)) - 48px) wide, so the Who We Are panel and the testimonials ran off the right edge
    (found at 1280 x 800; it was already so before this pass). 24 px padding lets that content centre. */
 @media (min-width: 1024px) and (max-width: 1359px) {
   .homepage-live .home-who-band,

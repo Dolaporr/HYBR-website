@@ -704,7 +704,7 @@
 
   .sw-page .sw-player {
     border-radius: 0;
-    margin-inline: calc(50% - 50vw);
+    margin-inline: calc(50% - calc(50 * var(--vw)));
   }
 
   .sw-page .sw-player-time {

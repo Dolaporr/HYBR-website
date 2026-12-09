@@ -465,12 +465,12 @@
   }
 
   .hero h1 {
-    font-size: min(104px, 13vw);
+    font-size: min(104px, calc(13 * var(--vw)));
     line-height: 1.174;
   }
 
   .hero p {
-    font-size: min(24px, 3vw);
+    font-size: min(24px, calc(3 * var(--vw)));
     line-height: 1.219;
   }
 

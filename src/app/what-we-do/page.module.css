@@ -2366,13 +2366,13 @@
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .whatScope :global(.what-impact-stats strong) {
-    font-size: clamp(80px, 7.5vw, 96px);
+    font-size: clamp(80px, calc(7.5 * var(--vw)), 96px);
   }
 }
 
 @media (min-width: 560px) and (max-width: 1023px) {
   .whatScope :global(.what-hero h1) {
-    font-size: clamp(72px, 13vw, 104px);
+    font-size: clamp(72px, calc(13 * var(--vw)), 104px);
   }
 }
 
