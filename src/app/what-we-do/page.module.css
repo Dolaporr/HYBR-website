@@ -2430,3 +2430,95 @@
     padding: 10px 14px;
   }
 }
+
+/* ---- 9 Dec QA ----
+   Button hover from the Figma component "Button Test 1" (Frame 437 -> Frame 438) and "Sharp Button Test 2"
+   (Button Test 4 -> 5): a 24 px arrow slides in 10 px after the label, the pill grows by 34 px;
+   green buttons fill #8dc540 with a #4e6c23 border and white text; Read More turns clear with a black
+   border and black text. */
+.whatScope :global(.what-button-arrow) {
+  flex: none;
+  height: 18px;
+  margin-left: 0;
+  opacity: 0;
+  transition:
+    width 0.25s ease,
+    margin-left 0.25s ease,
+    opacity 0.2s ease;
+  width: 0;
+}
+
+.whatScope :global(.what-button:hover .what-button-arrow),
+.whatScope :global(.what-button:focus-visible .what-button-arrow) {
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+.whatScope :global(.what-button:not(.is-read):not(.what-product-actions .what-button):hover),
+.whatScope :global(.what-button:not(.is-read):not(.what-product-actions .what-button):focus-visible) {
+  background: #8dc540 !important;
+  border-color: #4e6c23 !important;
+  color: #ffffff !important;
+}
+
+.whatScope :global(.what-button.is-read:hover),
+.whatScope :global(.what-button.is-read:focus-visible) {
+  background: transparent !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+
+.whatScope :global(.what-button) {
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatScope :global(.what-button-arrow) {
+    transition: none;
+  }
+}
+
+/* Our Team image (frame 1:3587 node 1:3643, 1104 x 245): corners 0 / 239.26 / 5.74 / 245 at 1440,
+   0 / 245 / 0 / 245 in the 1280 frame. The 278 x 124 S-curve stays on phones; stretched to the wide box
+   it gave a different shape and squashed the photo sideways. */
+.whatScope :global(.what-team-photo) {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .whatScope :global(.what-team-image) {
+    border: 0 !important;
+    border-radius: 0 245px 0 245px;
+  }
+
+  .whatScope :global(.what-team-image svg) {
+    display: none;
+  }
+
+  .whatScope :global(.what-team-photo) {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 23%;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1360px) {
+  .whatScope :global(.what-team-image) {
+    border-radius: 0 239.26px 5.74px 245px;
+  }
+}
+
+/* These two are centred with translateX(-50%); the site-wide hover rule's transform: none made them jump
+   right on hover at every width above phones (phones were already fixed above). */
+.whatScope :global(.what-products-button:hover),
+.whatScope :global(.what-products-button:focus-visible),
+.whatScope :global(.what-impact-button:hover),
+.whatScope :global(.what-impact-button:focus-visible) {
+  transform: translateX(-50%) !important;
+}

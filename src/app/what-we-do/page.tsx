@@ -76,6 +76,15 @@ function ButtonLink({
   return (
     <Link className={`what-button ${className}`} href={href}>
       {children}
+      {/* Figma hover variant: a 24 px arrow slides in 10 px after the label and the pill grows by 34 px */}
+      <svg aria-hidden="true" className="what-button-arrow" viewBox="0 0 24 18">
+        <path
+          clipRule="evenodd"
+          d="M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z"
+          fill="currentColor"
+          fillRule="evenodd"
+        />
+      </svg>
     </Link>
   );
 }
@@ -292,6 +301,8 @@ export default function WhatWeDoPage() {
               </span>
             </div>
             <div aria-hidden="true" className="what-team-image">
+              {/* tablet and desktop: plain photo, shaped by the frame's corner radii (CSS) */}
+              <img alt="" className="what-team-photo" src={figmaAssets.whatOurTeam} />
               <svg viewBox="0 0 278 124" preserveAspectRatio="none" role="presentation">
                 <defs>
                   <clipPath id="what-team-image-clip">
