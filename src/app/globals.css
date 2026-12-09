@@ -16888,7 +16888,8 @@ video.home-video-card {
   box-sizing: border-box;
 }
 
-.about-frame a:not(.hybr-button):not(.about-button) {
+/* not the footer's Let's Talk pill: it is black on white, and this rule made it white on white (9 Dec QA) */
+.about-frame a:not(.hybr-button):not(.about-button):not(.sf-talk) {
   color: inherit;
 }
 
@@ -22663,5 +22664,13 @@ video.home-video-card {
   .homepage-live .home-webinar-card .home-webinar-title {
     max-width: 100% !important;
     width: auto !important;
+  }
+}
+
+/* 9 Dec QA, phones: the Products form fields touched the end of the description; 16 px between them.
+   (No Figma frame for this page.) */
+@media (max-width: 559px) {
+  .products-page .product-card-action {
+    margin-top: 16px;
   }
 }
