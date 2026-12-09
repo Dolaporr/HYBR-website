@@ -1010,7 +1010,7 @@
     --pill-hidden: 481px;
     border-radius: 168px;
     height: 336px;
-    left: calc((100% - 100vw) / 2 - var(--pill-hidden));
+    left: calc((100% - calc(100 * var(--vw))) / 2 - var(--pill-hidden));
     position: absolute;
     right: calc(100% - var(--pill-end));
     top: calc(50% - 168px);
@@ -1130,7 +1130,7 @@
     height: 336px;
     left: var(--pill-start);
     position: absolute;
-    right: calc((100% - 100vw) / 2 - var(--pill-hidden));
+    right: calc((100% - calc(100 * var(--vw))) / 2 - var(--pill-hidden));
     top: calc(50% - 168px);
     width: auto;
   }

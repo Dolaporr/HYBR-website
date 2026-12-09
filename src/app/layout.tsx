@@ -112,7 +112,8 @@ export default function RootLayout({
     const targetRectRight = isOpen
       ? viewportRight
       : viewportRight + rect.width - closedPeek(drop);
-    const translateX = targetRectRight - rect.right;
+    // rects are in screen pixels; translateX is applied inside the zoomed page (fitScript)
+    const translateX = (targetRectRight - rect.right) / (window.__HYBR_ZOOM__ || 1);
 
     drop.style.setProperty("left", "auto", "important");
     drop.style.setProperty("transform", "translateX(" + translateX + "px)", "important");
@@ -232,11 +233,38 @@ export default function RootLayout({
 })();
 `;
 
+  // Screens 1360-1439 wide (1366 laptops) get the 1440 design scaled to fit instead of full size,
+  // like Figma's fit-to-width view (Fawaz, 9 Dec). Runs before first paint and on resize.
+  const fitScript = `
+(() => {
+  const d = document.documentElement;
+  const band = window.matchMedia("(min-width: 1360px) and (max-width: 1439px)");
+  const fit = () => {
+    d.style.zoom = "";
+    if (band.matches) {
+      const z = d.clientWidth / 1440;
+      d.style.zoom = String(z);
+      d.style.setProperty("--vw", "14.4px");
+      window.__HYBR_ZOOM__ = z;
+    } else {
+      d.style.removeProperty("--vw");
+      window.__HYBR_ZOOM__ = 1;
+    }
+  };
+  fit();
+  window.addEventListener("resize", fit);
+})();
+`;
+
   return (
     <html
       lang="en"
       className={`${montserrat.variable} ${raleway.variable} ${inter.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: fitScript }} />
+      </head>
       <body>
         {/* before SiteInteractions: its effect checks the flag this script sets, so only one drawer handler runs */}
         <ContentDrawers script={contentDrawerScript} />

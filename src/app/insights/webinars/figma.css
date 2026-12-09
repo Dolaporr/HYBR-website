@@ -717,7 +717,7 @@
 
   /* "Masterclasses" (site name) is wider than the frame's "Webinars": scale it to the column */
   .wl-page .wl-hero h1 {
-    font-size: min(104px, calc(15vw - 24px));
+    font-size: min(104px, calc(calc(15 * var(--vw)) - 24px));
     line-height: 1.173;
   }
 
@@ -757,7 +757,7 @@
   }
 
   .wl-page .wl-hero h1 {
-    font-size: min(48px, 12.5vw);
+    font-size: min(48px, calc(12.5 * var(--vw)));
     line-height: 1.1667;
   }
 

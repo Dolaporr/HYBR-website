@@ -2027,7 +2027,7 @@
   }
 
   .servicesScope :global(.services-hero h1) {
-    font-size: clamp(64px, 13vw, 104px);
+    font-size: clamp(64px, calc(13 * var(--vw)), 104px);
   }
 
   .servicesScope :global(.services-process) {

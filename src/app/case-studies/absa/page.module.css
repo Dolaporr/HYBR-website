@@ -45,7 +45,7 @@
 
 .heroContent h1 {
   font-family: var(--font-raleway), var(--font-montserrat), Arial, Helvetica, sans-serif;
-  font-size: clamp(48px, 6vw, 88px);
+  font-size: clamp(48px, calc(6 * var(--vw)), 88px);
   font-weight: 500;
   line-height: 1.02;
   margin: 16px 0 24px;
