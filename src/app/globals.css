@@ -22674,6 +22674,128 @@ video.home-video-card {
   }
 }
 
+/* ---------- Insights buttons: Figma hover (9 Dec QA) ----------
+   Same behaviour as What We Do, from the Figma components the Insights frames use:
+   "Button Test 1" (outline pills, spotlight Read More) -> green fill #8dc540, border #4e6c23, white text;
+   "Sharp Button Test 2" (white Read More on cards) -> clear, black border, black text.
+   Both: a 24 px arrow slides in 10 px after the label and the pill grows by 34 px.
+   Card buttons react when the whole card is hovered, as before. */
+.ih-page .ih-outline,
+.ih-page .ih-read,
+.il-pill,
+.il-spotlight-button,
+.wl-page .wl-outline,
+.wl-page .wl-read,
+.hic-button {
+  --hybr-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E");
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.22s ease;
+}
+
+.il-spotlight-button {
+  align-items: center;
+  display: inline-flex;
+}
+
+.ih-page .ih-outline::after,
+.ih-page .ih-read::after,
+.il-pill::after,
+.il-spotlight-button::after,
+.wl-page .wl-outline::after,
+.wl-page .wl-read::after,
+.hic-button::after {
+  -webkit-mask: var(--hybr-arrow) center / 24px 18px no-repeat;
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  flex: none;
+  height: 18px;
+  margin-left: 0;
+  mask: var(--hybr-arrow) center / 24px 18px no-repeat;
+  opacity: 0;
+  transition:
+    width 0.25s ease,
+    margin-left 0.25s ease,
+    opacity 0.2s ease;
+  width: 0;
+}
+
+.ih-page .ih-outline:hover::after,
+.ih-page .ih-outline:focus-visible::after,
+.ih-page .ih-story:hover .ih-read::after,
+.ih-page .ih-story:focus-visible .ih-read::after,
+.il-pill:hover::after,
+.il-pill:focus-visible::after,
+.il-spotlight:hover .il-spotlight-button::after,
+.il-spotlight:focus-visible .il-spotlight-button::after,
+.wl-page .wl-outline:hover::after,
+.wl-page .wl-outline:focus-visible::after,
+.wl-page .wl-story:hover .wl-read::after,
+.wl-page .wl-story:focus-visible .wl-read::after,
+.hic-card:hover .hic-button::after,
+.hic-card:focus-visible .hic-button::after {
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+/* green pills */
+.ih-page .ih-outline:hover,
+.ih-page .ih-outline:focus-visible,
+.il-pill:hover,
+.il-pill:focus-visible,
+.il-spotlight:hover .il-spotlight-button,
+.il-spotlight:focus-visible .il-spotlight-button,
+.wl-page .wl-outline:hover,
+.wl-page .wl-outline:focus-visible {
+  background: #8dc540 !important;
+  border-color: #4e6c23 !important;
+  color: #ffffff !important;
+}
+
+/* white Read More on cards: the outline is drawn inside (box-shadow) so the pill keeps its size */
+.ih-page .ih-story:hover .ih-read,
+.ih-page .ih-story:focus-visible .ih-read,
+.wl-page .wl-story:hover .wl-read,
+.wl-page .wl-story:focus-visible .wl-read,
+.hic-card:hover .hic-button,
+.hic-card:focus-visible .hic-button {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px #000000;
+  color: #000000 !important;
+}
+
+/* View All is 284 px wide (wider than its label); it grows by the same 34 px on hover */
+.il-view-all {
+  min-width: 284px;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    min-width 0.25s ease !important;
+  width: auto;
+}
+
+.il-view-all:hover,
+.il-view-all:focus-visible {
+  min-width: 318px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ih-page .ih-outline::after,
+  .ih-page .ih-read::after,
+  .il-pill::after,
+  .il-spotlight-button::after,
+  .wl-page .wl-outline::after,
+  .wl-page .wl-read::after,
+  .hic-button::after {
+    transition: none;
+  }
+}
+
 /* 9 Dec QA, phones: the Products form fields touched the end of the description; 16 px between them.
    (No Figma frame for this page.) */
 @media (max-width: 559px) {
