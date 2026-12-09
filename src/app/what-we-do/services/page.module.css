@@ -2344,3 +2344,28 @@
     top: 369px;
   }
 }
+
+/* 9 Dec QA, phones (frame 1:6568): tags start 25 px under each description and the case cards sit at
+   y 1423 / 2138 / 2853 as in the frame. Develop and Deploy tags were 20 px low (Develop's card almost
+   touched them) and every card was 6 px high. */
+@media (max-width: 559px) {
+  .servicesScope :global(.services-service.is-develop .services-tags) {
+    top: 150px;
+  }
+
+  .servicesScope :global(.services-service.is-deploy .services-tags) {
+    top: 170px;
+  }
+
+  .servicesScope :global(.services-service.is-discover .services-case-card) {
+    top: 375px;
+  }
+
+  .servicesScope :global(.services-service.is-develop .services-case-card) {
+    top: 375px;
+  }
+
+  .servicesScope :global(.services-service.is-deploy .services-case-card) {
+    top: 375px;
+  }
+}
