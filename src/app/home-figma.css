@@ -870,3 +870,68 @@
     width: 100% !important;
   }
 }
+
+/* 9 Dec QA: Figma hover for the homepage buttons (Homepage 1:11298). "Button Test 1": the arrow slides in after the
+   label (24 x 18, 10 px gap), the pill grows by 34 px, fill #8dc540, stroke #4e6c23, white label. News / article
+   card "Read More" use "Sharp Button Test 2": black stroke and label, same arrow (white fill kept, see below). The case-study cards
+   keep their own white arrow button (it sits on a photo). The old sweeping "shine" ::after is replaced here. */
+.homepage-live .hybr-button {
+  --hybr-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E");
+  align-items: center;
+  overflow: visible;
+}
+
+.homepage-live .hybr-button::after {
+  -webkit-mask: var(--hybr-arrow) center / 24px 18px no-repeat;
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  flex: none;
+  height: 18px;
+  left: auto;
+  margin-left: 0;
+  mask: var(--hybr-arrow) center / 24px 18px no-repeat;
+  opacity: 0;
+  position: static;
+  top: auto;
+  transform: none;
+  transition:
+    width 0.25s ease,
+    margin-left 0.25s ease,
+    opacity 0.2s ease;
+  width: 0;
+}
+
+.homepage-live .hybr-button:is(:hover, :focus-visible)::after {
+  left: auto;
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+.homepage-live .hybr-button:is(:hover, :focus-visible) {
+  background: #8dc540 !important;
+  border-color: #4e6c23 !important;
+  color: #ffffff !important;
+}
+
+.homepage-live .hybr-button:not(.home-who-button--mobile):is(:hover, :focus-visible) {
+  /* Several buttons have a fixed width equal to their label; let them grow by the arrow as in Figma. The phone
+     "Learn More" on the Who card is wider than its label and keeps its width. */
+  max-width: none !important;
+  width: auto !important;
+}
+
+.homepage-live .hybr-button--white:is(:hover, :focus-visible) {
+  /* Figma's "Sharp Button Test 2" is clear, but here it sits on a dark photo, where a clear pill with a black
+     label cannot be read; it keeps its white fill. */
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-live .hybr-button::after {
+    transition: none;
+  }
+}
