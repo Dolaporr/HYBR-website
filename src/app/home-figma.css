@@ -1031,17 +1031,20 @@
   }
 }
 
-/* Masterclass card: play button 32 px from the top and right (Figma), larger time stamp, slimmer card. */
-.homepage-live.homepage-live .home-webinar-play {
-  right: 32px !important;
-  top: 32px !important;
-}
+/* Masterclass card (desktop): play button 32 px from the top and right (Figma), larger time stamp. */
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live .home-webinar-play {
+    right: 32px !important;
+    top: 32px !important;
+  }
 
-.homepage-live.homepage-live .home-webinar-duration {
-  bottom: 32px !important;
-  font-size: 18px !important;
-  line-height: 24px !important;
-  right: 32px !important;
+  .homepage-live.homepage-live .home-webinar-duration {
+    bottom: 32px !important;
+    font-size: 18px !important;
+    line-height: 24px !important;
+    right: 32px !important;
+    top: auto !important;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1080,4 +1083,74 @@
 /* "Read More" on the case cards stays on one line at every width (it wrapped in the 1024-1359 layout). */
 .homepage-live.homepage-live .home-inline-cta {
   white-space: nowrap !important;
+}
+
+/* ---------- Ntukwasi's review, 9 Dec, second part (mobile) ---------- */
+
+/* Form fields as in Figma ("Sharp Button Test 3-5"): pill fields, 32 px on the message box, 2 px stroke. */
+.homepage-live.homepage-live .home-contact-form .field {
+  border-radius: 999px !important;
+  border-width: 2px !important;
+}
+
+.homepage-live.homepage-live .home-contact-form textarea.field {
+  border-radius: 32px !important;
+}
+
+@media (max-width: 767px) {
+  /* A little more room between the video and the next section. */
+  .homepage-live.homepage-live .home-video-section {
+    padding-bottom: 108px !important;
+  }
+
+  /* "You Risk...": 24 px icons (Figma), rows 8 px apart. */
+  .homepage-live.homepage-live .home-risk-section ul > li {
+    gap: 16px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-section ul > li + li {
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-section .risk-marker,
+  .homepage-live.homepage-live .home-risk-section .risk-marker svg {
+    flex: 0 0 24px !important;
+    height: 24px !important;
+    width: 24px !important;
+  }
+
+  /* More space between the last line of "Innovation Is Slowed By Guesswork" and the picture. */
+  .homepage-live.homepage-live .home-risk-section .home-droplet-right {
+    margin-top: 24px !important;
+  }
+
+  /* Learn More on the Who card: 20 px label like the other mobile buttons (Figma). */
+  .homepage-live.homepage-live .home-who-button {
+    font-size: 20px !important;
+  }
+
+  /* Card text a size down so it has room around it. */
+  .homepage-live.homepage-live :is(.home-case-feature, .home-case-tall) h3,
+  .homepage-live.homepage-live :is(.home-news-card, .home-article-card) h3 {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+  }
+
+  .homepage-live.homepage-live :is(.home-case-feature, .home-case-tall) p:not(.home-case-kicker) {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Masterclass card: less bulky text. */
+  .homepage-live.homepage-live .home-webinar-title {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-speakers,
+  .homepage-live.homepage-live .home-webinar-date {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
 }
