@@ -100,12 +100,16 @@ function TestimonialCard({
     >
       <div className="home-testimonial-avatar relative flex size-[116px] items-center justify-center rounded-full">
         <span className="absolute inset-0 rounded-full border-4 border-[#8dc540]" />
-        <img
-          alt={testimonial.name}
-          className="home-testimonial-avatar-image absolute bottom-1 left-1/2 size-[88px] rounded-full border-4 border-[#8dc540] object-cover"
-          draggable={false}
-          src={testimonial.image}
-        />
+        {/* The ring and size live on this wrapper (a div: the page CSS styles every span child as the outer ring); the photo inside is zoomed so the person fills the circle
+            (Ntukwasi, 9 Dec: no empty space under the photo). */}
+        <div className="home-testimonial-avatar-image absolute bottom-1 left-1/2 size-[88px] overflow-hidden rounded-full border-4 border-[#8dc540]">
+          <img
+            alt={testimonial.name}
+            className="home-testimonial-avatar-photo"
+            draggable={false}
+            src={testimonial.image}
+          />
+        </div>
       </div>
       <div>
         <blockquote className="home-testimonial-quote">

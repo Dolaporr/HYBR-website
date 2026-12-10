@@ -2434,7 +2434,7 @@
 /* ---- 9 Dec QA ----
    Button hover from the Figma component "Button Test 1" (Frame 437 -> Frame 438) and "Sharp Button Test 2"
    (Button Test 4 -> 5): a 24 px arrow slides in 10 px after the label, the pill grows by 34 px;
-   green buttons fill #8dc540 with a #4e6c23 border and white text; Read More turns clear with a black
+   green buttons fill #8dc540 with no visible border (Ntukwasi 9 Dec) and white text; Read More turns clear with a black
    border and black text. */
 .whatScope :global(.what-button-arrow) {
   flex: none;
@@ -2458,7 +2458,7 @@
 .whatScope :global(.what-button:not(.is-read):not(.what-product-actions .what-button):hover),
 .whatScope :global(.what-button:not(.is-read):not(.what-product-actions .what-button):focus-visible) {
   background: #8dc540 !important;
-  border-color: #4e6c23 !important;
+  border-color: #8dc540 !important;
   color: #ffffff !important;
 }
 
@@ -2534,5 +2534,36 @@
 
   .whatScope :global(.what-product-actions input) {
     font-size: 16px;
+  }
+}
+
+/* Ntukwasi, 9 Dec: slimmer picture strip, 245 -> 200 px. The section and the frame lose the same 45 px so
+   the buttons keep their place on the picture and the gap to the footer is unchanged. */
+@media (min-width: 1024px) {
+  .whatScope :global(.what-team-image) {
+    height: 200px;
+    border-radius: 0 200px 0 200px;
+  }
+
+  .whatScope :global(.what-team) {
+    height: 541px;
+  }
+
+  .whatScope :global(.what-frame) {
+    height: 6044px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .whatScope :global(.what-team-image) {
+    border-radius: 0 195.3px 4.7px 200px;
+  }
+
+  .whatScope :global(.what-team) {
+    height: 565px;
+  }
+
+  .whatScope :global(.what-frame) {
+    height: 6135px;
   }
 }

@@ -872,13 +872,18 @@
 }
 
 /* 9 Dec QA: Figma hover for the homepage buttons (Homepage 1:11298). "Button Test 1": the arrow slides in after the
-   label (24 x 18, 10 px gap), the pill grows by 34 px, fill #8dc540, stroke #4e6c23, white label. News / article
-   card "Read More" use "Sharp Button Test 2": black stroke and label, same arrow (white fill kept, see below). The case-study cards
+   label (24 x 18, 10 px gap), the pill grows by 34 px, fill #8dc540, no stroke (Ntukwasi, 9 Dec: plain green fill), white label. News / article
+   card "Read More" turn clear with a white stroke and label (see the 9 Dec review block below). The case-study cards
    keep their own white arrow button (it sits on a photo). The old sweeping "shine" ::after is replaced here. */
 .homepage-live .hybr-button {
   --hybr-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E");
   align-items: center;
   overflow: visible;
+}
+
+/* Ntukwasi, 9 Dec: every outlined button has the same 2 px stroke (the homepage ones were 1 px). */
+.homepage-live .hybr-button {
+  border-width: 2px !important;
 }
 
 .homepage-live .hybr-button::after {
@@ -911,7 +916,7 @@
 
 .homepage-live .hybr-button:is(:hover, :focus-visible) {
   background: #8dc540 !important;
-  border-color: #4e6c23 !important;
+  border-color: #8dc540 !important;
   color: #ffffff !important;
 }
 
@@ -922,16 +927,230 @@
   width: auto !important;
 }
 
-.homepage-live .hybr-button--white:is(:hover, :focus-visible) {
-  /* Figma's "Sharp Button Test 2" is clear, but here it sits on a dark photo, where a clear pill with a black
-     label cannot be read; it keeps its white fill. */
-  background: #ffffff !important;
-  border-color: #000000 !important;
-  color: #000000 !important;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .homepage-live .hybr-button::after {
     transition: none;
+  }
+}
+
+/* Ntukwasi, 9 Dec: a button sitting on a picture keeps its gap to the picture's edge when it grows on hover;
+   "Meet The Team" is pinned to the right of its box, so it opens to the left. */
+@media (min-width: 560px) {
+  .homepage-live.homepage-live .home-who-actions {
+    justify-content: flex-end !important;
+  }
+}
+
+/* ---------- Ntukwasi's review, 9 Dec ---------- */
+
+/* Video: the green line drawing behind the player is turned slightly so its top tucks behind the video. */
+.homepage-live.homepage-live .home-green-inline {
+  rotate: 18deg;
+  transform-origin: 62% 75%;
+}
+
+/* Who We Are: "With HYBR, you get:" starts level with the top of "A Purpose-Led Innovation Agency"
+   (Figma 1:11353 / 1:11356 both at y 3435). */
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live #who-we-are .home-panel .grid > div:last-child {
+    padding-top: 6px !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .homepage-live.homepage-live #who-we-are .home-panel .grid > div:last-child {
+    margin-top: 0 !important;
+    padding-top: 10px !important;
+  }
+}
+
+/* Slimmer picture strips (Meet The Team): 245 -> 200 px. */
+@media (min-width: 768px) {
+  .homepage-live.homepage-live #who-we-are .home-panel .relative.mt-8 > div:first-child {
+    height: 200px !important;
+  }
+}
+
+/* Service cards: the icon growing and the (i) badge changing were instant; now they ease. */
+.homepage-live.homepage-live .home-service-glyph,
+.homepage-live.homepage-live .home-info-badge,
+.homepage-live.homepage-live .home-service-back-icon {
+  transition:
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  will-change: transform;
+}
+
+/* Tall case-study card (Alitheia): text block wider and pinned to the bottom left with the card's 40 px
+   padding on every side, no fixed title height, so the gaps between title, text and card edge are tight. */
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live .home-case-tall-content {
+    bottom: 40px !important;
+    left: 40px !important;
+    right: 40px !important;
+    top: auto !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-case-tall-content h3 {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-case-tall-content p:not(.home-case-kicker) {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  /* News and article cards: the same 40 px system, and a wider text block (Figma 371 px). */
+  .homepage-live.homepage-live .home-news-card-copy,
+  .homepage-live.homepage-live .home-article-card-copy {
+    bottom: 40px !important;
+    left: 40px !important;
+    right: auto !important;
+    top: auto !important;
+    width: min(371px, calc(100% - 80px)) !important;
+  }
+
+  .homepage-live.homepage-live .home-news-card-copy > *,
+  .homepage-live.homepage-live .home-article-card-copy > * {
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  .homepage-live.homepage-live .home-news-card .home-card-action,
+  .homepage-live.homepage-live .home-article-card .home-card-action {
+    right: 40px !important;
+    top: 40px !important;
+  }
+}
+
+/* Masterclass card (desktop): play button 32 px from the top and right (Figma), larger time stamp. */
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live .home-webinar-play {
+    right: 32px !important;
+    top: 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-duration {
+    bottom: 32px !important;
+    font-size: 18px !important;
+    line-height: 24px !important;
+    right: 32px !important;
+    top: auto !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live .home-webinar-card {
+    height: 340px !important;
+    min-height: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-title {
+    margin-top: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-copy {
+    bottom: 32px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    left: 32px !important;
+    position: absolute !important;
+    right: 32px !important;
+    top: 32px !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-copy > .home-webinar-title {
+    margin-top: auto !important;
+  }
+}
+
+/* News / article "Read More" on hover turns fully white on the photo, like the case-study buttons:
+   clear fill, white stroke, white label and arrow. */
+.homepage-live .hybr-button--white:is(:hover, :focus-visible) {
+  background: transparent !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* "Read More" on the case cards stays on one line at every width (it wrapped in the 1024-1359 layout). */
+.homepage-live.homepage-live .home-inline-cta {
+  white-space: nowrap !important;
+}
+
+/* ---------- Ntukwasi's review, 9 Dec, second part (mobile) ---------- */
+
+/* Form fields as in Figma ("Sharp Button Test 3-5"): pill fields, 32 px on the message box, 2 px stroke. */
+.homepage-live.homepage-live .home-contact-form .field {
+  border-radius: 999px !important;
+  border-width: 2px !important;
+}
+
+.homepage-live.homepage-live .home-contact-form textarea.field {
+  border-radius: 32px !important;
+}
+
+@media (max-width: 767px) {
+  /* A little more room between the video and the next section. */
+  .homepage-live.homepage-live .home-video-section {
+    padding-bottom: 108px !important;
+  }
+
+  /* "You Risk...": 24 px icons (Figma), rows 8 px apart. */
+  .homepage-live.homepage-live .home-risk-section ul > li {
+    gap: 16px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-section ul > li + li {
+    margin-top: 8px !important;
+  }
+
+  .homepage-live.homepage-live .home-risk-section .risk-marker,
+  .homepage-live.homepage-live .home-risk-section .risk-marker svg {
+    flex: 0 0 24px !important;
+    height: 24px !important;
+    width: 24px !important;
+  }
+
+  /* More space between the last line of "Innovation Is Slowed By Guesswork" and the picture. */
+  .homepage-live.homepage-live .home-risk-section .home-droplet-right {
+    margin-top: 24px !important;
+  }
+
+  /* Learn More on the Who card: 20 px label like the other mobile buttons (Figma). */
+  .homepage-live.homepage-live .home-who-button {
+    font-size: 20px !important;
+  }
+
+  /* Card text a size down so it has room around it. */
+  .homepage-live.homepage-live :is(.home-case-feature, .home-case-tall) h3,
+  .homepage-live.homepage-live :is(.home-news-card, .home-article-card) h3 {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+  }
+
+  .homepage-live.homepage-live :is(.home-case-feature, .home-case-tall) p:not(.home-case-kicker) {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Masterclass card: less bulky text. */
+  .homepage-live.homepage-live .home-webinar-title {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+
+  .homepage-live.homepage-live .home-webinar-speakers,
+  .homepage-live.homepage-live .home-webinar-date {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
   }
 }
