@@ -121,8 +121,6 @@ export function InsightListing({
           </Link>
         </section>
 
-        <ListingControls className="il-controls" />
-
         <section aria-labelledby={`${grid.id}-label`} className="il-recent" id={grid.id}>
           <p className="il-label" id={`${grid.id}-label`}>
             {grid.label}

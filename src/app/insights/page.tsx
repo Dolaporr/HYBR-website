@@ -12,6 +12,7 @@ import {
 } from "@/content/insights";
 import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "./webinars/_parts/icons";
+import { InsightSearch } from "@/components/InsightSearch";
 import "./figma.css";
 
 /* Figma: Desktop 1:14637 (1440), Tablet Horizontal 1:14928 (1280), Tablet Vertical 1:15057 (800),
@@ -43,20 +44,12 @@ function ContentDrop() {
 
 function SearchControls() {
   return (
-    <div className="ih-search" aria-label="Insight search and filters">
-      <button className="ih-search-pill" type="button">
-        <Glyph className="ih-search-icon" name="search" />
-        <span>Search</span>
-      </button>
-      <button className="ih-filter-pill" type="button">
-        <span className="ih-filter-label">Filters</span>
-        <Glyph className="ih-filter-arrow" name="keyboard_arrow_down" />
-        <svg aria-hidden="true" className="ih-filter-sliders" fill="none" viewBox="0 0 24 24">
-          <path d="M3 7H21M3 17H21" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-          <circle cx="9" cy="7" fill="#ffffff" r="2.25" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="15" cy="17" fill="#ffffff" r="2.25" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </button>
+    <div className="ih-search ih-search--only" aria-label="Insight search">
+      <InsightSearch
+        className="ih-search-pill"
+        icon={<Glyph className="ih-search-icon" name="search" />}
+        items=".ih-card"
+      />
     </div>
   );
 }

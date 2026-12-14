@@ -22931,3 +22931,237 @@ video.home-video-card {
     transition: none !important;
   }
 }
+
+/* 10 Dec review: Insights content drawers (hub, Masterclasses, Articles, News) laid out as Figma
+   1:14743 / 1:14913: links left-aligned 140 px into the drawer, 16 / 20 px, 8 apart, centred top to
+   bottom; on phones 86 px in, wrapping in rows 12 apart, so long labels never run off the drawer. */
+html body .insights-content-drop > nav,
+html body :is(.webinars-content-drop, .articles-content-drop, .news-content-drop) > div {
+  align-content: center !important;
+  align-items: flex-start !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  height: auto !important;
+  justify-content: center !important;
+  left: 140px !important;
+  position: absolute !important;
+  right: auto !important;
+  top: 0 !important;
+  width: auto !important;
+}
+
+html body .insights-content-drop > nav a,
+html body :is(.webinars-content-drop, .articles-content-drop, .news-content-drop) > div a {
+  font-size: 16px !important;
+  line-height: 20px !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 559px) {
+  html body .insights-content-drop > nav,
+  html body :is(.webinars-content-drop, .articles-content-drop, .news-content-drop) > div {
+    align-items: center !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    justify-content: flex-start !important;
+    left: 86px !important;
+    width: 215px !important;
+  }
+}
+
+/* 10 Dec review: working Insights search (InsightSearch). The pills keep their Figma look; the text
+   field fills the pill, and the filter / sort pills are gone, so the search spans the whole row. */
+.insight-search {
+  cursor: text;
+  position: relative;
+}
+
+.insight-search:focus-within {
+  outline: 2px solid #4fc2f0;
+  outline-offset: 2px;
+}
+
+html body .insight-search .insight-search-input {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #000000;
+  flex: 1 1 auto;
+  font: inherit;
+  height: 100%;
+  margin: 0;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+  width: 100%;
+}
+
+html body .insight-search .insight-search-input::placeholder {
+  color: #858688;
+  opacity: 1;
+}
+
+/* centred pills: the icon and "Search" sit together in the middle, as in Figma; the field grows
+   with what is typed (browsers without field-sizing centre the text instead) */
+html body :is(.hsb, .ih-search-pill) .insight-search-input {
+  padding-right: 34px;
+  text-align: center;
+}
+
+@supports (field-sizing: content) {
+  html body :is(.hsb, .ih-search-pill) .insight-search-input {
+    field-sizing: content;
+    flex: 0 1 auto;
+    min-width: 4.2em;
+    padding-right: 0;
+    text-align: left;
+    width: auto;
+  }
+}
+
+html body .insight-search .insight-search-status {
+  color: #000000;
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  left: 24px;
+  line-height: 18px;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  white-space: nowrap;
+}
+
+html body .insight-search .insight-search-status:empty {
+  display: none;
+}
+
+html body :is(.ih-search--only, .hlc--search-only, .wl-controls--search-only) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html body :is(.ih-search--only, .hlc--search-only, .wl-controls--search-only) > .insight-search {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+/* 10 Dec review: "Read More" on every image card is a white outline pill with white text and the
+   arrow always showing (Insights hub, listings, Masterclasses, and the homepage news / article cards).
+   The stroke is an inset shadow so no pill changes size; hovering the card fills it green, like the
+   other buttons. The arrow is the 9 Dec hover arrow, sized to the label. */
+html body :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a)[class] {
+  align-items: center !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 2px #ffffff !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+
+html body .home-card-action a[class]::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html body :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a)[class]::after {
+  -webkit-mask-size: contain !important;
+  flex: none !important;
+  height: 0.75em !important;
+  margin-left: 0.42em !important;
+  mask-size: contain !important;
+  opacity: 1 !important;
+  width: 1em !important;
+}
+
+html body a:is(:hover, :focus-visible) :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read)[class],
+html body .home-card-action a[class]:is(:hover, :focus-visible) {
+  background: #8dc540 !important;
+  box-shadow: inset 0 0 0 2px #8dc540 !important;
+  color: #ffffff !important;
+}
+
+/* 10 Dec review: card text on the Insights pages uses the homepage's reduced card sizes
+   (homepage masterclass / news cards: label 20, title 30, meta 15-16 on desktop; label 16,
+   title 24-26, meta 14 on phones), so the cards have room around their text. */
+@media (min-width: 1024px) {
+  html body :is(.ih-webinar-kind, .ih-story-kind, .hic-kind, .il-webinar-kind, .wl-kind, .wl-story-kind) {
+    font-size: 20px !important;
+    line-height: 24px !important;
+  }
+
+  html body :is(.ih-webinar-title, .ih-story-title, .hic-title, .il-spotlight-title, .il-webinar-title, .wl-spotlight .wl-title, .wl-story-title) {
+    font-size: 28px !important;
+    line-height: 32px !important;
+  }
+
+  html body .wl-card .wl-title {
+    font-size: 20px !important;
+    line-height: 24px !important;
+  }
+
+  html body :is(.ih-webinar-meta, .ih-story-body, .hic-body, .il-webinar-meta, .wl-meta, .wl-story-text) {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+
+  html body .il-spotlight-summary {
+    font-size: 20px !important;
+    line-height: 24px !important;
+  }
+
+  html body :is(.ih-webinar-time, .il-webinar-duration, .wl-time) {
+    font-size: 18px !important;
+    line-height: 24px !important;
+  }
+}
+
+@media (max-width: 559px) {
+  html body :is(.ih-webinar-title, .il-spotlight-title, .il-webinar-title, .wl-title) {
+    font-size: 24px !important;
+    line-height: 28.8px !important;
+  }
+
+  html body :is(.ih-story-title, .hic-title, .wl-story-title) {
+    font-size: 24px !important;
+    line-height: 28.8px !important;
+  }
+
+  html body :is(.ih-webinar-meta, .il-webinar-meta, .wl-meta, .il-spotlight-summary, .hic-body, .wl-story-text) {
+    font-size: 14px !important;
+    line-height: 18px !important;
+  }
+
+  /* the half-width 163 px cards a step smaller again */
+  html body :is(.ih-story, .hic-card[data-size="small"]) :is(.ih-story-kind, .hic-kind) {
+    font-size: 14px !important;
+    line-height: 18px !important;
+  }
+
+  html body :is(.ih-story, .hic-card[data-size="small"]) :is(.ih-story-title, .hic-title) {
+    font-size: 18px !important;
+    line-height: 22px !important;
+  }
+
+  html body :is(.ih-story, .hic-card[data-size="small"]) :is(.ih-story-body, .hic-body) {
+    font-size: 12px !important;
+    line-height: 15px !important;
+  }
+}
+
+/* Masterclasses has four long links: four rows, so 6 px between rows keeps them clear of the curve */
+@media (max-width: 559px) {
+  html body .webinars-content-drop > div {
+    row-gap: 6px !important;
+  }
+}

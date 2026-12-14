@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { MenuIcon, SocialIcon, type SocialKind } from "./social-icons";
+import { InsightSearch } from "@/components/InsightSearch";
 import { figmaAssets, footerGroups, navigation, siteContent } from "@/content/site";
 import "./insight-listing.css";
 
@@ -327,7 +328,6 @@ export function CaseCard({
 
 const searchGlyph =
   "M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z";
-const arrowDownGlyph = "M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z";
 
 /** Material Symbols "search" / "keyboard_arrow_down" (outlined, 400), as in the Figma controls. */
 function ListingGlyph({ path }: { path: string }) {
@@ -338,53 +338,35 @@ function ListingGlyph({ path }: { path: string }) {
   );
 }
 
-/** The mobile frames' "Slider-Horizontal-Alternative" filter icon (24 x 24, black at 40 %). */
-function SliderGlyph() {
-  return (
-    <svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 24 24">
-      <g stroke="#000000" strokeOpacity="0.4">
-        <path d="M0 5.5h6.5M9 5.5h15M1 12h13M15.5 12H23M0 18.5h6.5M9 18.5h15" />
-        <path d="M6.5 3.5v4M5.5 4.5v2M16.5 9.5v5M15.5 10.5v3M6.5 16.5v4M5.5 17.5v2" />
-      </g>
-    </svg>
-  );
-}
-
 /**
- * Search / sort / filter row of the insight listings (Figma "Sharp Button Test 3-6"): Search + Sort by, Topic and
- * Duration from 1360 px, Search + Filters from 560 px, Search + a filter icon below. Controls only (no behaviour yet).
+ * Search row of the insight listings (Figma "Sharp Button Test 3-6"). 10 Dec review: the filter and sort
+ * pills did nothing, so only a working search remains (see InsightSearch).
  */
-export function ListingControls({ className = "" }: { className?: string } = {}) {
+export function ListingControls({ className = "", items = ".il-spotlight, .hic-card, .il-webinar" }: { className?: string; items?: string } = {}) {
   return (
-    <div aria-label="Search and filter" className={`hlc ${className}`} role="group">
-      <button className="hlc-pill hlc-search" type="button">
-        <ListingGlyph path={searchGlyph} />
-        <span>Search</span>
-      </button>
-      {["Sort by", "Topic", "Duration"].map((item) => (
-        <button className="hlc-pill hlc-wide" key={item} type="button">
-          <span>{item}</span>
-          <ListingGlyph path={arrowDownGlyph} />
-        </button>
-      ))}
-      <button className="hlc-pill hlc-mid" type="button">
-        <span>Filters</span>
-        <ListingGlyph path={arrowDownGlyph} />
-      </button>
-      <button aria-label="Filters" className="hlc-pill hlc-narrow" type="button">
-        <SliderGlyph />
-      </button>
+    <div aria-label="Search" className={`hlc hlc--search-only ${className}`} role="group">
+      <InsightSearch className="hlc-pill hlc-search" icon={<ListingGlyph path={searchGlyph} />} items={items} />
     </div>
   );
 }
 
 /** Full-width search pill under a listing hero (Figma "Sharp Button Test 3", 1200 x 56). */
-export function SearchBar({ placeholder = "Search", className = "" }: { placeholder?: string; className?: string }) {
+export function SearchBar({
+  placeholder = "Search",
+  className = "",
+  items = ".il-spotlight, .hic-card, .il-webinar",
+}: {
+  placeholder?: string;
+  className?: string;
+  items?: string;
+}) {
   return (
-    <div className={`search-bar hsb ${className}`} role="search">
-      <ListingGlyph path={searchGlyph} />
-      <span>{placeholder}</span>
-    </div>
+    <InsightSearch
+      className={`search-bar hsb ${className}`}
+      icon={<ListingGlyph path={searchGlyph} />}
+      items={items}
+      placeholder={placeholder}
+    />
   );
 }
 
