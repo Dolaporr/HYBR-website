@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type CSSProperties,
   type MouseEvent,
   type PointerEvent,
   type TouchEvent,
@@ -18,20 +19,28 @@ const testimonials = [
     title:
       "CEO, AFEX Commodities | 2022 Financial Times Fastest Growing Venture in Africa",
     image: "/home/edit-flags/ayo-balogun.png",
+    // Photo framing inside the ring (Ntukwasi, 10 Dec: faces about the same size, no head touching the ring).
+    avatar: { scale: 1.6, origin: "50% 6%" },
   },
   {
     quote:
       "HYBR helped Coca-Cola turn a critical plastic waste challenge into a scalable innovation program with strong environmental and employment impact. Their work combined ecosystem insight, innovation sourcing and practical execution.",
     name: "Peter Ekunkoya",
     title: "Former Commercial Director, Coca-Cola",
-    image: "/home/edit-flags/peter-ekunkoya-avatar.png",
+    // Copy without the source's flat brown border, with room above his head so his face is not
+    // larger than the others.
+    image: "/home/edit-flags/peter-ekunkoya-ring.png",
+    avatar: { scale: 1, origin: "50% 100%" },
   },
   {
     quote:
       "HYBR has been a reliable and trusted partner, bringing clarity, structure, and execution discipline to complex innovation and growth work. Their practical, collaborative approach makes them a valuable partner.",
     name: "Yewande Adewusi",
     title: "COO, Alitheia Capital",
-    image: "/home/edit-flags/yewande-adewusi.png",
+    // Her hair reached the top of the source photo; this copy extends the grey backdrop above and beside her
+    // so the ring has room above her head.
+    image: "/home/edit-flags/yewande-adewusi-avatar.png",
+    avatar: { scale: 1, origin: "50% 100%" },
   },
 ];
 
@@ -102,7 +111,15 @@ function TestimonialCard({
         <span className="absolute inset-0 rounded-full border-4 border-[#8dc540]" />
         {/* The ring and size live on this wrapper (a div: the page CSS styles every span child as the outer ring); the photo inside is zoomed so the person fills the circle
             (Ntukwasi, 9 Dec: no empty space under the photo). */}
-        <div className="home-testimonial-avatar-image absolute bottom-1 left-1/2 size-[88px] overflow-hidden rounded-full border-4 border-[#8dc540]">
+        <div
+          className="home-testimonial-avatar-image absolute bottom-1 left-1/2 size-[88px] overflow-hidden rounded-full border-4 border-[#8dc540]"
+          style={
+            {
+              "--avatar-scale": String(testimonial.avatar.scale),
+              "--avatar-origin": testimonial.avatar.origin,
+            } as CSSProperties
+          }
+        >
           <img
             alt={testimonial.name}
             className="home-testimonial-avatar-photo"
