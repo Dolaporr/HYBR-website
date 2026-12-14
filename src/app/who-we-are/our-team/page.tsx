@@ -37,6 +37,10 @@ type TeamMember = {
   linkedinUrl: string;
   portrait?: string;
   tier: TeamTier;
+  /** Shown when the card is hovered (Figma "Employee info card", Hover): a short bio and specialty tags.
+   *  Waiting on the team's copy (Ntukwasi, 10 Dec); the card shows them as soon as they are filled in. */
+  bio?: string;
+  tags?: string[];
 };
 
 const teamMembers: TeamMember[] = [
@@ -44,168 +48,168 @@ const teamMembers: TeamMember[] = [
     name: "Carlman Moyo",
     role: "Chairman",
     linkedinUrl: "https://www.linkedin.com/in/carlmanmoyo/",
-    portrait: "/team/bw/carlman-moyo.png",
+    portrait: "/team/framed/carlman-moyo.jpg",
     tier: "Core",
   },
   {
     name: "Charles Ojei",
     role: "Founder",
     linkedinUrl: "https://www.linkedin.com/in/charlesojei/",
-    portrait: "/team/bw/charles-ojei.png",
+    portrait: "/team/framed/charles-ojei.jpg",
     tier: "Core",
   },
   {
     name: "Adeyinka Aderombi",
     role: "Partner",
     linkedinUrl: "https://www.linkedin.com/in/adeyinkaaderombi/",
-    portrait: "/team/bw/adeyinka-aderombi.png",
+    portrait: "/team/framed/adeyinka-aderombi.jpg",
     tier: "Core",
   },
   {
     name: "Ameh Idoko",
     role: "Venture Partner",
     linkedinUrl: "https://www.linkedin.com/in/ameh-idoko-3090b347/",
-    portrait: "/team/bw/ameh-idoko.jpg",
+    portrait: "/team/framed/ameh-idoko.jpg",
     tier: "Core",
   },
   {
     name: "Mbayilan Aondo-Akaa",
     role: "Senior Fellow",
     linkedinUrl: "https://www.linkedin.com/in/mbayilan-aondo-akaa-62988113/",
-    portrait: "/team/bw/mbayilan-aondo-akaa.png",
+    portrait: "/team/framed/mbayilan-aondo-akaa.jpg",
     tier: "Core",
   },
   {
     name: "Stephen Ojonugwa",
     role: "Project Delivery",
     linkedinUrl: "https://www.linkedin.com/in/ojonugwa-stephen-agipm-cpm-550a7849/",
-    portrait: "/team/bw/stephen-ojonugwa.png",
+    portrait: "/team/framed/stephen-ojonugwa.jpg",
     tier: "Core",
   },
   {
     name: "Tina Nyamache",
     role: "Partnerships Consultant",
     linkedinUrl: "https://www.linkedin.com/in/tinanyamache/",
-    portrait: "/team/bw/tina-nyamache.png",
+    portrait: "/team/framed/tina-nyamache.jpg",
     tier: "Core",
   },
   {
     name: "Francis Enakele",
     role: "Corporate Finance Consultant",
     linkedinUrl: "https://www.linkedin.com/in/francis-enakele-msc-mba-b9074529/",
-    portrait: "/team/bw/francis-enakele.png",
+    portrait: "/team/framed/francis-enakele.jpg",
     tier: "Core",
   },
   {
     name: "Ntukwasi Agu",
     role: "Experience Designer",
     linkedinUrl: "https://www.linkedin.com/in/ntukwasi-agu/",
-    portrait: "/team/bw/ntukwasi-agu.png",
+    portrait: "/team/framed/ntukwasi-agu.jpg",
     tier: "Core",
   },
   {
     name: "Oluwatobi Agbana",
     role: "Marketing-to-Sales AI Engineer",
     linkedinUrl: "https://www.linkedin.com/in/tobi-a-a97067230/",
-    portrait: "/team/bw/oluwatobi-agbana.png",
+    portrait: "/team/framed/oluwatobi-agbana.jpg",
     tier: "Core",
   },
   {
     name: "Tiambi Simms",
     role: "Venture Builder | CEO, Shefarms",
     linkedinUrl: "https://www.linkedin.com/in/tiambirsimms/",
-    portrait: "/team/bw/tiambi-simms.png",
+    portrait: "/team/framed/tiambi-simms.jpg",
     tier: "Associates",
   },
   {
     name: "Tania Sime Kouamou",
     role: "Operations Expert | CEO, KoheLabs",
     linkedinUrl: "https://www.linkedin.com/in/tania-sime/",
-    portrait: "/team/bw/tania-sime-kouamou.png",
+    portrait: "/team/framed/tania-sime-kouamou.jpg",
     tier: "Associates",
   },
   {
     name: "Siphesihle Kala",
     role: "Strategy | Ex-McKinsey",
     linkedinUrl: "https://www.linkedin.com/in/siphekala/",
-    portrait: "/team/bw/siphesihle-kala.png",
+    portrait: "/team/framed/siphesihle-kala.jpg",
     tier: "Associates",
   },
   {
     name: "Emmanuel Oluwatosin",
     role: "AI Product Management | Ex-Microsoft",
     linkedinUrl: "https://www.linkedin.com/in/emmanuel-oluwatosin/details/experience/",
-    portrait: "/team/bw/emmanuel-oluwatosin.png",
+    portrait: "/team/framed/emmanuel-oluwatosin.jpg",
     tier: "Associates",
   },
   {
     name: "Olawale Jagunmolu",
     role: "Route-to-Market Expert",
     linkedinUrl: "https://www.linkedin.com/in/olawale-jagunmolu-61579218/",
-    portrait: "/team/bw/olawale-jagunmolu.png",
+    portrait: "/team/framed/olawale-jagunmolu.jpg",
     tier: "Associates",
   },
   {
     name: "Jeff Wallace",
     role: "President, Global Kinetics Inc",
     linkedinUrl: "https://www.linkedin.com/in/jeffwallace913/",
-    portrait: "/team/bw/jeff-wallace.png",
+    portrait: "/team/framed/jeff-wallace.jpg",
     tier: "Affiliates",
   },
   {
     name: "Camille Park",
     role: "Chief Executive Officer, NABU",
     linkedinUrl: "https://www.linkedin.com/in/camille-park-04468762/",
-    portrait: "/team/bw/camille-park.png",
+    portrait: "/team/framed/camille-park.jpg",
     tier: "Affiliates",
   },
   {
     name: "Kal Deutsch",
     role: "Adjunct Professor, UC Berkeley",
     linkedinUrl: "https://www.linkedin.com/in/kaldeutsch/",
-    portrait: "/team/bw/kal-deutsch.png",
+    portrait: "/team/framed/kal-deutsch.jpg",
     tier: "Affiliates",
   },
   {
     name: "Paul Kallmes",
     role: "Partner, Silicon Valley In Your Pocket",
     linkedinUrl: "https://www.linkedin.com/in/paulkallmes/",
-    portrait: "/team/bw/paul-kallmes.png",
+    portrait: "/team/framed/paul-kallmes.jpg",
     tier: "Affiliates",
   },
   {
     name: "Harald Friedl",
     role: "Circular Economist",
     linkedinUrl: "https://www.linkedin.com/in/harald-friedl/",
-    portrait: "/team/bw/harald-friedl.png",
+    portrait: "/team/framed/harald-friedl.jpg",
     tier: "Affiliates",
   },
   {
     name: "Ademola Okunoga",
     role: "GROWTH EQUITY, GENERAL ATLANTIC",
     linkedinUrl: "https://www.linkedin.com/in/ademola-okuwoga-550a1675/",
-    portrait: "/team/bw/ademola-okunoga.png",
+    portrait: "/team/framed/ademola-okunoga.jpg",
     tier: "Advisors",
   },
   {
     name: "Samantha Yarwood",
     role: "Chief Innovation Officer, SHIFT Toronto",
     linkedinUrl: "https://www.linkedin.com/in/samanthayarwood/",
-    portrait: "/team/bw/samantha-yarwood.jpg",
+    portrait: "/team/framed/samantha-yarwood.jpg",
     tier: "Advisors",
   },
   {
     name: "Hayat Chedid",
     role: "Managing Partner, UpSpot",
     linkedinUrl: "https://www.linkedin.com/in/hayat-chedid-480abb4/",
-    portrait: "/team/bw/hayat-chedid.png",
+    portrait: "/team/framed/hayat-chedid.jpg",
     tier: "Advisors",
   },
   {
     name: "Jubril Enakele",
     role: "CEO, Iron Capital",
     linkedinUrl: "https://www.linkedin.com/in/jubrilenakele/",
-    portrait: "/team/bw/jubril-enakele.png",
+    portrait: "/team/framed/jubril-enakele.jpg",
     tier: "Advisors",
   },
 ];
@@ -265,7 +269,7 @@ function TeamCard({ member }: { member: TeamMember }) {
     : undefined;
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} tabIndex={0}>
       <span
         aria-hidden="true"
         className={`${styles.photo}${member.portrait ? "" : ` ${styles.photoPlaceholder}`}`}
@@ -291,6 +295,18 @@ function TeamCard({ member }: { member: TeamMember }) {
           </a>
         </div>
         {member.role ? <p>{member.role}</p> : null}
+        {member.bio || member.tags?.length ? (
+          <div className={styles.cardMore}>
+            {member.bio ? <p className={styles.cardBio}>{member.bio}</p> : null}
+            {member.tags?.length ? (
+              <ul aria-label="Specialties" className={styles.cardTags}>
+                {member.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </article>
   );
