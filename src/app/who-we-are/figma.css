@@ -1092,3 +1092,64 @@
     user-select: none;
   }
 }
+
+/* ---------- 10 Dec review: images beside a paragraph share the homepage teardrop ----------
+   One shape everywhere: the two corners away from the round end are half the height, the corner
+   that faces the screen edge is square, and the long corner is min(height, half the width), which
+   is Figma's own rule for the 1000 px corners (667 x 336 -> 168 / 333.5, 342 x 118 -> 59 / 118).
+   The pill is a size container so the photo can read its width (cqw) for that last corner. */
+.wwa-page .wwa-pill {
+  --h: 118px;
+  background: transparent;
+  border-radius: 0;
+  container-type: inline-size;
+  height: var(--h);
+  overflow: visible;
+}
+
+.wwa-page .wwa-pill .wwa-photo {
+  background-color: #000000;
+}
+
+.wwa-page .wwa-pill--right .wwa-photo {
+  border-radius: calc(var(--h) / 2) 0 min(var(--h), 50cqw) calc(var(--h) / 2);
+}
+
+.wwa-page .wwa-pill--left .wwa-photo {
+  border-radius: 0 calc(var(--h) / 2) calc(var(--h) / 2) min(var(--h), 50cqw);
+}
+
+@media (min-width: 560px) {
+  .wwa-page .wwa-pill {
+    --h: 248px;
+    border-radius: 0;
+  }
+}
+
+/* from 1024: the image sits 24 px in from the screen edge (as the homepage) and stops 40 px before
+   the copy, at most 667 wide (the 1440 frame's 667 x 336) */
+@media (min-width: 1024px) {
+  .wwa-page {
+    --copy-gap: 40px;
+  }
+
+  .wwa-page .wwa-pill {
+    --h: 336px;
+    --img-w: min(667px, calc(100cqw - var(--pill-start) - 24px));
+    border-radius: 0;
+    width: var(--img-w);
+  }
+
+  .wwa-page .wwa-pill .wwa-photo {
+    inset: 0;
+    width: auto;
+  }
+
+  .wwa-page .wwa-pill--right {
+    left: calc(100cqw - 24px - var(--img-w));
+  }
+
+  .wwa-page .wwa-pill--left {
+    left: 24px;
+  }
+}
