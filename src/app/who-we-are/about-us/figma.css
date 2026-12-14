@@ -857,3 +857,259 @@
     line-height: 20px !important;
   }
 }
+
+/* Ntukwasi, 10 Dec: content drawer as in Figma (1:4510 desktop, 1:6761 phone): links left-aligned, 16 px, 28 px
+   apart on desktop; on phones a 342 x 153 drawer with the links flowing in two columns. The outline is set by
+   the drawer script (Figma's own corner maths). */
+@media (min-width: 560px) {
+  .about-figma.about-page .about-content-drop nav {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    left: 77px !important;
+    right: auto !important;
+    top: 19px !important;
+    transform: translateX(12px) !important;
+    width: auto !important;
+  }
+
+  .about-figma.about-page .about-content-drop.is-content-open nav {
+    transform: translateX(0) !important;
+  }
+
+  .about-figma.about-page .about-content-drop nav a {
+    font-size: 16px !important;
+    line-height: 20px !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 559px) {
+  .about-figma.about-page .about-content-drop {
+    height: 153px !important;
+    width: 342px !important;
+  }
+
+  .about-figma.about-page .about-content-drop > img {
+    height: 100% !important;
+    inset: 0 !important;
+    object-fit: cover !important;
+    position: absolute !important;
+    width: 100% !important;
+  }
+
+  .about-figma.about-page .about-content-drop p {
+    left: 42px !important;
+    top: 76.5px !important;
+  }
+
+  .about-figma.about-page .about-content-drop nav {
+    align-items: flex-start !important;
+    column-gap: 12px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    left: 86px !important;
+    right: auto !important;
+    row-gap: 12px !important;
+    top: 19px !important;
+    transform: translateX(12px) !important;
+    width: 216px !important;
+  }
+
+  .about-figma.about-page .about-content-drop.is-content-open nav {
+    transform: translateX(0) !important;
+  }
+
+  .about-figma.about-page .about-content-drop nav a {
+    font-size: 16px !important;
+    line-height: 20px !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* ---------- Ntukwasi, 10 Dec ---------- */
+
+/* Mission cards turn over on click (MissionCard). The card is a button: reset it, keep the card's size and
+   corners, and stack the two faces. Front as before; back from Figma (1:1106, 1:1118, 1:1130): #cbe4a7, a 24 px
+   green icon beside a 24 px title, the statement in 16 px, 40 px side padding, centred vertically. */
+.about-figma .about-mission-card.about-mission-flip {
+  appearance: none;
+  background: transparent !important;
+  border: 0;
+  cursor: pointer;
+  display: block !important;
+  font: inherit;
+  padding: 0 !important;
+  perspective: 1400px;
+  text-align: left;
+}
+
+@media (min-width: 560px) {
+  .about-figma .about-mission-card.about-mission-flip {
+    position: relative;
+  }
+}
+
+/* the shared ".about-mission-card span" rules are for the old card's text block only */
+.about-figma .about-mission-flip span.about-mission-face,
+.about-figma .about-mission-flip .about-mission-back span {
+  margin: 0;
+  min-width: 0;
+}
+
+.about-figma .about-mission-flip .about-mission-back span {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.about-figma .about-mission-flip .about-mission-back span.about-mission-back-body {
+  display: block;
+}
+
+.about-figma .about-mission-flip .about-mission-face {
+  backface-visibility: hidden;
+  border-radius: inherit;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  position: absolute;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-backface-visibility: hidden;
+}
+
+.about-figma .about-mission-flip .about-mission-front {
+  align-items: flex-start;
+  background: #000000;
+  color: #ffffff;
+  justify-content: center;
+  padding: 32px 48px;
+}
+
+.about-figma .about-mission-flip .about-mission-back {
+  background: #cbe4a7;
+  color: #000000;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 40px;
+  transform: rotateY(180deg);
+}
+
+.about-figma .about-mission-flip.is-flipped .about-mission-front {
+  transform: rotateY(-180deg);
+}
+
+.about-figma .about-mission-flip.is-flipped .about-mission-back {
+  transform: rotateY(0deg);
+}
+
+.about-figma .about-mission-back-title {
+  align-items: center;
+  display: flex;
+  font-family: var(--font-raleway), var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  gap: 16px;
+  line-height: 28px;
+}
+
+.about-figma .about-mission-back-title i {
+  background: #4e6c23;
+  flex: 0 0 auto;
+  height: 24px;
+  mask: var(--mission-icon) left center / contain no-repeat;
+  width: 24px;
+  -webkit-mask: var(--mission-icon) left center / contain no-repeat;
+}
+
+.about-figma .about-mission-card:nth-child(3) .about-mission-back-title i {
+  width: 30px;
+}
+
+.about-figma .about-mission-back-body {
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.about-figma .about-mission-flip small {
+  transition: color 0.25s ease;
+}
+
+.about-figma .about-mission-flip:is(:hover, :focus-visible) small {
+  color: #4fc2f0 !important;
+}
+
+.about-figma .about-mission-flip:focus-visible {
+  outline: 2px solid #4fc2f0;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-figma .about-mission-flip .about-mission-face {
+    transition: none;
+  }
+}
+
+/* Phones: the front is a row (icon beside the title), as before. */
+@media (max-width: 559px) {
+  .about-figma .about-mission-flip .about-mission-front {
+    align-items: center;
+    flex-direction: row;
+    gap: 16px;
+    justify-content: flex-start;
+    padding: 40px;
+  }
+
+  .about-figma .about-mission-flip .about-mission-front > span {
+    flex: 1 1 auto;
+  }
+
+  .about-figma .about-mission-flip .about-mission-back {
+    padding: 0 24px;
+  }
+
+  .about-figma .about-mission-back-title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .about-figma .about-mission-back-body {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+/* Founder video as tall as the Early Days card (386 px; was 640), play button kept in the middle. */
+@media (min-width: 560px) {
+  .about-figma.about-page .about-founder-section,
+  .about-figma.about-page .about-founder-card {
+    height: 386px !important;
+    min-height: 0 !important;
+  }
+
+  .about-figma.about-page .about-founder-card .about-play-button {
+    top: calc(50% - 52px) !important;
+  }
+}
+
+/* Our History card: 32 px more room between the text and the picture (the title ended 2 px above it). */
+@media (min-width: 1360px) {
+  .about-figma.about-page .about-history-card {
+    height: 725px !important;
+  }
+
+  .about-figma.about-page .about-history-section {
+    height: 725px !important;
+  }
+
+  /* Our Purpose: the white pill is centred on the text block (label to the last line). */
+  .about-figma.about-page .about-purpose-pill--top {
+    top: 230px !important;
+  }
+}

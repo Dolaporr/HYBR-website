@@ -70,68 +70,54 @@ export default function RootLayout({
     return 96;
   };
 
-  const isInsightsFamilyDrop = (drop) => (
-    drop.classList.contains("insights-content-drop") ||
-    drop.classList.contains("articles-content-drop") ||
-    drop.classList.contains("webinars-content-drop") ||
-    drop.classList.contains("news-content-drop")
-  );
+  // One motion for every drawer at every width (Ntukwasi, 10 Dec: the old one jumped, it was corrected
+  // by timers at 120 and 520 ms). The drawer stays where its stylesheet puts it when closed; the script
+  // measures that once (and on resize) and moves it with a single transform transition: open = right
+  // edge flush with the window, closed = only the tab (closedPeek) showing.
+  const layoutDrop = (drop) => {
+    const wasOpen = drop.classList.contains("is-content-open");
+    drop.style.setProperty("transition", "none", "important");
+    drop.style.removeProperty("right");
+    drop.style.removeProperty("left");
+    drop.classList.remove("is-content-open");
+    drop.style.setProperty("transform", "none", "important");
 
-  const isMobileEdgeAlignedDrop = (drop) => (
-    isInsightsFamilyDrop(drop) ||
-    drop.classList.contains("who-content-drop") ||
-    drop.classList.contains("team-content-drop") ||
-    drop.classList.contains("team-tier-drop") ||
-    drop.classList.contains("about-content-drop") ||
-    drop.classList.contains("what-content-drop") ||
-    drop.classList.contains("services-content-drop") ||
-    drop.classList.contains("work-content-drop") ||
-    drop.classList.contains("impact-content-drop") ||
-    drop.classList.contains("careers-content-drop")
-  );
-
-  const getMobileSeedRight = (drop, isOpen) => {
-    if (isMobileEdgeAlignedDrop(drop)) {
-      return isOpen ? "0px" : "-260px";
+    const rect = drop.getBoundingClientRect();
+    if (rect.width > 0) {
+      const isMobile = window.matchMedia(mobileDrawerMedia).matches;
+      // Figma's drawer outline (corners 1000 / 0 / 800 / 1000, phones 1000 / 0 / 600 / 1000) as Figma draws
+      // it: a half-height round left end and a bottom-right curve of 800/1800 (phones 600/1600) of the width.
+      if (!drop.classList.contains("team-tier-drop")) {
+        const w = drop.offsetWidth;
+        const h = drop.offsetHeight;
+        const br = Math.min(h, w * (isMobile ? 600 / 1600 : 800 / 1800));
+        drop.style.setProperty("border-radius", h / 2 + "px 0 " + br.toFixed(2) + "px " + h / 2 + "px", "important");
+      }
+      const zoom = window.__HYBR_ZOOM__ || 1;
+      const viewportRight = isMobile ? document.documentElement.clientWidth : window.innerWidth;
+      const right = getComputedStyle(drop).right;
+      drop.style.setProperty("right", right, "important");
+      drop.style.setProperty("left", "auto", "important");
+      // rects are in screen pixels; the transform is applied inside the zoomed page (fitScript)
+      const openX = (viewportRight - rect.right) / zoom;
+      // Desktop drawers keep the closed position their own page styles give (Figma per page); phones and
+      // the Insights family use the shared tab peek, as before.
+      const usePeek = isMobile || /(insights|webinars|articles|news)-content-drop/.test(drop.className);
+      const closedX = usePeek
+        ? (viewportRight + rect.width - closedPeek(drop) * zoom - rect.right) / zoom
+        : 0;
+      drop.style.setProperty("--drop-x-open", openX + "px");
+      drop.style.setProperty("--drop-x-closed", closedX + "px");
     }
-
-    return "";
-  };
-
-  const alignMobileDrop = (drop, isOpen) => {
-    const isMobile = window.matchMedia(mobileDrawerMedia).matches;
-    if (!isMobile && !isInsightsFamilyDrop(drop)) return;
 
     drop.style.removeProperty("transform");
-    const rect = drop.getBoundingClientRect();
-    if (rect.width <= 0) return;
-
-    const viewportRight = isMobile
-      ? document.documentElement.clientWidth
-      : window.innerWidth;
-    const targetRectRight = isOpen
-      ? viewportRight
-      : viewportRight + rect.width - closedPeek(drop);
-    // rects are in screen pixels; translateX is applied inside the zoomed page (fitScript)
-    const translateX = (targetRectRight - rect.right) / (window.__HYBR_ZOOM__ || 1);
-
-    drop.style.setProperty("left", "auto", "important");
-    drop.style.setProperty("transform", "translateX(" + translateX + "px)", "important");
+    if (wasOpen) drop.classList.add("is-content-open");
+    void drop.offsetWidth;
+    drop.style.removeProperty("transition");
   };
 
-  const applyMobileLayout = (drop, isOpen) => {
+  const applyNav = (drop, isOpen) => {
     const isMobile = window.matchMedia(mobileDrawerMedia).matches;
-    const mobileRight = isMobile ? getMobileSeedRight(drop, isOpen) : "";
-
-    if (mobileRight) {
-      drop.style.setProperty("left", "auto", "important");
-      drop.style.setProperty("right", mobileRight, "important");
-    } else {
-      drop.style.removeProperty("left");
-      drop.style.removeProperty("right");
-      drop.style.removeProperty("transform");
-    }
-
     const nav = drop.querySelector("nav");
     if (
       nav &&
@@ -148,18 +134,12 @@ export default function RootLayout({
       nav.style.top = "";
       nav.style.transform = "";
     }
-
-    if (mobileRight || isInsightsFamilyDrop(drop)) {
-      alignMobileDrop(drop, isOpen);
-      window.setTimeout(() => alignMobileDrop(drop, isOpen), 120);
-      window.setTimeout(() => alignMobileDrop(drop, isOpen), 520);
-    }
   };
 
   const setOpen = (drop, isOpen) => {
     drop.classList.toggle("is-content-open", isOpen);
     drop.setAttribute("aria-expanded", String(isOpen));
-    applyMobileLayout(drop, isOpen);
+    applyNav(drop, isOpen);
   };
 
   const closeAll = (except) => {
@@ -174,6 +154,7 @@ export default function RootLayout({
       drop.dataset.contentDrawerReady = "true";
       drop.classList.add("site-content-drop");
       setOpen(drop, false);
+      layoutDrop(drop);
       if (!drop.hasAttribute("role")) drop.setAttribute("role", "button");
       if (!drop.hasAttribute("tabindex")) drop.tabIndex = 0;
     });
@@ -221,11 +202,12 @@ export default function RootLayout({
   prepare();
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKeydown);
-  window.addEventListener("resize", () => {
-    document.querySelectorAll(selector).forEach((drop) => {
-      applyMobileLayout(drop, drop.classList.contains("is-content-open"));
-    });
-  }, { passive: true });
+  const relayout = () => {
+    document.querySelectorAll(selector).forEach((drop) => layoutDrop(drop));
+  };
+  window.addEventListener("resize", relayout, { passive: true });
+  window.addEventListener("load", relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   new MutationObserver(prepare).observe(document.documentElement, {
     childList: true,
     subtree: true

@@ -16896,7 +16896,7 @@ video.home-video-card {
 }
 
 /* not the footer's Let's Talk pill: it is black on white, and this rule made it white on white (9 Dec QA) */
-.about-frame a:not(.hybr-button):not(.about-button):not(.sf-talk) {
+.about-frame a:not(.hybr-button):not(.about-button):not(.sf-talk):not(.site-talk-button) {
   color: inherit;
 }
 
@@ -22904,3 +22904,30 @@ video.home-video-card {
 @keyframes hybr-slide-in-left { from { translate: calc(-100% - 32px) 0; } to { translate: 0 0; } }
 @keyframes hybr-slide-out-left { from { translate: 0 0; } to { translate: calc(-100% - 32px) 0; } }
 @keyframes hybr-slide-out-right { from { translate: 0 0; } to { translate: calc(100% + 32px) 0; } }
+
+/* Content drawers, one motion (Ntukwasi, 10 Dec: the drawer jumped while opening). The drawer script pins each
+   drawer where its closed styles put it and gives the two end positions; only the transform animates. */
+.site-content-drop[data-content-drawer-ready="true"] {
+  transform: translateX(var(--drop-x-closed, 0px)) !important;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease !important;
+  will-change: transform;
+}
+
+.site-content-drop[data-content-drawer-ready="true"].is-content-open {
+  transform: translateX(var(--drop-x-open, 0px)) !important;
+}
+
+.site-content-drop[data-content-drawer-ready="true"] > :is(nav, div) {
+  transition:
+    opacity 0.35s ease 0.1s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-content-drop[data-content-drawer-ready="true"],
+  .site-content-drop[data-content-drawer-ready="true"] > :is(nav, div) {
+    transition: none !important;
+  }
+}
