@@ -1246,3 +1246,10 @@
     overflow: hidden;
   }
 }
+
+/* Ntukwasi, 10 Dec (01:19:21): a clicked newsletter field is solid blue, no white left around it */
+.ih-page .ih-newsletter-form input:focus,
+.ih-page .ih-newsletter-form input:focus-visible {
+  border-color: #4fc2f0;
+  box-shadow: none;
+}
