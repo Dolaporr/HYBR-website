@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Montserrat, Raleway, Inter } from "next/font/google";
 import { SiteInteractions } from "@/components/HomeInteractions";
 import { ContentDrawers } from "@/components/ContentDrawers";
+import Script from "next/script";
+import { GA_ID } from "@/lib/analytics";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -254,6 +256,16 @@ export default function RootLayout({
         <ContentDrawers script={contentDrawerScript} />
         <SiteInteractions />
         {children}
+        {/* Google Analytics 4, only when NEXT_PUBLIC_GA_ID is set. Page views on client-side
+            navigation come from GA's enhanced measurement ("page changes based on browser history"). */}
+        {GA_ID ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );
