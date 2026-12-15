@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 
 export type HistoryItem = {
@@ -16,60 +16,69 @@ export type HistoryItem = {
 
 /**
  * "Our History" band. Tablet and desktop frames show one long horizontal track (cards alternate above and below
- * the line) that runs past the screen edge, with a "See The Whole Journey" pill on the band's top edge: the pill
- * scrolls the track to its end and back. The mobile frame stacks the same items on a vertical line.
+ * the line) that runs past the screen edge and scrolls sideways (mouse wheel, drag, touchpad, touch, keyboard). The
+ * mobile frame stacks the same items on a vertical line.
  */
 export function HistoryTimeline({ items }: { items: HistoryItem[] }) {
   const scroller = useRef<HTMLDivElement>(null);
-  const [atEnd, setAtEnd] = useState(false);
 
-  const update = useCallback(() => {
-    const el = scroller.current;
-    if (!el) return;
-    setAtEnd(el.scrollLeft >= el.scrollWidth - el.clientWidth - 8);
-  }, []);
-
+  // Ntukwasi, 10 Dec: the "See The Whole Journey" pill is gone and the track can be moved with an ordinary
+  // mouse: the wheel scrolls it sideways while it can still move (then the page scrolls on as usual), and it
+  // can be dragged. Touchpads and touch screens keep their own sideways scrolling.
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [update]);
 
-  const toggle = () => {
-    const el = scroller.current;
-    if (!el) return;
-    el.scrollTo({ left: atEnd ? 0 : el.scrollWidth, behavior: "smooth" });
-  };
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const step = event.deltaMode === 1 ? event.deltaY * 40 : event.deltaY;
+      const next = Math.min(max, Math.max(0, el.scrollLeft + step));
+      if (next === el.scrollLeft) return;
+      event.preventDefault();
+      el.scrollLeft = next;
+    };
+
+    let drag: { id: number; x: number; left: number; moved: boolean } | null = null;
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, left: el.scrollLeft, moved: false };
+    };
+    const onMove = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        el.setPointerCapture(event.pointerId);
+        el.classList.add("is-dragging");
+      }
+      el.scrollLeft = drag.left - dx;
+    };
+    const onUp = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (el.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId);
+      el.classList.remove("is-dragging");
+      drag = null;
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
 
   return (
     <section className="wwa-history" id="history" aria-labelledby="wwa-history-title">
-      <button
-        aria-controls="wwa-history-track"
-        className={`wwa-journey${atEnd ? " is-at-end" : ""}`}
-        onClick={toggle}
-        type="button"
-      >
-        <span>See The Whole Journey</span>
-        <span className="sr-only">{atEnd ? " (back to the start)" : ""}</span>
-        <svg aria-hidden="true" className="wwa-journey-icon" viewBox="0 0 256 256">
-          <circle cx="128" cy="128" fill="none" r="96" stroke="currentColor" strokeWidth="16" />
-          <polyline
-            fill="none"
-            points="88 112 128 152 168 112"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="16"
-          />
-        </svg>
-      </button>
-
       <h2 className="wwa-label wwa-history-label" id="wwa-history-title">
         Our History
       </h2>

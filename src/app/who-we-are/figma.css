@@ -1011,3 +1011,84 @@
     height: 200px;
   }
 }
+
+/* Ntukwasi, 10 Dec: content drawer as in Figma (1:5469 desktop, 1:5957 phone). Outline from Figma's own
+   export: desktop 98.5 / 0 / 149.78 / 98.5, phone 66 / 0 / 128.25 / 66. Links left-aligned, 16 px, as drawn. */
+@media (min-width: 560px) {
+  .wwa-page .who-content-drop.who-content-drop {
+    border-radius: 98.5px 0 149.78px 98.5px !important;
+    height: 197px !important;
+    width: 337px !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop nav {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    left: 136px !important;
+    right: auto !important;
+    top: 33px !important;
+    transform: translateX(12px) !important;
+    width: auto !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop.is-content-open nav {
+    transform: translateX(0) !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop nav a {
+    font-size: 16px !important;
+    line-height: 20px !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 559px) {
+  .wwa-page .who-content-drop.who-content-drop {
+    border-radius: 66px 0 128.25px 66px !important;
+    height: 132px !important;
+    width: 342px !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop p {
+    left: 42px !important;
+    top: 66px !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop nav {
+    align-items: flex-start !important;
+    column-gap: 12px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    left: 86px !important;
+    right: auto !important;
+    row-gap: 12px !important;
+    top: 24px !important;
+    transform: translateX(12px) !important;
+    width: 216px !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop.is-content-open nav {
+    transform: translateX(0) !important;
+  }
+
+  .wwa-page .who-content-drop.who-content-drop nav a {
+    font-size: 16px !important;
+    line-height: 20px !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* History track: a mouse can drag it sideways (HistoryTimeline). */
+@media (min-width: 560px) {
+  .wwa-page .wwa-history-scroller {
+    cursor: grab;
+  }
+
+  .wwa-page .wwa-history-scroller.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+}

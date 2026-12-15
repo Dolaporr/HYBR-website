@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MissionCard } from "./MissionCard";
 import type { ReactNode } from "react";
 import { Footer, Header } from "../../_components/marketing";
 import { figmaAssets } from "@/content/site";
@@ -34,17 +35,17 @@ const missions = [
   {
     title: "Circular Economy",
     icon: aboutAssets.missionCircular,
-    href: "/what-we-do/services",
+    body: "Accelerate the world’s transition towards adopting circular economy principles and actions which are re-localised, regenerative and restorative by design.",
   },
   {
     title: "Inclusion",
     icon: aboutAssets.missionInclusion,
-    href: "/what-we-do/our-impact",
+    body: "Create opportunities that enable inclusive societies for the benefit of many, especially women, youth, and those affected by inequalities.",
   },
   {
     title: "Sustainable Living",
     icon: aboutAssets.missionSustainable,
-    href: "/what-we-do/our-work",
+    body: "Improve the quality of life, health, and well-being for all.",
   },
 ] as const;
 
@@ -180,13 +181,7 @@ export default function AboutUsPage() {
         </div>
         <div className="about-mission-grid">
           {missions.map((mission) => (
-            <Link className="about-mission-card" href={mission.href} key={mission.title}>
-              <img alt="" src={mission.icon} />
-              <span>
-                <strong>{mission.title}</strong>
-                <small>Learn More</small>
-              </span>
-            </Link>
+            <MissionCard body={mission.body} icon={mission.icon} key={mission.title} title={mission.title} />
           ))}
         </div>
         <AboutButton href="/contact">Work With Us</AboutButton>
