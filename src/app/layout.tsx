@@ -99,7 +99,9 @@ export default function RootLayout({
       drop.style.setProperty("right", right, "important");
       drop.style.setProperty("left", "auto", "important");
       // rects are in screen pixels; the transform is applied inside the zoomed page (fitScript)
-      const openX = (viewportRight - rect.right) / zoom;
+      // phones: the open drawer floats 16 px off the screen edge (Figma 233:8607; Ntukwasi, 10 Dec)
+      const openGap = isMobile ? 16 : 0;
+      const openX = (viewportRight - openGap - rect.right) / zoom;
       // Desktop drawers keep the closed position their own page styles give (Figma per page); phones and
       // the Insights family use the shared tab peek, as before.
       const usePeek = isMobile || /(insights|webinars|articles|news)-content-drop/.test(drop.className);

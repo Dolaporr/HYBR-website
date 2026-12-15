@@ -912,3 +912,182 @@
     transition: none;
   }
 }
+
+/* Ntukwasi, 10 Dec: the network card is thinner overall, with less space between Associates, Affiliates and
+   Advisors. The rings are flattened to 85 % of their height (ellipses), so every band keeps its full width for
+   its text, and the card is 839 px tall (was 987). */
+@media (min-width: 560px) {
+  .networkCard {
+    height: 839px;
+  }
+
+  .ringOuter {
+    height: 1270px;
+    top: -635px;
+  }
+
+  .ringMiddle {
+    height: 817px;
+    top: -415px;
+  }
+
+  .ringInner {
+    height: 360px;
+    top: -181px;
+  }
+
+  .tierAssociates {
+    top: 222px;
+  }
+
+  .tierAffiliates {
+    top: 468px;
+  }
+
+  .tierAdvisors {
+    top: 694px;
+  }
+}
+
+/* Ntukwasi, 10 Dec: drawer text moved in from the edge, as in Figma: links left-aligned from x 104 (Content,
+   1:5785), x 99 (Tiers, 1:5747), x 86 on phones (1:7627); the Content label centred 41.5 px in. */
+.page .drop .dropNav {
+  align-items: flex-start;
+  right: auto;
+  width: auto;
+}
+
+.page .drop .dropNav a {
+  text-align: left;
+}
+
+.page .contentDrop .dropNav {
+  left: 104px;
+}
+
+.page .tierDrop .dropNav {
+  left: 99px;
+}
+
+.page .contentDrop .dropLabel {
+  left: 41.5px;
+}
+
+@media (max-width: 559px) {
+  .page .contentDrop .dropNav {
+    gap: 12px;
+    left: 86px;
+  }
+
+  .page .contentDrop .dropLabel {
+    left: 42px;
+  }
+}
+
+/* ---------- team cards, Ntukwasi 10 Dec ---------- */
+
+/* Portraits are pre-framed (public/team/framed, scripts/team-portraits): faces the same size, room above the
+   head and between the chin and the name, centred so narrower cards only lose background. */
+.photo {
+  background-position: center center;
+}
+
+/* A soft shade under the name so it always reads, deeper on hover while the details come up. */
+.card::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.55) 100%);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.4s ease;
+}
+
+.card::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.72) 100%);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.card:is(:hover, :focus-within, :focus-visible)::before {
+  opacity: 1;
+}
+
+.card:focus-visible {
+  outline: 2px solid #4fc2f0;
+  outline-offset: 3px;
+}
+
+.cardCopy {
+  z-index: 2;
+}
+
+/* Hover details (Figma "Employee info card" / Hover): bio and specialty tags slide up under the name; the tags
+   turn #cbe4a7. Only cards that have this copy show it. */
+.cardMore {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.cardMore > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card:is(:hover, :focus-within, :focus-visible) .cardMore {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cardBio {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  margin-top: 8px;
+  text-transform: none !important;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.cardTags li {
+  background: #ffffff;
+  border-radius: 100px;
+  color: #000000;
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+}
+
+.card:is(:hover, :focus-within, :focus-visible) .cardTags li {
+  background: #cbe4a7;
+}
+
+/* LinkedIn turns light blue on hover (Ntukwasi, 10 Dec). */
+.linkedin {
+  transition: color 0.2s ease;
+}
+
+.linkedin:is(:hover, :focus-visible) {
+  color: #4fc2f0;
+}
