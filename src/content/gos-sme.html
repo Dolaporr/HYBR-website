@@ -578,17 +578,20 @@
     // site's other lead forms; the framework / guide email is sent by HYBR until a guide
     // link or automation is added.
     const CONFIG = {bookingUrl: 'https://calendar.app.google/Pv7fauLvA2Va7zDF8', formName: 'hybr-gos-framework', formEndpoint: '/api/gos-form'};
+    // Google Analytics events (only sent when the page has GA loaded, see src/lib/analytics.ts).
+    function track(name,params){if(typeof window.gtag==='function')window.gtag('event',name,params||{})}
+    function placeOf(el){const s=el.closest('section,header,footer,.sticky-cta');return s?(s.id||s.className.split(' ')[0]||s.tagName.toLowerCase()):'page'}
     const modal=document.getElementById('booking-modal');
     const dialog=modal.querySelector('.modal');
     let previousFocus=null;
     function closeBooking(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');if(previousFocus)previousFocus.focus()}
     function openBooking(event){
-      previousFocus=event.currentTarget;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');document.getElementById('modal-close').focus();
+      previousFocus=event.currentTarget;track('book_call_click',{button_location:placeOf(event.currentTarget)});modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');document.getElementById('modal-close').focus();
     }
     document.querySelectorAll('.book-trigger').forEach(x=>x.addEventListener('click',openBooking));
     document.getElementById('modal-close').addEventListener('click',closeBooking);
     const bookLink=document.getElementById('modal-book');
-    if(CONFIG.bookingUrl){bookLink.href=CONFIG.bookingUrl;bookLink.addEventListener('click',closeBooking)}
+    if(CONFIG.bookingUrl){bookLink.href=CONFIG.bookingUrl;bookLink.addEventListener('click',e=>{track('book_call_calendar_open',{link_url:CONFIG.bookingUrl});closeBooking(e)})}
     else{bookLink.style.display='none';document.getElementById('booking-fallback').hidden=false}
     modal.addEventListener('click',e=>{if(e.target===modal)closeBooking()});
     document.addEventListener('keydown',e=>{
@@ -601,6 +604,7 @@
         else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
       }
     });
+    document.querySelectorAll('a[href="#framework"]').forEach(a=>a.addEventListener('click',()=>track('framework_link_click',{button_location:placeOf(a)})));
     const form=document.getElementById('lead-form');
     const error=document.getElementById('form-error');
     const thankYou=document.getElementById('thank-you');
@@ -621,10 +625,12 @@
       fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(r=>{if(!r.ok)throw new Error('status '+r.status)})
         .then(()=>{
+          track('generate_lead',{form_name:CONFIG.formName,lead_type:'framework_request'});
           formView.style.display='none';thankYou.classList.add('active');thankYou.focus();
           document.getElementById('form-card').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
         })
         .catch(()=>{
+          track('lead_form_error',{form_name:CONFIG.formName});
           error.textContent='We could not send your details. Please try again, or email hello@hybrgroup.net.';
           error.style.display='block';
         })
