@@ -974,3 +974,16 @@
     font-size: min(44px, 11.3vw);
   }
 }
+
+/* 10 Dec review: filters removed, the search pill keeps its Figma width (391 at 800, 463 at 1440) */
+@media (min-width: 560px) {
+  html body .wl-controls.wl-controls--search-only {
+    grid-template-columns: minmax(0, 391px) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body .wl-controls.wl-controls--search-only {
+    grid-template-columns: minmax(0, 463px) !important;
+  }
+}

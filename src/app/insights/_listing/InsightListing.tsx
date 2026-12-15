@@ -121,6 +121,9 @@ export function InsightListing({
           </Link>
         </section>
 
+        {/* Figma's second search row (Ntukwasi, 10 Dec: remove the filters, keep the search) */}
+        <ListingControls className="il-controls" />
+
         <section aria-labelledby={`${grid.id}-label`} className="il-recent" id={grid.id}>
           <p className="il-label" id={`${grid.id}-label`}>
             {grid.label}
@@ -162,7 +165,9 @@ export function InsightListing({
 
         <section aria-labelledby={`${variant}-what-title`} className="il-what" id="what-we-do">
           <div className="il-what-image">
-            <img alt="" src={what.image} />
+            <span className="il-what-clip">
+              <img alt="" src={what.image} />
+            </span>
           </div>
           <div className="il-what-copy">
             <p className="il-label">WHAT WE DO</p>
