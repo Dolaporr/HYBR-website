@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Footer, Header } from "../../_components/marketing";
+import { InsightSearch } from "@/components/InsightSearch";
 import { businessModelsWebinar, fromGuessingToKnowingArticle, innovationFellowshipNews, publicPowerWebinar } from "@/content/insights";
 import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "./_parts/icons";
@@ -41,31 +42,13 @@ const webinars: WebinarCard[] = [
 
 function ListingControls() {
   return (
-    <div className="wl-controls" aria-label="Masterclass filters">
-      <button className="wl-control wl-control--search" type="button">
-        <Glyph className="wl-control-icon" name="search" />
-        <span>Search</span>
-      </button>
-      <button className="wl-control wl-control--select" type="button">
-        <span>Sort by</span>
-        <Glyph className="wl-control-icon" name="keyboard_arrow_down" />
-      </button>
-      <button className="wl-control wl-control--select" type="button">
-        <span>Topic</span>
-        <Glyph className="wl-control-icon" name="keyboard_arrow_down" />
-      </button>
-      <button className="wl-control wl-control--select" type="button">
-        <span>Duration</span>
-        <Glyph className="wl-control-icon" name="keyboard_arrow_down" />
-      </button>
-      <button className="wl-control wl-control--filters" type="button">
-        <span className="wl-filters-label">Filters</span>
-        <svg aria-hidden="true" className="wl-filters-icon" fill="none" viewBox="0 0 24 24">
-          <path d="M3 7H21M3 17H21" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-          <circle cx="9" cy="7" fill="#ffffff" r="2.25" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="15" cy="17" fill="#ffffff" r="2.25" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </button>
+    <div className="wl-controls wl-controls--search-only" aria-label="Search masterclasses">
+      <InsightSearch
+        className="wl-control wl-control--search"
+        icon={<Glyph className="wl-control-icon" name="search" />}
+        items=".wl-spotlight, .wl-card, .wl-story"
+        label="Search masterclasses"
+      />
     </div>
   );
 }
