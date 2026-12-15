@@ -944,10 +944,19 @@
 
 /* ---------- Ntukwasi's review, 9 Dec ---------- */
 
-/* Video: the green line drawing behind the player is turned slightly so its top tucks behind the video. */
+/* Video: the green line drawing behind the player is turned slightly so its top tucks behind the video.
+   Desktop turns it about its left edge so it stays flush with the page edge (10 Dec: the first turn, about
+   the bottom, left a white gap on the left). */
 .homepage-live.homepage-live .home-green-inline {
   rotate: 18deg;
   transform-origin: 62% 75%;
+}
+
+@media (min-width: 768px) {
+  .homepage-live.homepage-live .home-green-inline {
+    rotate: 22deg;
+    transform-origin: 0% 20%;
+  }
 }
 
 /* Who We Are: "With HYBR, you get:" starts level with the top of "A Purpose-Led Innovation Agency"
@@ -965,10 +974,42 @@
   }
 }
 
-/* Slimmer picture strips (Meet The Team): 245 -> 200 px. */
+/* Slimmer picture strip (Meet The Team): 245 -> 180 px (Ntukwasi 9 and 10 Dec), with the button inside the
+   picture, 16 px from its bottom and right edges as in Figma (1:11354). The strip's box is as tall as the
+   picture, so the panel and the section are 65 px shorter and the gap above the strip is unchanged. */
 @media (min-width: 768px) {
+  .homepage-live.homepage-live #who-we-are .home-panel .relative.mt-8 {
+    height: 180px !important;
+  }
+
   .homepage-live.homepage-live #who-we-are .home-panel .relative.mt-8 > div:first-child {
-    height: 200px !important;
+    height: 100% !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live #who-we-are .home-panel .relative.mt-8 {
+    bottom: auto !important;
+  }
+
+  .homepage-live.homepage-live #who-we-are .home-panel {
+    height: calc(var(--who-panel-h) - 65px) !important;
+  }
+
+  .homepage-live.homepage-live #who-we-are {
+    height: calc(var(--who-section-h) - 65px) !important;
+  }
+
+  .homepage-live #who-we-are {
+    --who-panel-h: 630px;
+    --who-section-h: 854px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .homepage-live #who-we-are {
+    --who-panel-h: 632px;
+    --who-section-h: 1064px;
   }
 }
 
@@ -1148,9 +1189,50 @@
     line-height: 1.2 !important;
   }
 
-  .homepage-live.homepage-live .home-webinar-speakers,
-  .homepage-live.homepage-live .home-webinar-date {
+  .homepage-live.homepage-live .home-webinar-card p.home-webinar-speakers,
+  .homepage-live.homepage-live .home-webinar-card p.home-webinar-date {
     font-size: 14px !important;
     line-height: 1.35 !important;
   }
 }
+
+/* ---------- Ntukwasi's review, 10 Dec ---------- */
+
+/* Hero ends 56 px under the scrolling logos (it was 116 px). */
+@media (min-width: 768px) {
+  .homepage-live.homepage-live .homepage-hero {
+    height: var(--hero-h) !important;
+    min-height: var(--hero-h) !important;
+  }
+
+  .homepage-live .homepage-hero {
+    --hero-h: 744px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .homepage-live .homepage-hero {
+    --hero-h: 725px;
+  }
+}
+
+/* Less empty space between the contact card and the footer (was 501 px). */
+@media (min-width: 1024px) {
+  .homepage-live.homepage-live .home-contact-section {
+    padding-bottom: 240px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* "Innovation Is Slowed By Guesswork": title and paragraph centred, as in the mobile frame (1:11135/6). */
+  .homepage-live.homepage-live .home-risk-section h2,
+  .homepage-live.homepage-live .home-risk-section h2 + p {
+    text-align: center !important;
+  }
+
+  /* Testimonials: 8 px between the title and the paragraph (Figma), was 16. */
+  .homepage-live.homepage-live .home-testimonials-wrap h2 + p {
+    margin-top: 8px !important;
+  }
+}
+

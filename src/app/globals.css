@@ -22887,8 +22887,20 @@ video.home-video-card {
   object-fit: cover;
   object-position: 50% 20%;
   position: static !important;
-  transform: scale(1.18) !important;
-  transform-origin: 50% 20%;
+  transform: scale(var(--avatar-scale, 1.18)) !important;
+  transform-origin: var(--avatar-origin, 50% 20%);
   width: 100% !important;
 }
 
+
+/* Ntukwasi, 10 Dec (shared testimonial carousel). */
+/* Testimonials: the picture never shrinks when a quote is long (Peter's sat 20 px higher on phones). */
+.home-testimonial-avatar {
+  flex-shrink: 0 !important;
+}
+
+/* Testimonials slide as separate cards: a 32 px gap between the card going out and the one coming in. */
+@keyframes hybr-slide-in-right { from { translate: calc(100% + 32px) 0; } to { translate: 0 0; } }
+@keyframes hybr-slide-in-left { from { translate: calc(-100% - 32px) 0; } to { translate: 0 0; } }
+@keyframes hybr-slide-out-left { from { translate: 0 0; } to { translate: calc(-100% - 32px) 0; } }
+@keyframes hybr-slide-out-right { from { translate: 0 0; } to { translate: calc(100% + 32px) 0; } }
