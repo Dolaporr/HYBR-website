@@ -1436,3 +1436,200 @@
     margin-bottom: 325px;
   }
 }
+
+/* ---------- 10 Dec review: images beside a paragraph share the homepage teardrop ----------
+   Half-height corners, one square corner, and the long corner at min(height, half the width),
+   Figma's rule for its 1000 px corners. The box is a size container so the photo reads its width. */
+.teardrop {
+  --h: 118px;
+  border-radius: 0;
+  container-type: inline-size;
+  height: var(--h);
+  position: relative;
+}
+
+.teardrop > span {
+  background-color: #000000;
+  background-position: center;
+  background-size: cover;
+  border-radius: calc(var(--h) / 2) 0 min(var(--h), 50cqw) calc(var(--h) / 2);
+  inset: 0;
+  position: absolute;
+}
+
+@media (min-width: 560px) {
+  .teardrop {
+    --h: 248px;
+    border-radius: 0;
+  }
+
+  /* Working at HYBR: the photo sits left of the copy, so the round end faces right */
+  .workingImage > span {
+    border-radius: 0 calc(var(--h) / 2) calc(var(--h) / 2) min(var(--h), 50cqw);
+  }
+}
+
+/* from 1024: 24 px in from the screen edge (as the homepage), 40 px before the copy, at most 667 x 336 */
+@media (min-width: 1024px) {
+  .page {
+    --copy-w: min(588px, calc(100% - 399px));
+    --img-w: min(667px, calc((100 * var(--vw) + 100%) / 2 - var(--copy-w) - 64px));
+  }
+
+  .teardrop {
+    --h: 336px;
+    border-radius: 0;
+    height: var(--h);
+    position: absolute;
+    top: calc(50% - var(--h) / 2);
+    width: var(--img-w);
+  }
+
+  .workingImage {
+    left: calc((100% - 100 * var(--vw)) / 2 + 24px);
+    right: auto;
+  }
+
+  .fellowshipImage {
+    left: auto;
+    right: calc((100% - 100 * var(--vw)) / 2 + 24px);
+  }
+
+  .workingCopy,
+  .fellowshipCopy {
+    max-width: none;
+    width: var(--copy-w);
+  }
+
+  .fellowship {
+    min-height: var(--h, 336px);
+  }
+}
+
+@media (min-width: 1360px) {
+  .page {
+    --copy-w: 588px;
+  }
+
+  .fellowship {
+    min-height: 336px;
+  }
+}
+
+/* 10 Dec review: the culture tile is a still, dimmed team photo (no play button) */
+.culture::after {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* 10 Dec review: team testimonials look like the homepage ones: plain black card (no photo), the
+   homepage card outline from 560 up (172 / 344 / 0 / 172), the same 3 px rings and the same dots.
+   On phones the quote starts further left and runs wider than the homepage's 230 px column. */
+.tCard {
+  background: #000000;
+  border: 0;
+  min-height: 520px;
+  padding: 56px 24px;
+}
+
+.tCopy {
+  max-width: none;
+}
+
+.tCopy > p {
+  font-weight: 400;
+}
+
+.tCopy > div span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.dots {
+  gap: 8px;
+}
+
+.dots span {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.dots .dotActive {
+  background: #b9db75;
+}
+
+@media (min-width: 560px) {
+  .tCard {
+    border-radius: 172px 344px 0 172px;
+    min-height: 344px;
+    padding: 78px 56px;
+  }
+
+  /* the quote stays clear of the 344 px curve at the top right */
+  .tCopy > p {
+    max-width: 236px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tCopy > p {
+    max-width: min(533px, calc(100% - 140px));
+  }
+}
+
+@media (min-width: 1360px) {
+  .avatar {
+    height: 190px;
+    width: 190px;
+  }
+
+  .avatar img {
+    left: 25px;
+    top: 49px;
+  }
+
+  .tCopy > p {
+    max-width: 640px;
+  }
+}
+
+/* 10 Dec review: benefits get wider text boxes and more room between them */
+.benefitGrid {
+  gap: 56px 24px;
+}
+
+.benefit {
+  max-width: 300px;
+  width: 100%;
+}
+
+@media (min-width: 560px) {
+  .benefitGrid {
+    gap: 56px 40px;
+    max-width: 640px;
+  }
+
+  .benefit {
+    width: 186px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .benefitGrid {
+    gap: 64px 48px;
+    max-width: 1040px;
+  }
+
+  .benefit {
+    width: 220px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .benefitGrid {
+    gap: 64px 72px;
+    max-width: 1176px;
+  }
+
+  .benefit {
+    max-width: none;
+    width: 240px;
+  }
+}

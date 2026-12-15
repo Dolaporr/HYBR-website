@@ -165,11 +165,9 @@ export default function CareersPage() {
       </div>
 
       <section aria-labelledby="careers-working-title" className={`${styles.wrap} ${styles.working}`} id="working">
-        <div
-          aria-hidden="true"
-          className={styles.workingImage}
-          style={{ backgroundImage: `url(${figmaAssets.careersWorking})` }}
-        />
+        <div aria-hidden="true" className={`${styles.teardrop} ${styles.workingImage}`}>
+          <span style={{ backgroundImage: `url(${figmaAssets.careersWorking})` }} />
+        </div>
         <div className={styles.workingCopy}>
           <h2 className={styles.h2} id="careers-working-title">Working at HYBR</h2>
           <p className={styles.body}>
@@ -198,9 +196,6 @@ export default function CareersPage() {
             className={styles.culture}
             style={{ backgroundImage: `url(${figmaAssets.figmaBusinessPartners})` }}
           >
-            <svg className={styles.play} viewBox="0 0 32 32">
-              <path d="M0 0L32 16L0 32Z" fill="#ffffff" />
-            </svg>
             <img alt="" src={figmaAssets.logoWhite} />
           </div>
         </div>
@@ -216,11 +211,6 @@ export default function CareersPage() {
         />
         <div className={styles.carousel}>
           <div aria-label="Team testimonial" className={styles.tCard} role="group">
-            <span
-              aria-hidden="true"
-              className={styles.tBg}
-              style={{ backgroundImage: `url(${figmaAssets.figmaBuilding})` }}
-            />
             <div className={styles.tInner}>
               <div className={styles.avatar}>
                 <span />
@@ -228,9 +218,8 @@ export default function CareersPage() {
               </div>
               <div className={styles.tCopy}>
                 <p>
-                  &ldquo;I really appreciate HYBR&rsquo;s work culture. It&rsquo;s so different from
-                  everywhere else I&rsquo;ve worked. It&rsquo;s open, supportive, non-toxic and
-                  friendly, and you feel that people genuinely care about you.&rdquo;
+                  &ldquo;I really appreciate HYBR&rsquo;s work culture. It&rsquo;s open, supportive,
+                  non-toxic, and friendly, and you feel that people genuinely care about you.&rdquo;
                 </p>
                 <div>
                   <strong>Ntukwasi A.</strong>
@@ -277,11 +266,9 @@ export default function CareersPage() {
       </section>
 
       <section aria-labelledby="careers-fellowship-title" className={`${styles.wrap} ${styles.fellowship}`} id="fellowship">
-        <div
-          aria-hidden="true"
-          className={styles.fellowshipImage}
-          style={{ backgroundImage: `url(${figmaAssets.careersFellowship})` }}
-        />
+        <div aria-hidden="true" className={`${styles.teardrop} ${styles.fellowshipImage}`}>
+          <span style={{ backgroundImage: `url(${figmaAssets.careersFellowship})` }} />
+        </div>
         <div className={styles.fellowshipCopy}>
           <SectionHead
             body="Our Innovation Fellowship Program connects ambitious talent with live projects, expert guidance, and a dynamic learning environment designed to shape thinkers who solve problems, create impact, and drive meaningful transformation."
