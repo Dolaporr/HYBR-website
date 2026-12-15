@@ -1633,3 +1633,10 @@
     width: 240px;
   }
 }
+
+/* Ntukwasi, 10 Dec (01:19:21): a clicked newsletter field is solid green, no white left around it */
+.newsletterForm input:not([type="hidden"]):focus,
+.newsletterForm input:not([type="hidden"]):focus-visible {
+  border-color: #8dc540;
+  box-shadow: none;
+}

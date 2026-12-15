@@ -23165,3 +23165,85 @@ html body .home-card-action a[class]:is(:hover, :focus-visible) {
     row-gap: 6px !important;
   }
 }
+
+/* ---------- 15 Dec: content bar as Ntukwasi's sample (Figma "Developer Docs - HYBR 2.2", 500:8392) ----------
+   Every page's content drawer (not the Our Team tier drawer): a plain black bar, no photo; from 560 up it
+   is 154 px tall and as wide as its links (97 px in, 108 px out), the links right-
+   aligned, filled row by row in two columns as the sample (Founder | History, Purpose | Missions, ...),
+   16 / 20 px Montserrat Medium, 8 px between rows and 32 px between columns; "CONTENT" reads
+   upward, 32 px from the round end. Closed, only the round end shows (layout.tsx, closedPeek). */
+html body .site-content-drop.site-content-drop:not(.team-tier-drop) {
+  background: #000000 !important;
+  background-image: none !important;
+}
+
+html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :first-child:is(img, span) {
+  display: none !important;
+}
+
+@media (min-width: 560px) {
+  html body .site-content-drop.site-content-drop:not(.team-tier-drop) {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    height: 154px !important;
+    min-height: 0 !important;
+    padding: 0 108px 0 97px !important;
+    width: max-content !important;
+  }
+
+  html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :nth-child(2) {
+    color: #ffffff !important;
+    font-family: var(--font-raleway), Raleway, Arial, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    left: 32px !important;
+    letter-spacing: 0 !important;
+    line-height: 19px !important;
+    margin: 0 !important;
+    position: absolute !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) rotate(180deg) !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    height: auto !important;
+    writing-mode: vertical-rl !important;
+  }
+
+  html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :nth-child(3) {
+    align-content: center !important;
+    column-gap: 32px !important;
+    display: grid !important;
+    grid-auto-flow: row !important;
+    grid-auto-rows: 20px !important;
+    grid-template-columns: repeat(2, max-content) !important;
+    grid-template-rows: none !important;
+    height: auto !important;
+    inset: auto !important;
+    justify-items: end !important;
+    margin: 0 !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    padding: 0 !important;
+    position: static !important;
+    row-gap: 8px !important;
+    transform: none !important;
+    width: auto !important;
+  }
+
+  html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :nth-child(3) > * {
+    color: #ffffff !important;
+    font-family: var(--font-montserrat), Montserrat, Arial, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    text-align: right !important;
+    transform: none !important;
+    white-space: nowrap !important;
+  }
+}

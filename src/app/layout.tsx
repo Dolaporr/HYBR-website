@@ -65,6 +65,9 @@ export default function RootLayout({
   const closedPeek = (drop) => {
     const own = parseFloat(getComputedStyle(drop).getPropertyValue("--content-drop-peek"));
     if (Number.isFinite(own)) return own;
+    // Ntukwasi's content-bar sample (15 Dec, Figma 500:8392): closed, only the round end shows,
+    // a half circle as wide as half the drawer's height (77 of a 154 px drawer)
+    if (!drop.classList.contains("team-tier-drop")) return drop.offsetHeight / 2;
     const w = window.innerWidth;
     if (w < 560) return 58;
     if (w < 1024) return 70;
@@ -104,9 +107,9 @@ export default function RootLayout({
       // phones: the open drawer floats 16 px off the screen edge (Figma 233:8607; Ntukwasi, 10 Dec)
       const openGap = isMobile ? 16 : 0;
       const openX = (viewportRight - openGap - rect.right) / zoom;
-      // Desktop drawers keep the closed position their own page styles give (Figma per page); phones and
-      // the Insights family use the shared tab peek, as before.
-      const usePeek = isMobile || /(insights|webinars|articles|news)-content-drop/.test(drop.className);
+      // Every content drawer closes to its round end (15 Dec sample); the Our Team tier drawer keeps the
+      // closed position its page styles give.
+      const usePeek = isMobile || !drop.classList.contains("team-tier-drop");
       const closedX = usePeek
         ? (viewportRight + rect.width - closedPeek(drop) * zoom - rect.right) / zoom
         : 0;
