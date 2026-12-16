@@ -1,10 +1,13 @@
 /**
- * Google Analytics 4. The Measurement ID comes from the NEXT_PUBLIC_GA_ID environment variable
- * (Netlify > Site configuration > Environment variables), for example G-ABC123XYZ9. When it is
- * missing or not a GA4 ID, no Google script is loaded anywhere on the site.
+ * Google Analytics 4. HYBR's property (sales@hybrgroup.net, stream "hybrgroup.net") has the
+ * Measurement ID G-K4HN0N66MD; a Measurement ID is public (it ships in every page), so it lives here.
+ * NEXT_PUBLIC_GA_ID (Netlify > Site configuration > Environment variables) overrides it, and setting
+ * that variable to "off" turns analytics off. Anything that is not a GA4 ID loads no Google script.
  */
+const HYBR_GA_ID = "G-K4HN0N66MD";
+
 export const GA_ID = (() => {
-  const id = (process.env.NEXT_PUBLIC_GA_ID ?? "").trim();
+  const id = (process.env.NEXT_PUBLIC_GA_ID ?? HYBR_GA_ID).trim();
   return /^G-[A-Z0-9]{4,20}$/.test(id) ? id : "";
 })();
 
