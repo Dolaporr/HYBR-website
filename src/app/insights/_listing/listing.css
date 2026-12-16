@@ -1266,3 +1266,76 @@
     max-width: calc(100% - 80px);
   }
 }
+
+/* 10 Dec review: the second search row keeps only the search pill, at its Figma width
+   (391 of 640 at 800, 463 of 1200 at 1440) */
+@media (min-width: 560px) {
+  html body .hlc.il-controls.hlc--search-only {
+    grid-template-columns: minmax(0, 391px) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body .hlc.il-controls.hlc--search-only {
+    grid-template-columns: minmax(0, 463px) !important;
+  }
+}
+
+/* 10 Dec review: the What We Do image beside the paragraph is the homepage teardrop, like every other
+   image beside text: half-height corners, the corner at the screen edge square, the long corner
+   min(height, half the width). From 1024 it sits 24 px in from the screen edge and stops 40 px
+   before the copy (667 x 336 at 1440, as the homepage). The box is a size container for the corner. */
+.il-what-image {
+  --h: 118px;
+  background: transparent;
+  border-radius: 0;
+  container-type: inline-size;
+  overflow: visible;
+}
+
+.il-what-clip {
+  background: #000000;
+  border-radius: 0 calc(var(--h) / 2) calc(var(--h) / 2) min(var(--h), 50cqw);
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.il-what-clip img {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+@media (min-width: 560px) {
+  .il-what-image {
+    --h: 248px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .il-what {
+    --what-copy-w: min(588px, calc(100% - 399px));
+  }
+
+  .il-what-copy {
+    width: var(--what-copy-w);
+  }
+
+  .il-what-image {
+    --h: 336px;
+    height: var(--h);
+    left: calc((100% - 100 * var(--vw)) / 2 + 24px);
+    right: auto;
+    top: calc(50% - var(--h) / 2);
+    width: min(667px, calc((100 * var(--vw) + 100%) / 2 - var(--what-copy-w) - 64px));
+  }
+}
+
+@media (min-width: 1360px) {
+  .il-what {
+    --what-copy-w: 588px;
+  }
+}

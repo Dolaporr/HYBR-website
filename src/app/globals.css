@@ -23247,3 +23247,22 @@ html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :first-chi
     white-space: nowrap !important;
   }
 }
+
+/* 10 Dec review, tablets too: the homepage's reduced card text on every Insights card from 560 to 1023,
+   so long real titles keep the cards at their Figma size (e.g. the 640 x 386 News spotlight at 800) */
+@media (min-width: 560px) and (max-width: 1023px) {
+  html body :is(.ih-webinar-kind, .ih-story-kind, .hic-kind, .il-webinar-kind, .wl-kind, .wl-story-kind) {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+
+  html body :is(.ih-webinar-title, .ih-story-title, .hic-title, .il-spotlight-title, .il-webinar-title, .wl-title, .wl-story-title) {
+    font-size: 24px !important;
+    line-height: 28.8px !important;
+  }
+
+  html body :is(.ih-webinar-meta, .ih-story-body, .hic-body, .il-webinar-meta, .wl-meta, .wl-story-text, .il-spotlight-summary) {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+}
