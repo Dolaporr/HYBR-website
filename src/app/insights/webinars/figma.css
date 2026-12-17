@@ -987,3 +987,15 @@
     grid-template-columns: minmax(0, 463px) !important;
   }
 }
+
+/* 17 Dec review (Ntukwasi): Recent Masterclasses shows three cards in one row, and "View All Masterclasses"
+   sits closer to them so it is seen without much scrolling */
+@media (min-width: 1024px) {
+  .wl-page .wl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wl-page .wl-view-all {
+    margin-top: 64px;
+  }
+}

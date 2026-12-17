@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { Footer, Header } from "../../_components/marketing";
 import { InsightSearch } from "@/components/InsightSearch";
-import { businessModelsWebinar, fromGuessingToKnowingArticle, innovationFellowshipNews, publicPowerWebinar } from "@/content/insights";
+import {
+  businessModelsWebinar,
+  fromGuessingToKnowingArticle,
+  innovationFellowshipNews,
+  publicPowerWebinar,
+  systemsMindsetWebinar,
+} from "@/content/insights";
 import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "./_parts/icons";
 import "./figma.css";
@@ -14,8 +20,8 @@ type WebinarCard = {
   id: string;
   image: string;
   speakers: string;
-  date: string;
-  duration: string;
+  date?: string;
+  duration?: string;
   title: string;
 };
 
@@ -37,6 +43,15 @@ const webinars: WebinarCard[] = [
     date: businessModelsWebinar.date,
     duration: businessModelsWebinar.duration,
     title: businessModelsWebinar.title,
+  },
+  /* 17 Dec (Ntukwasi): Recent Masterclasses shows three cards. The Systems Mindset is the masterclass the
+     homepage features; its date and running time are not in the content yet, so they are left out. */
+  {
+    href: "/insights/webinars/specific-webinar",
+    id: "systems-mindset",
+    image: "/home/webinar.png",
+    speakers: "Adeyinka Aderombi & Soromfe Uzomah",
+    title: systemsMindsetWebinar.title,
   },
 ];
 
@@ -92,12 +107,12 @@ function WebinarListingCard({ card }: { card: WebinarCard }) {
         <span className="wl-shade" />
         <span className="wl-kind">MASTERCLASS</span>
         <PlayMark className="wl-play wl-play--small" />
-        <span className="wl-time">{card.duration}</span>
+        {card.duration ? <span className="wl-time">{card.duration}</span> : null}
       </span>
       <span className="wl-card-copy">
         <span className="wl-title">{card.title}</span>
         <span className="wl-meta">{card.speakers}</span>
-        <span className="wl-meta">{card.date}</span>
+        {card.date ? <span className="wl-meta">{card.date}</span> : null}
       </span>
     </Link>
   );
