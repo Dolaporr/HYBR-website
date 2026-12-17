@@ -105,7 +105,9 @@ export default function RootLayout({
       drop.style.setProperty("left", "auto", "important");
       // rects are in screen pixels; the transform is applied inside the zoomed page (fitScript)
       // phones: the open drawer floats 16 px off the screen edge (Figma 233:8607; Ntukwasi, 10 Dec)
-      const openGap = isMobile ? 16 : 0;
+      // 17 Dec (Ntukwasi): open, the bar stops short of the screen edge so its tip shows (24 px, the site's
+      // image inset), on every page; phones keep 16 px
+      const openGap = isMobile ? 16 : 24;
       const openX = (viewportRight - openGap - rect.right) / zoom;
       // Every content drawer closes to its round end (15 Dec sample); the Our Team tier drawer keeps the
       // closed position its page styles give.

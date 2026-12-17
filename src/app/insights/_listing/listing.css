@@ -1339,3 +1339,16 @@
     --what-copy-w: 588px;
   }
 }
+
+/* 17 Dec review (Ntukwasi): on desktop the page already has the full-width search under the title, so the
+   second search row is removed (it came back in #31); the recent cards start where that row started.
+   Tablets and phones keep their single search. */
+@media (min-width: 1360px) {
+  html body .il .hlc.il-controls {
+    display: none !important;
+  }
+
+  .il-recent {
+    margin-top: 177px;
+  }
+}

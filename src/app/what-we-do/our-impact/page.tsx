@@ -65,7 +65,7 @@ function Metric({
       </span>
       <p className={styles.metricBody}>{body}</p>
       {button ? (
-        <ImpactButton className={styles.metricButton} href="/what-we-do/our-work">
+        <ImpactButton className={`hybr-green-pill ${styles.metricButton}`} href="/what-we-do/our-work">
           {button}
         </ImpactButton>
       ) : null}
@@ -75,7 +75,7 @@ function Metric({
 
 function CaseStudyCard({ caseStudy, className }: { caseStudy: CaseStudyListing; className: string }) {
   return (
-    <article className={`${styles.card} ${className}`}>
+    <article className={`hybr-zoom-card ${styles.card} ${className}`}>
       <span
         aria-hidden="true"
         className={styles.cardImage}
@@ -93,7 +93,7 @@ function CaseStudyCard({ caseStudy, className }: { caseStudy: CaseStudyListing; 
         ) : (
           <p className={styles.cardCompany}>{caseStudy.company}</p>
         )}
-        <ImpactButton className={styles.read} href={caseStudy.href}>
+        <ImpactButton className={`hybr-read-pill ${styles.read}`} href={caseStudy.href}>
           Read More
         </ImpactButton>
       </div>
@@ -113,7 +113,9 @@ export default function OurImpactPage() {
       </section>
 
       <section aria-labelledby="impact-intro-title" className={styles.intro} id="impact">
-        <span aria-hidden="true" className={styles.introImage} style={{ backgroundImage: `url(${figmaAssets.impactHybrImpact})` }} />
+        <div aria-hidden="true" className={styles.introImage}>
+          <span style={{ backgroundImage: `url(${figmaAssets.impactHybrImpact})` }} />
+        </div>
         <div className={`${styles.wrap} ${styles.introCopyWrap}`}>
           <div className={styles.introCopy}>
             <h2 id="impact-intro-title">HYBR&rsquo;s Impact</h2>
@@ -184,7 +186,7 @@ export default function OurImpactPage() {
           <CaseStudyCard caseStudy={absaDiscoveryCaseStudy} className={styles.workCard} />
           <CaseStudyCard caseStudy={alitheiaCaseStudy} className={styles.workCard} />
         </div>
-        <ImpactButton className={styles.allButton} href="/what-we-do/our-work">
+        <ImpactButton className={`hybr-green-pill ${styles.allButton}`} href="/what-we-do/our-work">
           All Case Studies
         </ImpactButton>
       </section>
