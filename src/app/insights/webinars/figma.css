@@ -999,3 +999,11 @@
     margin-top: 64px;
   }
 }
+
+/* 17 Dec (Ntukwasi, confirmed by Fawaz): the Masterclasses page has no search. On phones the search sat
+   between the heading and Spotlight; Spotlight keeps that 96 px gap below the heading. */
+@media (max-width: 559px) {
+  .wl-page .wl-spotlight-block {
+    margin-top: 96px;
+  }
+}

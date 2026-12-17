@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Footer, Header } from "../../_components/marketing";
-import { InsightSearch } from "@/components/InsightSearch";
 import {
   businessModelsWebinar,
   fromGuessingToKnowingArticle,
@@ -54,19 +53,6 @@ const webinars: WebinarCard[] = [
     title: systemsMindsetWebinar.title,
   },
 ];
-
-function ListingControls() {
-  return (
-    <div className="wl-controls wl-controls--search-only" aria-label="Search masterclasses">
-      <InsightSearch
-        className="wl-control wl-control--search"
-        icon={<Glyph className="wl-control-icon" name="search" />}
-        items=".wl-spotlight, .wl-card, .wl-story"
-        label="Search masterclasses"
-      />
-    </div>
-  );
-}
 
 function ContentDrop() {
   return (
@@ -158,8 +144,6 @@ export default function WebinarsPage() {
             <h1 id="webinars-title">Masterclasses</h1>
             <p>Learn how leaders are navigating today&rsquo;s toughest challenges.</p>
           </header>
-
-          <ListingControls />
 
           <section className="wl-spotlight-block" id="spotlight" aria-labelledby="wl-spotlight-title">
             <p className="wl-label" id="wl-spotlight-title">
