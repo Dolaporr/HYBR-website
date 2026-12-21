@@ -1236,3 +1236,24 @@
   }
 }
 
+
+/* 21 Dec (Fawaz): on phones the green line drawing looked cut off: turned about its middle, the drawing's own
+   straight cut edge came into view as short lines stopping in mid-air. It now turns about its left edge, as on
+   desktop, so that edge stays off-screen and the lines run out past the side of the page. Same angle and place. */
+@media (max-width: 767px) {
+  .homepage-live.homepage-live .home-green-inline {
+    transform-origin: 0% 20%;
+  }
+}
+
+/* Let's Talk reuses this section without the "Book A Strategy Call" button, so the dots become the wrap's last
+   child and picked up the button's spacing rules. Keep the homepage's dot spacing there. */
+html body .homepage-live.homepage-live.contact-home-testimonials .home-testimonials-wrap > .home-testimonial-dots {
+  margin-top: 20px !important;
+}
+
+@media (max-width: 559px) {
+  html body .homepage-live.homepage-live.contact-home-testimonials .home-testimonials-wrap > .home-testimonial-dots {
+    margin-top: 40px !important;
+  }
+}
