@@ -1129,3 +1129,33 @@
     margin-bottom: 40px;
   }
 }
+
+/* 21 Dec (Fawaz): the intro image now has the same size as the homepage / Who We Are teardrop photos
+   (667 x 336 at 1440, 508 at 1280, 370 at 1024), and the text beside it starts 40 px after it, as on Who We Are.
+   The text keeps its right edge, so it is trimmed to fit (588 px at 1440 and 1280, 550 at 1024).
+   100cqw is the full section width; 100% inside .introCopy is the centred content column. */
+@media (min-width: 1024px) {
+  .intro {
+    container-type: inline-size;
+  }
+
+  .introImage {
+    width: calc(53.9cqw - 182px);
+  }
+
+  .introCopy {
+    margin-left: auto;
+    max-width: 588px;
+    width: calc(100% - (24px + (53.9cqw - 182px) + 40px - (100cqw - 100%) / 2));
+  }
+}
+
+@media (min-width: 1360px) {
+  .introImage {
+    width: 667px;
+  }
+
+  .introCopy {
+    width: calc(100% - (731px - (100cqw - 100%) / 2));
+  }
+}
