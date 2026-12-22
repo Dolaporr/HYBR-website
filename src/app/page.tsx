@@ -7,7 +7,7 @@ import { MaterialIcon } from "@/components/MaterialIcon";
 import { HomeVideo } from "@/components/HomeVideo";
 import "./home-figma.css";
 import { HomeLeadForm } from "@/components/LeadCaptureForms";
-import { innovationSweetSpotArticle, spctaNewsFeature } from "@/content/insights";
+import { innovationSweetSpotArticle, spctaNewsFeature, systemsMindsetWebinar } from "@/content/insights";
 
 const assets = {
   hero: figmaAssets.heroHome,
@@ -53,8 +53,8 @@ const trustedPartners: ReadonlyArray<{
   { label: "Columbia University", src: "/logos/columbia-university.svg", width: 125, height: 19 },
 ];
 const homeWebinar = {
-  duration: "01:40:35",
-  url: "/insights/webinars/specific-webinar",
+  duration: systemsMindsetWebinar.duration,
+  url: systemsMindsetWebinar.href,
 };
 
 const rotatingWords = ["ideas", "products", "services", "markets", "teams"];

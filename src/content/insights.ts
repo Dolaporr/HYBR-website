@@ -210,7 +210,14 @@ export const systemsMindsetWebinar = {
   title: "The Systems Mindset: A Smarter Way To Solve Complex Problems",
   speakerOne: "Adeyinka Aderombi, Chief Information Officer, Rex Insurance",
   speakerTwo: "Soromfe Uzomah, Principal Program Manager, Microsoft",
-  href: "/insights/webinars",
+  speakers: "Adeyinka Aderombi & Soromfe Uzomah",
+  date: "April 2025",
+  duration: "1:06:05",
+  href: "/insights/webinars/specific-webinar?masterclass=systems-mindset",
+  watchUrl: "https://www.youtube.com/watch?v=jEJqt1T-G50",
+  recapUrl: "https://www.linkedin.com/pulse/systems-mindset-smarter-way-solve-complex-challenges-hybr-sgboe",
+  summary: "Explore how systems thinking helps leaders identify root causes, understand feedback loops and find effective interventions for complex problems.",
+  topics: ["Systems Thinking", "Innovation", "Problem Solving"],
 };
 
 export const publicPowerWebinar = {

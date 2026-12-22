@@ -43,13 +43,13 @@ const webinars: WebinarCard[] = [
     duration: businessModelsWebinar.duration,
     title: businessModelsWebinar.title,
   },
-  /* 17 Dec (Ntukwasi): Recent Masterclasses shows three cards. The Systems Mindset is the masterclass the
-     homepage features; its date and running time are not in the content yet, so they are left out. */
   {
-    href: "/insights/webinars/specific-webinar",
+    href: systemsMindsetWebinar.href,
     id: "systems-mindset",
     image: "/home/webinar.png",
-    speakers: "Adeyinka Aderombi & Soromfe Uzomah",
+    speakers: systemsMindsetWebinar.speakers,
+    date: systemsMindsetWebinar.date,
+    duration: systemsMindsetWebinar.duration,
     title: systemsMindsetWebinar.title,
   },
 ];

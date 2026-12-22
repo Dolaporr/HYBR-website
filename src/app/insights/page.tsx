@@ -178,7 +178,7 @@ export default function InsightsPage() {
           </p>
           <WebinarCard
             className="ih-spotlight-main"
-            duration="01:40:35"
+            duration={systemsMindsetWebinar.duration}
             feature
             href={systemsMindsetWebinar.href}
             imageSrc={figmaAssets.figmaBusinessPartners}
