@@ -606,6 +606,7 @@
     });
     document.querySelectorAll('a[href="#framework"]').forEach(a=>a.addEventListener('click',()=>track('framework_link_click',{button_location:placeOf(a)})));
     const form=document.getElementById('lead-form');
+    const formShownAt=Date.now(); // read by the server guard (fill time check)
     const error=document.getElementById('form-error');
     const thankYou=document.getElementById('thank-you');
     const formView=document.getElementById('form-view');
@@ -618,6 +619,7 @@
       const submit=form.querySelector('.form-submit');
       const fd=new FormData(form);
       const payload={};fd.forEach((v,k)=>{payload[k]=v});
+      payload.form_started_at=String(formShownAt);
       payload.lead_type='Growth Opportunity Sprint framework request';
       payload.subject='New Growth Opportunity Sprint lead';
       payload.page='/GOS_sme';

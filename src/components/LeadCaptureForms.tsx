@@ -1,11 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const alphaAccessWebhook = "https://hybrgroup.app.n8n.cloud/webhook/hybr-alpha-access";
-const innovationGuideWebhook = "https://hybrgroup.app.n8n.cloud/webhook/hybr-innovation-guide";
+// These two forms post to this site's own API routes, which check the submission (honeypot, fill time,
+// validation, rate limits) before passing it to n8n. They used to post straight to public n8n webhooks.
+const alphaAccessEndpoint = "/api/alpha-access";
+const innovationGuideEndpoint = "/api/innovation-guide";
 const innovationGuideDownload = "/resources/hybr-3d-innovation-flywheel.pdf";
 
 async function submitLead(form: HTMLFormElement, formName: string, extra: Record<string, string>) {
@@ -23,23 +25,35 @@ async function submitLead(form: HTMLFormElement, formName: string, extra: Record
 }
 
 async function submitAlphaAccessLead(form: HTMLFormElement) {
-  const data = new FormData(form);
-  data.set("form-name", "hybr-alpha-access");
-  data.set("form_name", "hybr-alpha-access");
-  data.set("lead_type", "ALPHA access request");
-  data.set("product", "ALPHA");
-  data.set("subject", "New HYBR ALPHA access request");
-
   const parameters = new URLSearchParams();
-  data.forEach((value, key) => parameters.append(key, String(value)));
+  new FormData(form).forEach((value, key) => parameters.append(key, String(value)));
 
-  const response = await fetch(alphaAccessWebhook, {
+  const response = await fetch(alphaAccessEndpoint, {
     body: parameters.toString(),
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     method: "POST",
   });
 
-  if (!response.ok) throw new Error(`Alpha Access webhook failed with ${response.status}`);
+  if (!response.ok) throw new Error(`Alpha Access submission failed with ${response.status}`);
+}
+
+/** Hidden fields read by the server guard: a honeypot people never see, and when the form was shown. */
+function GuardFields() {
+  const started = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (started.current) started.current.value = String(Date.now());
+  }, []);
+  return (
+    <>
+      <input name="form_started_at" ref={started} type="hidden" defaultValue="" />
+      <p aria-hidden="true" style={{ height: 0, left: "-10000px", overflow: "hidden", position: "absolute", width: 0 }}>
+        <label>
+          Leave this field empty
+          <input autoComplete="off" name="bot-field" tabIndex={-1} type="text" />
+        </label>
+      </p>
+    </>
+  );
 }
 
 function downloadInnovationGuide() {
@@ -100,6 +114,7 @@ export function AlphaAccessForm() {
   }
   return <form className="what-product-actions" onSubmit={handleSubmit}>
     <input name="form-name" type="hidden" value="hybr-alpha-access" />
+    <GuardFields />
     <input aria-label="Company" autoComplete="organization" name="company" placeholder="Insert Your Company" type="text" />
     <input aria-label="ALPHA email access" name="email" placeholder="Insert Your Email" required type="email" />
     <button className="what-button is-lime" disabled={status === "sending"} type="submit">{status === "sending" ? "Opening…" : "Access ALPHA"}</button>
@@ -114,18 +129,17 @@ export function InnovationGuideDownloadForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    data.set("form_name", "hybr-innovation-guide");
     const parameters = new URLSearchParams();
     data.forEach((value, key) => parameters.append(key, String(value)));
 
     setStatus("sending");
     try {
-      const response = await fetch(innovationGuideWebhook, {
+      const response = await fetch(innovationGuideEndpoint, {
         body: parameters.toString(),
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         method: "POST",
       });
-      if (!response.ok) throw new Error(`Innovation Guide webhook failed with ${response.status}`);
+      if (!response.ok) throw new Error(`Innovation Guide submission failed with ${response.status}`);
 
       form.reset();
       setStatus("success");
@@ -137,6 +151,7 @@ export function InnovationGuideDownloadForm() {
   }
 
   return <form className="provisional-form" onSubmit={handleSubmit}>
+    <GuardFields />
     <input className="field" name="name" placeholder="Insert Your Name" />
     <input className="field" name="email" placeholder="Insert Your Email" required type="email" />
     <button disabled={status === "sending"} type="submit">{status === "sending" ? "Sending…" : "Download"}</button>
