@@ -291,7 +291,7 @@ function ReportSections({ sections }: { sections: ReportSection[] }) {
 
 function RelatedCard({ item }: { item: CaseStudyListing }) {
   return (
-    <article className={styles.relatedCard}>
+    <article className={`hybr-zoom-card ${styles.relatedCard}`}>
       <span
         aria-hidden="true"
         className={styles.relatedImage}
@@ -304,7 +304,7 @@ function RelatedCard({ item }: { item: CaseStudyListing }) {
       <p className={styles.relatedBodyShort}>{item.shortBody}</p>
       <div className={styles.relatedFooter}>
         <p className={styles.relatedCompany}>{item.company}</p>
-        <Link className={styles.readMore} href={item.href}>
+        <Link className={`hybr-read-pill ${styles.readMore}`} href={item.href}>
           Read More
         </Link>
       </div>
@@ -326,7 +326,7 @@ function RelatedWork({ items }: { items: CaseStudyListing[] }) {
         ))}
       </div>
       <div className={styles.centerRow}>
-        <Link className={`${styles.button} ${styles.viewAll}`} href="/what-we-do/our-work">
+        <Link className={`hybr-green-pill ${styles.button} ${styles.viewAll}`} href="/what-we-do/our-work">
           View All Case Studies
         </Link>
       </div>
@@ -345,7 +345,7 @@ function ServicesCta() {
           <p className={styles.eyebrow}>OUR SERVICES</p>
           <h2 id="services-title">Curious how we do it? Explore our services.</h2>
           <p className={styles.introText}>Discover how our services support ideas from start to finish.</p>
-          <Link className={`${styles.button} ${styles.servicesButton}`} href="/what-we-do/services">
+          <Link className={`hybr-green-pill ${styles.button} ${styles.servicesButton}`} href="/what-we-do/services">
             Our Services
           </Link>
         </div>

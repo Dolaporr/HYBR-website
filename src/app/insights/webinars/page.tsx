@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { Footer, Header } from "../../_components/marketing";
-import { InsightSearch } from "@/components/InsightSearch";
-import { businessModelsWebinar, fromGuessingToKnowingArticle, innovationFellowshipNews, publicPowerWebinar } from "@/content/insights";
+import {
+  businessModelsWebinar,
+  fromGuessingToKnowingArticle,
+  innovationFellowshipNews,
+  publicPowerWebinar,
+  systemsMindsetWebinar,
+} from "@/content/insights";
 import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "./_parts/icons";
 import "./figma.css";
@@ -14,8 +19,8 @@ type WebinarCard = {
   id: string;
   image: string;
   speakers: string;
-  date: string;
-  duration: string;
+  date?: string;
+  duration?: string;
   title: string;
 };
 
@@ -38,20 +43,16 @@ const webinars: WebinarCard[] = [
     duration: businessModelsWebinar.duration,
     title: businessModelsWebinar.title,
   },
+  {
+    href: systemsMindsetWebinar.href,
+    id: "systems-mindset",
+    image: "/home/webinar.png",
+    speakers: systemsMindsetWebinar.speakers,
+    date: systemsMindsetWebinar.date,
+    duration: systemsMindsetWebinar.duration,
+    title: systemsMindsetWebinar.title,
+  },
 ];
-
-function ListingControls() {
-  return (
-    <div className="wl-controls wl-controls--search-only" aria-label="Search masterclasses">
-      <InsightSearch
-        className="wl-control wl-control--search"
-        icon={<Glyph className="wl-control-icon" name="search" />}
-        items=".wl-spotlight, .wl-card, .wl-story"
-        label="Search masterclasses"
-      />
-    </div>
-  );
-}
 
 function ContentDrop() {
   return (
@@ -92,12 +93,12 @@ function WebinarListingCard({ card }: { card: WebinarCard }) {
         <span className="wl-shade" />
         <span className="wl-kind">MASTERCLASS</span>
         <PlayMark className="wl-play wl-play--small" />
-        <span className="wl-time">{card.duration}</span>
+        {card.duration ? <span className="wl-time">{card.duration}</span> : null}
       </span>
       <span className="wl-card-copy">
         <span className="wl-title">{card.title}</span>
         <span className="wl-meta">{card.speakers}</span>
-        <span className="wl-meta">{card.date}</span>
+        {card.date ? <span className="wl-meta">{card.date}</span> : null}
       </span>
     </Link>
   );
@@ -143,8 +144,6 @@ export default function WebinarsPage() {
             <h1 id="webinars-title">Masterclasses</h1>
             <p>Learn how leaders are navigating today&rsquo;s toughest challenges.</p>
           </header>
-
-          <ListingControls />
 
           <section className="wl-spotlight-block" id="spotlight" aria-labelledby="wl-spotlight-title">
             <p className="wl-label" id="wl-spotlight-title">

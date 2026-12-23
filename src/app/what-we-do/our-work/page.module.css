@@ -998,3 +998,15 @@
     line-height: 29px;
   }
 }
+
+/* 17 Dec review: filters removed for now; the search runs the full width of the cards */
+.searchOnly {
+  display: block !important;
+}
+
+.searchOnly .search {
+  align-items: center;
+  display: flex;
+  max-width: none !important;
+  width: 100% !important;
+}

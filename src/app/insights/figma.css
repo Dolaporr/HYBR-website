@@ -1253,3 +1253,11 @@
   border-color: #4fc2f0;
   box-shadow: none;
 }
+
+/* 17 Dec review (Ntukwasi): the article title box was 371 px, so "From Guessing to Knowing" broke onto
+   two lines. Widened so the title sits on one line, still clear of the card edge. */
+@media (min-width: 1024px) {
+  html body .ih-page .ih-story-copy {
+    max-width: min(440px, 100%);
+  }
+}

@@ -987,3 +987,23 @@
     grid-template-columns: minmax(0, 463px) !important;
   }
 }
+
+/* 17 Dec review (Ntukwasi): Recent Masterclasses shows three cards in one row, and "View All Masterclasses"
+   sits closer to them so it is seen without much scrolling */
+@media (min-width: 1024px) {
+  .wl-page .wl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wl-page .wl-view-all {
+    margin-top: 64px;
+  }
+}
+
+/* 17 Dec (Ntukwasi, confirmed by Fawaz): the Masterclasses page has no search. On phones the search sat
+   between the heading and Spotlight; Spotlight keeps that 96 px gap below the heading. */
+@media (max-width: 559px) {
+  .wl-page .wl-spotlight-block {
+    margin-top: 96px;
+  }
+}

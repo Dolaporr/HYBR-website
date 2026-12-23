@@ -1606,8 +1606,10 @@ footer.site-footer a.sf-talk:focus-visible {
   }
 
   .provisional-shell {
-    margin-left: 24px;
-    margin-right: 0;
+    /* 21 Dec (Fawaz): centred, so on phones wider than 390 (a 440 Pro Max) the page no longer hugs the left
+       edge; it lines up with the header and footer, which are centred at 342 */
+    margin-left: auto;
+    margin-right: auto;
     max-width: 342px;
     /* 342 at the 390 frame; narrower phones (320, 360) keep the 24 px gutters instead of running off the edge */
     width: min(342px, calc(100% - 48px));
@@ -2007,8 +2009,10 @@ footer.site-footer a.sf-talk:focus-visible {
   }
 
   .provisional-shell {
-    margin-left: 24px;
-    margin-right: 0;
+    /* 21 Dec (Fawaz): centred, so on phones wider than 390 (a 440 Pro Max) the page no longer hugs the left
+       edge; it lines up with the header and footer, which are centred at 342 */
+    margin-left: auto;
+    margin-right: auto;
     max-width: 342px;
     width: min(342px, calc(100% - 48px));
   }
@@ -23206,6 +23210,8 @@ html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :first-chi
     top: 50% !important;
     bottom: auto !important;
     transform: translateY(-50%) rotate(180deg) !important;
+    /* 17 Dec: the Insights label kept its old "left top" origin and sat 38 px high, partly off the bar */
+    transform-origin: 50% 50% !important;
     white-space: nowrap !important;
     width: auto !important;
     height: auto !important;
@@ -23264,5 +23270,201 @@ html body .site-content-drop.site-content-drop:not(.team-tier-drop) > :first-chi
   html body :is(.ih-webinar-meta, .ih-story-body, .hic-body, .il-webinar-meta, .wl-meta, .wl-story-text, .il-spotlight-summary) {
     font-size: 16px !important;
     line-height: 20px !important;
+  }
+}
+
+/* =====================================================================================================
+   17 Dec review (Ntukwasi): one button and card language across the site
+   ===================================================================================================== */
+
+/* 1. "Read More" on image and dark cards: white outline, white text, no fill, NO arrow at rest; hovering the
+   card or the button slides the arrow out and the pill grows (the outline stays white, nothing fills).
+   This replaces the 10 Dec "arrow always showing". */
+html body :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a, .services-button.is-read, .hybr-read-pill)[class] {
+  align-items: center !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 2px #ffffff !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease !important;
+  white-space: nowrap !important;
+}
+
+html body :is(.services-button.is-read, .hybr-read-pill)[class]::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html body :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a, .services-button.is-read, .hybr-read-pill)[class]::after {
+  -webkit-mask-size: contain !important;
+  flex: none !important;
+  height: 0.75em !important;
+  margin-left: 0 !important;
+  mask-size: contain !important;
+  opacity: 0 !important;
+  transition: width 0.25s ease, margin-left 0.25s ease, opacity 0.2s ease !important;
+  width: 0 !important;
+}
+
+html body :is(a, .home-news-card, .home-case-tall, .what-case-card, .services-case-card, .hybr-zoom-card):is(:hover, :focus-within) :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a, .services-button.is-read, .hybr-read-pill)[class],
+html body :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a, .services-button.is-read, .hybr-read-pill)[class]:is(:hover, :focus-visible) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px #ffffff !important;
+  color: #ffffff !important;
+}
+
+html body :is(a, .home-news-card, .home-case-tall, .what-case-card, .services-case-card, .hybr-zoom-card):is(:hover, :focus-within) :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a, .services-button.is-read, .hybr-read-pill)[class]::after,
+html body :is(.ih-read, .hic-button, .il-spotlight-button, .wl-read, .home-card-action a, .services-button.is-read, .hybr-read-pill)[class]:is(:hover, :focus-visible)::after {
+  margin-left: 0.42em !important;
+  opacity: 1 !important;
+  width: 1em !important;
+}
+
+/* What We Do's case-study "Read More" (it carries its own arrow element): the same white outline */
+html body .what-case-card .what-button.is-read[class] {
+  background: transparent !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+html body .what-case-card:is(:hover, :focus-within) .what-button.is-read[class],
+html body .what-case-card .what-button.is-read[class]:is(:hover, :focus-visible) {
+  background: transparent !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+html body .what-case-card:is(:hover, :focus-within) .what-button.is-read .what-button-arrow {
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+/* 2. Every clickable card zooms in slightly on hover, to show it can be clicked. `scale` is its own
+   property, so cards placed with transform keep their position. */
+html body :is(.ih-card, .il-spotlight, .hic-card, .il-webinar, .wl-spotlight, .wl-card, .wl-story, .home-webinar-card, .home-news-card, .home-case-tall, .what-case-card, .what-product-card, .services-case-card, .hybr-zoom-card) {
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html body :is(.ih-card, .il-spotlight, .hic-card, .il-webinar, .wl-spotlight, .wl-card, .wl-story, .home-webinar-card, .home-news-card, .home-case-tall, .what-case-card, .what-product-card, .services-case-card, .hybr-zoom-card):is(:hover, :focus-within) {
+  scale: 1.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.ih-card, .il-spotlight, .hic-card, .il-webinar, .wl-spotlight, .wl-card, .wl-story, .home-webinar-card, .home-news-card, .home-case-tall, .what-case-card, .what-product-card, .services-case-card, .hybr-zoom-card) {
+    transition: none;
+  }
+}
+
+/* 5 + 8. Outline buttons on white: dark green outline and text at rest (no black outlines); on hover a green
+   fill, white text, and the arrow slides out as on the rest of the site. */
+html body :is(.hybr-green-pill, .services-book-button, .services-talk-button, .sw-all, .idt-more-all, .il-view-all, .wl-view-all)[class] {
+  background: transparent !important;
+  border-color: #648c2d !important;
+  border-style: solid !important;
+  border-width: 2px !important;
+  color: #648c2d !important;
+}
+
+html body :is(.hybr-green-pill, .services-book-button, .services-talk-button, .sw-all, .idt-more-all)[class] {
+  align-items: center !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;
+}
+
+html body :is(.hybr-green-pill, .services-book-button, .services-talk-button, .sw-all, .idt-more-all)[class]::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: currentColor;
+  content: "";
+  flex: none;
+  height: 18px;
+  margin-left: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill-rule='evenodd' d='M23.1163 7.99999L15.1163 0L13.3485 1.76777L19.2146 7.63389H0V10.1339H19.2146L13.3485 16L15.1163 17.7678L23.1163 9.76779L24.0002 8.88389L23.1163 7.99999Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  transition: width 0.25s ease, margin-left 0.25s ease, opacity 0.2s ease;
+  width: 0;
+}
+
+html body :is(.hybr-green-pill, .services-book-button, .services-talk-button, .sw-all, .idt-more-all, .il-view-all, .wl-view-all)[class]:is(:hover, :focus-visible) {
+  background: #8dc540 !important;
+  border-color: #8dc540 !important;
+  color: #ffffff !important;
+}
+
+html body :is(.hybr-green-pill, .services-book-button, .services-talk-button, .sw-all, .idt-more-all)[class]:is(:hover, :focus-visible)::after {
+  margin-left: 10px;
+  opacity: 1;
+  width: 24px;
+}
+
+/* 8. Services "Let's Talk" (and "Book A Meeting" on phones) are centred with translateX(-50%); the site-wide
+   hover rule's transform: none made them jump right by half their width. Keep the centring on hover. */
+html body .services-page .services-talk-button[class]:is(:hover, :focus-visible) {
+  transform: translateX(-50%) !important;
+}
+
+@media (max-width: 559px) {
+  html body .services-page .services-book-button[class]:is(:hover, :focus-visible) {
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* 4. Content bar links turn light green on hover, to show they can be clicked (every page, every width) */
+html body .site-content-drop.site-content-drop:not(.team-tier-drop) a {
+  transition: color 0.2s ease;
+}
+
+html body .site-content-drop.site-content-drop:not(.team-tier-drop) a:is(:hover, :focus-visible) {
+  color: #cbe4a7 !important;
+}
+
+/* 14. What We Do product cards: "Learn More" turns HYBR light blue on hover */
+html body .what-product-brand a {
+  transition: color 0.2s ease;
+}
+
+html body .what-product-brand a:is(:hover, :focus-visible) {
+  color: #4fc2f0 !important;
+}
+
+/* 13. Product waitlist fields (What We Do, Our Products): the cursor and the placeholder start at the left of
+   the pill, not the centre */
+html body .what-product-actions input[class],
+html body .what-product-actions input {
+  padding-left: 24px !important;
+  padding-right: 16px !important;
+  text-align: left !important;
+}
+
+/* 17 Dec review (Ntukwasi): the case study text on the Services cards sat closer to the logo than to
+   Read More. It is now centred in the space between the logo row and the Read More button, so both
+   gaps match, whatever the text's length. Midpoints come from the card's own geometry per breakpoint. */
+html body .services-page .services-case-card .services-case-statement {
+  bottom: auto;
+  top: 113.5px;
+  translate: 0 -50%;
+}
+
+@media (min-width: 560px) {
+  html body .services-page .services-case-card .services-case-statement {
+    top: 117.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body .services-page .services-case-card .services-case-statement {
+    top: 154px;
+  }
+}
+
+@media (min-width: 1360px) {
+  html body .services-page .services-case-card .services-case-statement {
+    top: 166.5px;
   }
 }

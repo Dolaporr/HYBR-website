@@ -2369,3 +2369,74 @@
     top: 375px;
   }
 }
+
+/* ---- 17 Dec review (Ntukwasi) ----
+   The Discover / Develop / Deploy image takes the site's teardrop shape (half-height corners, the corner at
+   the right square, the long corner min(height, half the width)); on tablets it now sits 24 px in from the
+   screen edges like the other images. At 1440 the graphic sat 35 px nearer the top than the bottom: centred. */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .servicesScope :global(.services-process) {
+    border-radius: 329px 0 376px 329px;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .servicesScope :global(.services-process) {
+    border-radius: 258.5px 0 517px 258.5px;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+}
+
+@media (min-width: 1360px) {
+  .servicesScope :global(.services-process) {
+    border-radius: 244px 0 488px 244px;
+  }
+
+  .servicesScope :global(.services-process-map) {
+    top: 140px;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1359px) {
+  /* keep the graphic centred in the inset box */
+  .servicesScope :global(.services-process-map) {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+/* 17 Dec review: testimonials use the homepage card everywhere (plain black, the 172 / 344 / 0 / 172 teardrop
+   outline from 560 up, the quote kept clear of the 344 px curve), replacing the rounded photo card */
+.servicesScope :global(.services-shared-testimonials .home-testimonial-card) {
+  background: #000000 !important;
+  border: 0 !important;
+}
+
+.servicesScope :global(.services-shared-testimonials .home-testimonial-card::before) {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .servicesScope :global(.services-shared-testimonials .home-testimonial-card) {
+    border-radius: 172px 344px 0 172px !important;
+  }
+
+  .servicesScope :global(.services-shared-testimonials .home-testimonial-quote) {
+    max-width: 298px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .servicesScope :global(.services-shared-testimonials .home-testimonial-quote) {
+    max-width: 533px !important;
+  }
+}
+
+@media (min-width: 1360px) {
+  .servicesScope :global(.services-shared-testimonials .home-testimonial-quote) {
+    max-width: 640px !important;
+  }
+}

@@ -1026,3 +1026,136 @@
     margin-top: 40px;
   }
 }
+
+/* ---- 17 Dec review (Ntukwasi) ---- */
+
+/* HYBR's Impact image: the site's teardrop (square corner at the screen edge, half-height corners, the long
+   corner min(height, half the width)); from 1024 it sits 24 px in from the screen edge. The box is a size
+   container so the photo can read its width for that corner. */
+.introImage {
+  --h: 118px;
+  background: none !important;
+  border-radius: 0 !important;
+  container-type: inline-size;
+  position: relative;
+}
+
+.introImage > span {
+  background-color: #000000;
+  background-position: center;
+  background-size: cover;
+  border-radius: 0 calc(var(--h) / 2) calc(var(--h) / 2) min(var(--h), 50cqw);
+  inset: 0;
+  position: absolute;
+}
+
+@media (min-width: 560px) {
+  .introImage {
+    --h: 248px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .introImage {
+    --h: 336px;
+    left: 24px;
+    position: absolute;
+    width: calc(50% - 169px);
+  }
+}
+
+@media (min-width: 1360px) {
+  .introImage {
+    width: min(667px, calc(50% - 138px));
+  }
+}
+
+/* Case study cards: company logos in white, level with the Read More button */
+.cardLogo {
+  filter: brightness(0) invert(1);
+}
+
+/* Trusted By: the jobs line wraps onto a second line, leaving more room before the logos */
+@media (min-width: 1024px) {
+  .jobs .metricBody {
+    max-width: 300px;
+  }
+}
+
+/* 17 Dec review (Ntukwasi): on the case study cards the client logo sat 8 px above the Read More
+   button's centre line (a leftover margin from the stacked mobile layout), and the copy hugged the top
+   of the card. The logo now shares the button's centre line, and the copy sits centred in the space
+   above the footer, closer to the button. */
+@media (min-width: 560px) {
+  .card .cardFooter .cardLogo,
+  .card .cardFooter .cardCompany {
+    align-self: center !important;
+    margin: 0 !important;
+  }
+
+  .card .cardFooter {
+    align-items: center !important;
+  }
+
+  .card .cardFooter .read {
+    align-self: center !important;
+  }
+
+  .card .cardCopy {
+    margin-block: auto;
+  }
+
+  .card .cardFooter {
+    margin-top: 0;
+  }
+}
+
+/* 17 Dec review (Ntukwasi): the 4000+ text comes down so "View Our Reach" sits on the same line as the
+   card's Read More button (the card keeps 32 px under its button from 1024 px, 40 px from 1360 px).
+   Side by side only; below 1024 px the two stack and keep their own spacing. */
+@media (min-width: 1024px) {
+  .venturesRow {
+    align-items: end;
+  }
+
+  .venturesRow > .ventures {
+    margin-bottom: 32px;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1360px) {
+  .venturesRow > .ventures {
+    margin-bottom: 40px;
+  }
+}
+
+/* 21 Dec (Fawaz): the intro image now has the same size as the homepage / Who We Are teardrop photos
+   (667 x 336 at 1440, 508 at 1280, 370 at 1024), and the text beside it starts 40 px after it, as on Who We Are.
+   The text keeps its right edge, so it is trimmed to fit (588 px at 1440 and 1280, 550 at 1024).
+   100cqw is the full section width; 100% inside .introCopy is the centred content column. */
+@media (min-width: 1024px) {
+  .intro {
+    container-type: inline-size;
+  }
+
+  .introImage {
+    width: calc(53.9cqw - 182px);
+  }
+
+  .introCopy {
+    margin-left: auto;
+    max-width: 588px;
+    width: calc(100% - (24px + (53.9cqw - 182px) + 40px - (100cqw - 100%) / 2));
+  }
+}
+
+@media (min-width: 1360px) {
+  .introImage {
+    width: 667px;
+  }
+
+  .introCopy {
+    width: calc(100% - (731px - (100cqw - 100%) / 2));
+  }
+}
