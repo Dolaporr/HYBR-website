@@ -2,6 +2,9 @@ import { Footer, Header } from "../../_components/marketing";
 import { productDescriptions } from "@/content/products";
 import { ProductWaitlistForm } from "@/components/ProductWaitlistForm";
 import { AlphaAccessForm } from "@/components/LeadCaptureForms";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Our Products", "FLYWHEEL, INDX and ALPHA: repeatable tools, frameworks and productised innovation systems that turn your best ideas into results.", "/what-we-do/products");
 
 const products = [
   { key: "indx", name: "INDX", body: productDescriptions.indx },

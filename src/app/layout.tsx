@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/pageMeta";
 import { Montserrat, Raleway, Inter } from "next/font/google";
 import { SiteInteractions } from "@/components/HomeInteractions";
 import { ContentDrawers } from "@/components/ContentDrawers";
@@ -28,9 +29,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "HYBR | Build Ideas Faster, Smarter",
+  // Pages set their own title through pageMeta(); "%s | HYBR" is added to it. The homepage keeps the default.
+  metadataBase: new URL("https://hybrgroup.net"),
+  title: { default: "HYBR | Build Ideas Faster, Smarter", template: "%s | HYBR" },
   description:
     "HYBR helps leaders find clarity, test ideas, and build innovation with purpose.",
+  openGraph: {
+    description: "HYBR helps leaders find clarity, test ideas, and build innovation with purpose.",
+    images: [shareImage],
+    siteName: "HYBR",
+    title: "HYBR | Build Ideas Faster, Smarter",
+    type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    description: "HYBR helps leaders find clarity, test ideas, and build innovation with purpose.",
+    images: [shareImage.url],
+    title: "HYBR | Build Ideas Faster, Smarter",
+  },
 };
 
 export default function RootLayout({

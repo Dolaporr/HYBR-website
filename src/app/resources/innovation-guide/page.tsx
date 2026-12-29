@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Footer, Header } from "../../_components/marketing";
 import { figmaAssets } from "@/content/site";
 import { InnovationGuideDownloadForm } from "@/components/LeadCaptureForms";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Innovation Guide", "Download HYBR's practical guide for replacing guesswork with clarity, discipline and momentum.", "/resources/innovation-guide");
 
 export default function InnovationGuidePage() {
   return (

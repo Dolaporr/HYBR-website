@@ -5,6 +5,9 @@ import { ProductWaitlistForm } from "@/components/ProductWaitlistForm";
 import { AlphaAccessForm } from "@/components/LeadCaptureForms";
 import { Footer, Header } from "../_components/marketing";
 import styles from "./page.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("What We Do", "How HYBR helps organisations discover opportunities, develop solutions and deploy measurable growth, through services, products and programmes.", "/what-we-do");
 
 const contentLinks = [
   { label: "Our Services", href: "#services" },

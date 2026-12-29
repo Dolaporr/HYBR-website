@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { Footer, Header } from "../../_components/marketing";
 import { figmaAssets } from "@/content/site";
 import "./figma.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("About Us", "Operators and visionaries building scalable solutions in sustainability, technology and inclusive growth: HYBR's story, purpose and values.", "/who-we-are/about-us");
 
 const aboutAssets = {
   founder: "/about/founder.jpg",

@@ -5,6 +5,9 @@ import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "../_parts/icons";
 import { VideoPlayer } from "../_parts/VideoPlayer";
 import "./figma.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Public Power, Private Ingenuity: Innovating with Government for Scalable Impact", "HYBR masterclass with Chinedu Ugwu-Chinwuba and Ure Utah on innovating with government for scalable impact.", "/insights/webinars/specific-webinar");
 
 /* Figma: Desktop 1:15187 (1440), Tablet Horizontal 1:15316 (1280), Tablet Vertical 1:15420 (800),
    Mobile 1:15523 (390). Layout and type live in ./figma.css, scoped under .sw-page. */

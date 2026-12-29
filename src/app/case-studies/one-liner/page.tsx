@@ -1,4 +1,7 @@
 import CaseStudyClient from "./CaseStudyClient";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Towards a World Without Waste: Coca-Cola Case Study", "How HYBR helped Coca-Cola move from a broad waste-reduction ambition to tested ventures and locally developed waste-to-value innovations.", "/case-studies/one-liner");
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;

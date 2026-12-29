@@ -4,6 +4,9 @@ import { figmaAssets } from "@/content/site";
 import { Footer, Header } from "../../_components/marketing";
 import { CareersConnectionForm } from "@/components/LeadCaptureForms";
 import styles from "./page.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Careers", "Explore career paths at HYBR for curious minds ready to build what's next, including the HYBR Innovation Fellowship.", "/who-we-are/careers");
 
 const contentLinks = [
   { label: "Working at HYBR", href: "#working" },

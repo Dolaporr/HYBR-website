@@ -3,6 +3,9 @@ import { Footer, Header } from "../../_components/marketing";
 import { absaDiscoveryEditorial } from "@/content/caseStudies";
 import { figmaAssets } from "@/content/site";
 import styles from "./page.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Beyond the Obvious: Absa Case Study", "How HYBR supported Absa's Digital Partnerships Ecosystem across Africa, turning a broad market search into a disciplined discovery capability.", "/case-studies/absa");
 
 export default function AbsaCaseStudyPage() {
   return (

@@ -3,6 +3,9 @@ import { figmaAssets } from "@/content/site";
 import { Footer, Header } from "../../_components/marketing";
 import { TeamTierBrowser } from "./TeamTierBrowser";
 import styles from "./page.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Our Team", "The people powering HYBR: innovators, operators and advisors obsessed with building what's next.", "/who-we-are/our-team");
 
 const contentLinks = [
   { label: "Our Network", href: "#network" },
