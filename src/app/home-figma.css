@@ -1257,3 +1257,83 @@ html body .homepage-live.homepage-live.contact-home-testimonials .home-testimoni
     margin-top: 40px !important;
   }
 }
+
+/* 27 Dec: Insights band on tablets (560-1023), from Figma "Tablet, Vertical - Homepage" (1:16485).
+   It was broken here: the news card collapsed to 40 px behind the masterclass card, and the heading came after
+   the cards. Figma order: label + heading, news card (640 x 258), masterclass card (640 x 344), then the
+   "Our Insights" button centred. Gaps 48 / 32 / 48. The stack and copy wrappers are flattened so their
+   children can be ordered in one column. */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .homepage-live.homepage-live .home-insights-wrap {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0 !important;
+    max-width: 640px;
+  }
+
+  .homepage-live.homepage-live .home-insights-stack,
+  .homepage-live.homepage-live .home-insights-copy {
+    display: contents !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-copy > :first-child {
+    order: 1;
+  }
+
+  .homepage-live.homepage-live .home-insights-copy > h2 {
+    margin-top: 2px !important;
+    order: 2;
+  }
+
+  .homepage-live.homepage-live .home-insights-wrap > .home-news-card {
+    display: flex !important;
+    flex-direction: column;
+    gap: 24px;
+    height: auto !important;
+    margin-top: 48px !important;
+    min-height: 258px !important;
+    order: 3;
+    width: 100% !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-wrap > .home-news-card .home-card-action {
+    inset: auto !important;
+    position: relative !important;
+  }
+
+  /* the copy sits in the flow at the bottom, so on narrower tablets the card grows with its text */
+  .homepage-live.homepage-live .home-insights-wrap > .home-news-card .home-news-card-copy {
+    inset: auto !important;
+    margin-top: auto;
+    position: relative !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-stack > .home-webinar-card {
+    height: 344px !important;
+    margin-top: 32px !important;
+    order: 4;
+    width: 100% !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-stack > .home-article-card {
+    display: none !important;
+  }
+
+  .homepage-live.homepage-live .home-insights-copy > div {
+    align-self: center;
+    margin-top: 48px !important;
+    order: 5;
+  }
+}
+
+/* 27 Dec: video card on tablets at Figma's own size (640 x 535 at 800, "Tablet, Vertical - Homepage"),
+   filled by the video as at 1280; it was 16:9 here (640 x 360). Below 800 it also used to stay 640 wide and
+   run off the right edge; it now shrinks with the page. */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .homepage-live.homepage-live .home-video-card {
+    aspect-ratio: 640 / 535 !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+  }
+}
