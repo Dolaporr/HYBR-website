@@ -10,6 +10,9 @@ import {
 import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "./_parts/icons";
 import "./figma.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Masterclasses", "HYBR masterclasses: learn how leaders are navigating today's toughest innovation challenges.", "/insights/webinars");
 
 /* Figma: Desktop 1:3727 (1440), Tablet Horizontal 1:8575 (1280), Tablet Vertical 1:10102 (800),
    Mobile 1:6235 (390). Layout and type live in ./figma.css, scoped under .wl-page. */

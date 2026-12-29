@@ -11,6 +11,9 @@ import {
 } from "@/components/InsightArticleDetail";
 import { spctaNewsFeature } from "@/content/insights";
 import "./figma.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("A Bottle, A Broken Supply Chain, and the Venture Built to Fix It", "SPCTA steps into public view with a platform for waste recovery and circular supply chains.", "/insights/news/specific-news");
 
 /*
  * The SPCTA feature on the News template (Figma 1:4209 / 1:9095 / 1:10623 / 1:7300). The template's hero, sections,

@@ -7,6 +7,9 @@ import {
   publicPowerWebinar,
 } from "@/content/insights";
 import { figmaAssets } from "@/content/site";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Articles", "HYBR articles on replacing guesswork with evidence, clarity and smarter innovation strategy.", "/insights/articles");
 
 // figmaBuilding without the 10 px white frame baked into the PNG
 const buildingImage = "/insights/listing/building.jpg";

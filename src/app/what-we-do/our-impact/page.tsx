@@ -9,6 +9,9 @@ import {
 import { figmaAssets } from "@/content/site";
 import { Footer, Header } from "../../_components/marketing";
 import styles from "./impact.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Our Impact", "The ventures, jobs and countries behind HYBR's work, and how your ideas can bring a positive impact to your business.", "/what-we-do/our-impact");
 
 const contentLinks = [
   { label: "HYBR's Impact", href: "#impact" },

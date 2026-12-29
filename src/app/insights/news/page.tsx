@@ -7,6 +7,9 @@ import {
   spctaNewsFeature,
 } from "@/content/insights";
 import { figmaAssets } from "@/content/site";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("News", "The latest from HYBR: ventures, programmes and partnerships. Catch up on what matters and stay prepared for what's next.", "/insights/news");
 
 // figmaBuilding without the 10 px white frame baked into the PNG
 const buildingImage = "/insights/listing/building.jpg";

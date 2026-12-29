@@ -3,6 +3,9 @@ import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
 import "../home-figma.css";
 import { ContactForm } from "@/components/ContactForm";
 import { figmaAssets } from "@/content/site";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Let's Talk", "Ready to build what's next? Tell HYBR where you are, what you are trying to solve and what you want to move faster. Book a strategy call.", "/contact");
 
 const contactDetails = [
   ["Address", "6th Floor, Landmark Towers, 5 Water Corporation Drive, Victoria Island, Lagos, Nigeria"],

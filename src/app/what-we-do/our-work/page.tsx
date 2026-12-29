@@ -5,6 +5,9 @@ import { absaDiscoveryCaseStudy, alitheiaCaseStudy, cocaColaCaseStudy, type Case
 import { figmaAssets } from "@/content/site";
 import { Footer, Header } from "../../_components/marketing";
 import styles from "./page.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Our Work", "Case studies of HYBR's innovation work with organisations such as Coca-Cola, Absa and Alitheia Capital.", "/what-we-do/our-work");
 
 const contentLinks = [
   { label: "Spotlight", href: "#spotlight" },

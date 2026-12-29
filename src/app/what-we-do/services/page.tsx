@@ -10,6 +10,9 @@ import {
 import { figmaAssets } from "@/content/site";
 import { Footer, Header } from "../../_components/marketing";
 import styles from "./page.module.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Our Services", "Discover, Develop, Deploy: find the HYBR service that fits your next step, from applied research to market acceleration.", "/what-we-do/services");
 
 const contentLinks = [
   { label: "HYBR's Impact", href: "/what-we-do/our-impact" },

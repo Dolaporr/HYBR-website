@@ -4,6 +4,9 @@ import { figmaAssets } from "@/content/site";
 import { Footer, Header } from "../_components/marketing";
 import { HistoryTimeline, type HistoryItem } from "./HistoryTimeline";
 import "./figma.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Who We Are", "HYBR was conceptualised to help ventures scale their impact in Africa. Meet the people, history and purpose behind the work.", "/who-we-are");
 
 const primaryImage = figmaAssets.figmaBusinessPartners;
 

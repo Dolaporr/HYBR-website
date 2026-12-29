@@ -8,6 +8,9 @@ import {
   relatedNews,
 } from "@/components/InsightArticleDetail";
 import { innovationFellowshipNews } from "@/content/insights";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("What Can You Become in a Year? Inside the HYBR Innovation Fellowship", "Inside HYBR's Innovation Fellowship, young graduates get difficult problems, real responsibility and the support to discover what they can do.", "/insights/news/fellowship");
 
 export default function FellowshipNewsPage() {
   return (

@@ -14,6 +14,9 @@ import { figmaAssets } from "@/content/site";
 import { Glyph, PlayMark, PlayPolygon } from "./webinars/_parts/icons";
 import { InsightSearch } from "@/components/InsightSearch";
 import "./figma.css";
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta("Insights", "Articles, news and masterclasses from HYBR: understand what's changing in innovation, and what to do about it.", "/insights");
 
 /* Figma: Desktop 1:14637 (1440), Tablet Horizontal 1:14928 (1280), Tablet Vertical 1:15057 (800),
    Mobile 1:14775 (390). Layout and type live in ./figma.css, scoped under .ih-page. */
